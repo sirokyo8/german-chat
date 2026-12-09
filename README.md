@@ -14,6 +14,15 @@ Držíš tlačítko, mluvíš německy, pustíš – lektor tě česky opraví a
 
 Celá aplikace je jeden soubor `index.html`, bez buildu.
 
+## Funkce pro začátečníky
+- **Přeložit** – pod každou větou lektora je český překlad na klepnutí.
+- **Nápověda** – 3 jednoduché vzorové odpovědi (německy + česky) s přehráním výslovnosti.
+- **Dva režimy rozpoznávání řeči** (v nastavení):
+  - *Prohlížeč* – rychlé, s živým přepisem, rozumí jen němčině.
+  - *Gemini (nahrávka)* – nahrávka (WAV 16 kHz) jde přímo do Gemini: upozorní na chybnou
+    výslovnost a rozumí i češtině („jak se řekne…?“). O chvilku pomalejší.
+- **Nezhasínat displej** během konverzace (Wake Lock; po 5 minutách nečinnosti se uvolní).
+
 ## Co potřebuješ
 1. **Chrome na Androidu** nebo **Safari na iOS** (desktopový Chrome funguje taky).
 2. **Gemini API klíč** zdarma z [Google AI Studio](https://aistudio.google.com/apikey).
@@ -24,6 +33,7 @@ Celá aplikace je jeden soubor `index.html`, bez buildu.
 - Rychlost čtení nastavíš posuvníkem (0.5–1.2×).
 - 🔊 u zprávy přehraje větu znovu, ↻ vpravo dole zopakuje poslední.
 - ⌨️ vlevo dole přepne na psaní (když je kolem hluk).
+- Bezplatný limit Gemini je omezený (počet dotazů za den); nápověda je také jeden dotaz.
 - Na počítači funguje jako vysílačka i mezerník.
 - Pokud lektor mluví anglickým přízvukem, nainstaluj si v telefonu německý hlas
   (Nastavení → Převod textu na řeč / Mluvený obsah).

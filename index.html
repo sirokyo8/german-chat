@@ -18,13 +18,13 @@
     - audio jen z Google Translate TTS (záložní hlas, posílá se jen německý text lektora),
     - žádné formuláře, <base>, pluginy.
   -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-kL3XNWXtYESWkHb3BLFeE7IAHrx9OHjtNCIqEbXzQEU='; style-src 'sha256-eEuQjdS3losIgq7H2exl8YWZruN8oMNEAXKy6bffIvI=' 'sha256-DSoFP4XLuVIEkCUxDJB7MGu6LzEk9KcCn9Ae1HIG86A='; img-src data:; connect-src https://generativelanguage.googleapis.com; media-src https://translate.google.com data:; base-uri 'none'; form-action 'none'; object-src 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-IOqhPr2UQ7VpLTPPvfN53SBRb9a2nQoqZeZD9uNFLWQ='; style-src 'sha256-AP6NTE4179demPUzWb5QJmfRYK9uM4+pbi5G+5SKeNw=' 'sha256-DSoFP4XLuVIEkCUxDJB7MGu6LzEk9KcCn9Ae1HIG86A='; img-src data:; connect-src https://generativelanguage.googleapis.com; media-src https://translate.google.com data:; base-uri 'none'; form-action 'none'; object-src 'none'" />
   <!-- Žádný Referer: neprozrazuje adresu stránky a Google Translate TTS s cizím Refererem vrací 404.
        Požadavek na Gemini si Referer nastavuje sám (kvůli omezení klíče na web). -->
   <meta name="referrer" content="no-referrer" />
 
   <!-- Tailwind CSS je předkompilovaný a vložený přímo sem (žádné CDN = žádný cizí kód). -->
-  <style id="tailwind">/* tailwind:start */*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0}.right-0\.5{right:.125rem}.top-0\.5{top:.125rem}.z-50{z-index:50}.mx-3{margin-left:.75rem;margin-right:.75rem}.mx-auto{margin-left:auto;margin-right:auto}.-mr-1{margin-right:-.25rem}.-mt-1{margin-top:-.25rem}.mb-1{margin-bottom:.25rem}.mb-2{margin-bottom:.5rem}.mb-4{margin-bottom:1rem}.mb-5{margin-bottom:1.25rem}.ml-6{margin-left:1.5rem}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-2{margin-top:.5rem}.mt-2\.5{margin-top:.625rem}.mt-3{margin-top:.75rem}.mt-4{margin-top:1rem}.mt-5{margin-top:1.25rem}.mt-px{margin-top:1px}.block{display:block}.flex{display:flex}.grid{display:grid}.contents{display:contents}.hidden{display:none}.h-1{height:.25rem}.h-10{height:2.5rem}.h-11{height:2.75rem}.h-12{height:3rem}.h-14{height:3.5rem}.h-2\.5{height:.625rem}.h-20{height:5rem}.h-3\.5{height:.875rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-6{height:1.5rem}.h-9{height:2.25rem}.max-h-\[92dvh\]{max-height:92dvh}.min-h-\[1\.5rem\]{min-height:1.5rem}.w-10{width:2.5rem}.w-11{width:2.75rem}.w-12{width:3rem}.w-14{width:3.5rem}.w-2\.5{width:.625rem}.w-20{width:5rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-6{width:1.5rem}.w-9{width:2.25rem}.w-full{width:100%}.min-w-0{min-width:0}.max-w-\[85\%\]{max-width:85%}.max-w-\[90\%\]{max-width:90%}.max-w-xl{max-width:36rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.list-inside{list-style-position:inside}.list-decimal{list-style-type:decimal}.list-disc{list-style-type:disc}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.flex-col{flex-direction:column}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.justify-start{justify-content:flex-start}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-3{gap:.75rem}.space-y-1>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.25rem*var(--tw-space-y-reverse))}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem*var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.break-words{overflow-wrap:break-word}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-md{border-radius:.375rem}.rounded-xl{border-radius:.75rem}.rounded-t-3xl{border-top-left-radius:1.5rem;border-top-right-radius:1.5rem}.rounded-bl-lg{border-bottom-left-radius:.5rem}.rounded-br-lg{border-bottom-right-radius:.5rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-amber-500\/30{border-color:rgba(245,158,11,.3)}.border-blue-400\/20{border-color:rgba(96,165,250,.2)}.border-blue-500\/20{border-color:rgba(59,130,246,.2)}.border-emerald-500\/30{border-color:rgba(16,185,129,.3)}.border-neutral-800{--tw-border-opacity:1;border-color:rgb(38 38 38/var(--tw-border-opacity,1))}.border-red-500\/30{border-color:rgba(239,68,68,.3)}.border-white\/10{border-color:hsla(0,0%,100%,.1)}.border-white\/5{border-color:hsla(0,0%,100%,.05)}.bg-amber-400{--tw-bg-opacity:1;background-color:rgb(251 191 36/var(--tw-bg-opacity,1))}.bg-amber-400\/15{background-color:rgba(251,191,36,.15)}.bg-amber-500{--tw-bg-opacity:1;background-color:rgb(245 158 11/var(--tw-bg-opacity,1))}.bg-amber-500\/10{background-color:rgba(245,158,11,.1)}.bg-black\/80{background-color:rgba(0,0,0,.8)}.bg-blue-500{--tw-bg-opacity:1;background-color:rgb(59 130 246/var(--tw-bg-opacity,1))}.bg-blue-500\/10{background-color:rgba(59,130,246,.1)}.bg-blue-500\/15{background-color:rgba(59,130,246,.15)}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129/var(--tw-bg-opacity,1))}.bg-emerald-500\/10{background-color:rgba(16,185,129,.1)}.bg-emerald-500\/25{background-color:rgba(16,185,129,.25)}.bg-neutral-900{--tw-bg-opacity:1;background-color:rgb(23 23 23/var(--tw-bg-opacity,1))}.bg-neutral-900\/80{background-color:hsla(0,0%,9%,.8)}.bg-neutral-950{--tw-bg-opacity:1;background-color:rgb(10 10 10/var(--tw-bg-opacity,1))}.bg-red-500{--tw-bg-opacity:1;background-color:rgb(239 68 68/var(--tw-bg-opacity,1))}.bg-red-500\/10{background-color:rgba(239,68,68,.1)}.bg-teal-400\/15{background-color:rgba(45,212,191,.15)}.bg-white\/10{background-color:hsla(0,0%,100%,.1)}.bg-white\/15{background-color:hsla(0,0%,100%,.15)}.bg-white\/5{background-color:hsla(0,0%,100%,.05)}.bg-white\/\[0\.03\]{background-color:hsla(0,0%,100%,.03)}.bg-gradient-to-br{background-image:linear-gradient(to bottom right,var(--tw-gradient-stops))}.bg-gradient-to-r{background-image:linear-gradient(to right,var(--tw-gradient-stops))}.from-amber-300{--tw-gradient-from:#fcd34d var(--tw-gradient-from-position);--tw-gradient-to:rgba(252,211,77,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-amber-500\/15{--tw-gradient-from:rgba(245,158,11,.15) var(--tw-gradient-from-position);--tw-gradient-to:rgba(245,158,11,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-emerald-300{--tw-gradient-from:#6ee7b7 var(--tw-gradient-from-position);--tw-gradient-to:rgba(110,231,183,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-emerald-400{--tw-gradient-from:#34d399 var(--tw-gradient-from-position);--tw-gradient-to:rgba(52,211,153,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-emerald-500{--tw-gradient-from:#10b981 var(--tw-gradient-from-position);--tw-gradient-to:rgba(16,185,129,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-lime-300{--tw-gradient-from:#bef264 var(--tw-gradient-from-position);--tw-gradient-to:hsla(82,85%,67%,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-rose-400{--tw-gradient-from:#fb7185 var(--tw-gradient-from-position);--tw-gradient-to:rgba(251,113,133,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-sky-400{--tw-gradient-from:#38bdf8 var(--tw-gradient-from-position);--tw-gradient-to:rgba(56,189,248,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-teal-300{--tw-gradient-from:#5eead4 var(--tw-gradient-from-position);--tw-gradient-to:rgba(94,234,212,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-violet-400{--tw-gradient-from:#a78bfa var(--tw-gradient-from-position);--tw-gradient-to:rgba(167,139,250,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.via-emerald-500{--tw-gradient-to:rgba(16,185,129,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),#10b981 var(--tw-gradient-via-position),var(--tw-gradient-to)}.to-amber-500\/5{--tw-gradient-to:rgba(245,158,11,.05) var(--tw-gradient-to-position)}.to-blue-600{--tw-gradient-to:#2563eb var(--tw-gradient-to-position)}.to-cyan-600{--tw-gradient-to:#0891b2 var(--tw-gradient-to-position)}.to-green-600{--tw-gradient-to:#16a34a var(--tw-gradient-to-position)}.to-orange-600{--tw-gradient-to:#ea580c var(--tw-gradient-to-position)}.to-purple-600{--tw-gradient-to:#9333ea var(--tw-gradient-to-position)}.to-red-600{--tw-gradient-to:#dc2626 var(--tw-gradient-to-position)}.to-teal-500{--tw-gradient-to:#14b8a6 var(--tw-gradient-to-position)}.to-teal-600{--tw-gradient-to:#0d9488 var(--tw-gradient-to-position)}.p-0\.5{padding:.125rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-8{padding:2rem}.px-1{padding-left:.25rem;padding-right:.25rem}.px-1\.5{padding-left:.375rem;padding-right:.375rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-3\.5{padding-top:.875rem;padding-bottom:.875rem}.py-4{padding-top:1rem;padding-bottom:1rem}.pb-2{padding-bottom:.5rem}.pb-6{padding-bottom:1.5rem}.pl-2\.5{padding-left:.625rem}.pr-3\.5{padding-right:.875rem}.pt-2\.5{padding-top:.625rem}.pt-3{padding-top:.75rem}.text-left{text-align:left}.text-center{text-align:center}.font-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.tabular-nums{--tw-numeric-spacing:tabular-nums;font-variant-numeric:var(--tw-ordinal) var(--tw-slashed-zero) var(--tw-numeric-figure) var(--tw-numeric-spacing) var(--tw-numeric-fraction)}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.leading-tight{line-height:1.25}.tracking-tight{letter-spacing:-.025em}.tracking-wider{letter-spacing:.05em}.tracking-widest{letter-spacing:.1em}.text-amber-100{--tw-text-opacity:1;color:rgb(254 243 199/var(--tw-text-opacity,1))}.text-amber-200{--tw-text-opacity:1;color:rgb(253 230 138/var(--tw-text-opacity,1))}.text-amber-300{--tw-text-opacity:1;color:rgb(252 211 77/var(--tw-text-opacity,1))}.text-amber-400{--tw-text-opacity:1;color:rgb(251 191 36/var(--tw-text-opacity,1))}.text-amber-500{--tw-text-opacity:1;color:rgb(245 158 11/var(--tw-text-opacity,1))}.text-black{--tw-text-opacity:1;color:rgb(0 0 0/var(--tw-text-opacity,1))}.text-blue-300{--tw-text-opacity:1;color:rgb(147 197 253/var(--tw-text-opacity,1))}.text-blue-400{--tw-text-opacity:1;color:rgb(96 165 250/var(--tw-text-opacity,1))}.text-blue-500{--tw-text-opacity:1;color:rgb(59 130 246/var(--tw-text-opacity,1))}.text-emerald-100{--tw-text-opacity:1;color:rgb(209 250 229/var(--tw-text-opacity,1))}.text-emerald-200{--tw-text-opacity:1;color:rgb(167 243 208/var(--tw-text-opacity,1))}.text-emerald-400{--tw-text-opacity:1;color:rgb(52 211 153/var(--tw-text-opacity,1))}.text-emerald-500{--tw-text-opacity:1;color:rgb(16 185 129/var(--tw-text-opacity,1))}.text-neutral-200{--tw-text-opacity:1;color:rgb(229 229 229/var(--tw-text-opacity,1))}.text-neutral-300{--tw-text-opacity:1;color:rgb(212 212 212/var(--tw-text-opacity,1))}.text-neutral-400{--tw-text-opacity:1;color:rgb(163 163 163/var(--tw-text-opacity,1))}.text-neutral-500{--tw-text-opacity:1;color:rgb(115 115 115/var(--tw-text-opacity,1))}.text-red-100{--tw-text-opacity:1;color:rgb(254 226 226/var(--tw-text-opacity,1))}.text-red-300{--tw-text-opacity:1;color:rgb(252 165 165/var(--tw-text-opacity,1))}.text-red-400{--tw-text-opacity:1;color:rgb(248 113 113/var(--tw-text-opacity,1))}.text-red-500{--tw-text-opacity:1;color:rgb(239 68 68/var(--tw-text-opacity,1))}.text-sky-400{--tw-text-opacity:1;color:rgb(56 189 248/var(--tw-text-opacity,1))}.text-teal-300{--tw-text-opacity:1;color:rgb(94 234 212/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.underline{text-decoration-line:underline}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.accent-emerald-500{accent-color:#10b981}.opacity-60{opacity:.6}.shadow-lg{--tw-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color),0 4px 6px -4px var(--tw-shadow-color)}.shadow-lg,.shadow-xl{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgba(0,0,0,.1),0 8px 10px -6px rgba(0,0,0,.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color),0 8px 10px -6px var(--tw-shadow-color)}.shadow-black\/40{--tw-shadow-color:rgba(0,0,0,.4);--tw-shadow:var(--tw-shadow-colored)}.shadow-emerald-500\/25{--tw-shadow-color:rgba(16,185,129,.25);--tw-shadow:var(--tw-shadow-colored)}.shadow-emerald-500\/30{--tw-shadow-color:rgba(16,185,129,.3);--tw-shadow:var(--tw-shadow-colored)}.shadow-emerald-900\/30{--tw-shadow-color:rgba(6,78,59,.3);--tw-shadow:var(--tw-shadow-colored)}.outline-none{outline:2px solid transparent;outline-offset:2px}.outline{outline-style:solid}.ring-2{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.ring-black{--tw-ring-opacity:1;--tw-ring-color:rgb(0 0 0/var(--tw-ring-opacity,1))}.blur{--tw-blur:blur(8px)}.blur,.blur-xl{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.blur-xl{--tw-blur:blur(24px)}.drop-shadow{--tw-drop-shadow:drop-shadow(0 1px 2px rgba(0,0,0,.1)) drop-shadow(0 1px 1px rgba(0,0,0,.06))}.drop-shadow,.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px)}.backdrop-blur-sm,.backdrop-filter{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.ease-in-out{transition-timing-function:cubic-bezier(.4,0,.2,1)}.ease-out{transition-timing-function:cubic-bezier(0,0,.2,1)}.hover\:border-white\/15:hover{border-color:hsla(0,0%,100%,.15)}.hover\:bg-white\/10:hover{background-color:hsla(0,0%,100%,.1)}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.hover\:opacity-100:hover{opacity:1}.focus\:border-emerald-500:focus{--tw-border-opacity:1;border-color:rgb(16 185 129/var(--tw-border-opacity,1))}.active\:bg-amber-300:active{--tw-bg-opacity:1;background-color:rgb(252 211 77/var(--tw-bg-opacity,1))}.active\:bg-blue-500\/20:active{background-color:rgba(59,130,246,.2)}.active\:bg-blue-500\/30:active{background-color:rgba(59,130,246,.3)}.active\:bg-emerald-400:active{--tw-bg-opacity:1;background-color:rgb(52 211 153/var(--tw-bg-opacity,1))}.active\:bg-neutral-800:active{--tw-bg-opacity:1;background-color:rgb(38 38 38/var(--tw-bg-opacity,1))}.active\:bg-white\/15:active{background-color:hsla(0,0%,100%,.15)}.active\:opacity-90:active{opacity:.9}.disabled\:opacity-30:disabled{opacity:.3}@media (min-width:640px){.sm\:hidden{display:none}.sm\:items-center{align-items:center}.sm\:rounded-3xl{border-radius:1.5rem}}/* tailwind:end */</style>
+  <style id="tailwind">/* tailwind:start */*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0}.right-0\.5{right:.125rem}.top-0\.5{top:.125rem}.z-50{z-index:50}.mx-3{margin-left:.75rem;margin-right:.75rem}.mx-auto{margin-left:auto;margin-right:auto}.-mr-1{margin-right:-.25rem}.-mt-0\.5{margin-top:-.125rem}.-mt-1{margin-top:-.25rem}.mb-1{margin-bottom:.25rem}.mb-2{margin-bottom:.5rem}.mb-4{margin-bottom:1rem}.mb-5{margin-bottom:1.25rem}.ml-2{margin-left:.5rem}.ml-6{margin-left:1.5rem}.mr-1\.5{margin-right:.375rem}.mr-6{margin-right:1.5rem}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-2{margin-top:.5rem}.mt-2\.5{margin-top:.625rem}.mt-3{margin-top:.75rem}.mt-4{margin-top:1rem}.mt-5{margin-top:1.25rem}.mt-6{margin-top:1.5rem}.mt-px{margin-top:1px}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.contents{display:contents}.hidden{display:none}.h-1{height:.25rem}.h-10{height:2.5rem}.h-11{height:2.75rem}.h-12{height:3rem}.h-14{height:3.5rem}.h-2\.5{height:.625rem}.h-20{height:5rem}.h-3\.5{height:.875rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-6{height:1.5rem}.h-8{height:2rem}.h-9{height:2.25rem}.max-h-\[92dvh\]{max-height:92dvh}.min-h-\[1\.5rem\]{min-height:1.5rem}.w-10{width:2.5rem}.w-11{width:2.75rem}.w-12{width:3rem}.w-14{width:3.5rem}.w-2\.5{width:.625rem}.w-20{width:5rem}.w-3\.5{width:.875rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-6{width:1.5rem}.w-8{width:2rem}.w-9{width:2.25rem}.w-full{width:100%}.min-w-0{min-width:0}.max-w-\[85\%\]{max-width:85%}.max-w-\[90\%\]{max-width:90%}.max-w-xl{max-width:36rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.list-inside{list-style-position:inside}.list-decimal{list-style-type:decimal}.list-disc{list-style-type:disc}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.justify-start{justify-content:flex-start}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-3{gap:.75rem}.space-y-1>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.25rem*var(--tw-space-y-reverse))}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.5rem*var(--tw-space-y-reverse))}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem*var(--tw-space-y-reverse))}.divide-y>:not([hidden])~:not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px*(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px*var(--tw-divide-y-reverse))}.divide-white\/5>:not([hidden])~:not([hidden]){border-color:hsla(0,0%,100%,.05)}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.break-words{overflow-wrap:break-word}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-md{border-radius:.375rem}.rounded-xl{border-radius:.75rem}.rounded-t-3xl{border-top-left-radius:1.5rem;border-top-right-radius:1.5rem}.rounded-bl-lg{border-bottom-left-radius:.5rem}.rounded-br-lg{border-bottom-right-radius:.5rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-amber-400\/20{border-color:rgba(251,191,36,.2)}.border-amber-500\/30{border-color:rgba(245,158,11,.3)}.border-blue-400\/20{border-color:rgba(96,165,250,.2)}.border-blue-500\/20{border-color:rgba(59,130,246,.2)}.border-emerald-500\/30{border-color:rgba(16,185,129,.3)}.border-neutral-800{--tw-border-opacity:1;border-color:rgb(38 38 38/var(--tw-border-opacity,1))}.border-red-500\/30{border-color:rgba(239,68,68,.3)}.border-white\/10{border-color:hsla(0,0%,100%,.1)}.border-white\/5{border-color:hsla(0,0%,100%,.05)}.bg-amber-400{--tw-bg-opacity:1;background-color:rgb(251 191 36/var(--tw-bg-opacity,1))}.bg-amber-400\/15{background-color:rgba(251,191,36,.15)}.bg-amber-400\/5{background-color:rgba(251,191,36,.05)}.bg-amber-500{--tw-bg-opacity:1;background-color:rgb(245 158 11/var(--tw-bg-opacity,1))}.bg-amber-500\/10{background-color:rgba(245,158,11,.1)}.bg-black\/80{background-color:rgba(0,0,0,.8)}.bg-blue-500{--tw-bg-opacity:1;background-color:rgb(59 130 246/var(--tw-bg-opacity,1))}.bg-blue-500\/10{background-color:rgba(59,130,246,.1)}.bg-blue-500\/15{background-color:rgba(59,130,246,.15)}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129/var(--tw-bg-opacity,1))}.bg-emerald-500\/10{background-color:rgba(16,185,129,.1)}.bg-emerald-500\/25{background-color:rgba(16,185,129,.25)}.bg-neutral-900{--tw-bg-opacity:1;background-color:rgb(23 23 23/var(--tw-bg-opacity,1))}.bg-neutral-900\/80{background-color:hsla(0,0%,9%,.8)}.bg-neutral-950{--tw-bg-opacity:1;background-color:rgb(10 10 10/var(--tw-bg-opacity,1))}.bg-red-500{--tw-bg-opacity:1;background-color:rgb(239 68 68/var(--tw-bg-opacity,1))}.bg-red-500\/10{background-color:rgba(239,68,68,.1)}.bg-teal-400\/15{background-color:rgba(45,212,191,.15)}.bg-white\/10{background-color:hsla(0,0%,100%,.1)}.bg-white\/15{background-color:hsla(0,0%,100%,.15)}.bg-white\/5{background-color:hsla(0,0%,100%,.05)}.bg-white\/\[0\.03\]{background-color:hsla(0,0%,100%,.03)}.bg-gradient-to-br{background-image:linear-gradient(to bottom right,var(--tw-gradient-stops))}.bg-gradient-to-r{background-image:linear-gradient(to right,var(--tw-gradient-stops))}.from-amber-300{--tw-gradient-from:#fcd34d var(--tw-gradient-from-position);--tw-gradient-to:rgba(252,211,77,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-amber-500\/15{--tw-gradient-from:rgba(245,158,11,.15) var(--tw-gradient-from-position);--tw-gradient-to:rgba(245,158,11,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-emerald-300{--tw-gradient-from:#6ee7b7 var(--tw-gradient-from-position);--tw-gradient-to:rgba(110,231,183,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-emerald-400{--tw-gradient-from:#34d399 var(--tw-gradient-from-position);--tw-gradient-to:rgba(52,211,153,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-emerald-500{--tw-gradient-from:#10b981 var(--tw-gradient-from-position);--tw-gradient-to:rgba(16,185,129,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-lime-300{--tw-gradient-from:#bef264 var(--tw-gradient-from-position);--tw-gradient-to:hsla(82,85%,67%,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-rose-400{--tw-gradient-from:#fb7185 var(--tw-gradient-from-position);--tw-gradient-to:rgba(251,113,133,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-sky-400{--tw-gradient-from:#38bdf8 var(--tw-gradient-from-position);--tw-gradient-to:rgba(56,189,248,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-teal-300{--tw-gradient-from:#5eead4 var(--tw-gradient-from-position);--tw-gradient-to:rgba(94,234,212,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-violet-400{--tw-gradient-from:#a78bfa var(--tw-gradient-from-position);--tw-gradient-to:rgba(167,139,250,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.via-emerald-500{--tw-gradient-to:rgba(16,185,129,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),#10b981 var(--tw-gradient-via-position),var(--tw-gradient-to)}.to-amber-500\/5{--tw-gradient-to:rgba(245,158,11,.05) var(--tw-gradient-to-position)}.to-blue-600{--tw-gradient-to:#2563eb var(--tw-gradient-to-position)}.to-cyan-600{--tw-gradient-to:#0891b2 var(--tw-gradient-to-position)}.to-green-600{--tw-gradient-to:#16a34a var(--tw-gradient-to-position)}.to-orange-600{--tw-gradient-to:#ea580c var(--tw-gradient-to-position)}.to-purple-600{--tw-gradient-to:#9333ea var(--tw-gradient-to-position)}.to-red-600{--tw-gradient-to:#dc2626 var(--tw-gradient-to-position)}.to-teal-500{--tw-gradient-to:#14b8a6 var(--tw-gradient-to-position)}.to-teal-600{--tw-gradient-to:#0d9488 var(--tw-gradient-to-position)}.p-0\.5{padding:.125rem}.p-3{padding:.75rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-8{padding:2rem}.px-1{padding-left:.25rem;padding-right:.25rem}.px-1\.5{padding-left:.375rem;padding-right:.375rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-3\.5{padding-top:.875rem;padding-bottom:.875rem}.py-4{padding-top:1rem;padding-bottom:1rem}.pb-2{padding-bottom:.5rem}.pb-3{padding-bottom:.75rem}.pb-6{padding-bottom:1.5rem}.pl-2\.5{padding-left:.625rem}.pr-3\.5{padding-right:.875rem}.pt-2\.5{padding-top:.625rem}.pt-3{padding-top:.75rem}.text-left{text-align:left}.text-center{text-align:center}.align-middle{vertical-align:middle}.font-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.italic{font-style:italic}.tabular-nums{--tw-numeric-spacing:tabular-nums;font-variant-numeric:var(--tw-ordinal) var(--tw-slashed-zero) var(--tw-numeric-figure) var(--tw-numeric-spacing) var(--tw-numeric-fraction)}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.leading-tight{line-height:1.25}.tracking-tight{letter-spacing:-.025em}.tracking-wider{letter-spacing:.05em}.tracking-widest{letter-spacing:.1em}.text-amber-100{--tw-text-opacity:1;color:rgb(254 243 199/var(--tw-text-opacity,1))}.text-amber-200{--tw-text-opacity:1;color:rgb(253 230 138/var(--tw-text-opacity,1))}.text-amber-300{--tw-text-opacity:1;color:rgb(252 211 77/var(--tw-text-opacity,1))}.text-amber-400{--tw-text-opacity:1;color:rgb(251 191 36/var(--tw-text-opacity,1))}.text-amber-500{--tw-text-opacity:1;color:rgb(245 158 11/var(--tw-text-opacity,1))}.text-black{--tw-text-opacity:1;color:rgb(0 0 0/var(--tw-text-opacity,1))}.text-blue-300{--tw-text-opacity:1;color:rgb(147 197 253/var(--tw-text-opacity,1))}.text-blue-400{--tw-text-opacity:1;color:rgb(96 165 250/var(--tw-text-opacity,1))}.text-blue-500{--tw-text-opacity:1;color:rgb(59 130 246/var(--tw-text-opacity,1))}.text-emerald-100{--tw-text-opacity:1;color:rgb(209 250 229/var(--tw-text-opacity,1))}.text-emerald-200{--tw-text-opacity:1;color:rgb(167 243 208/var(--tw-text-opacity,1))}.text-emerald-400{--tw-text-opacity:1;color:rgb(52 211 153/var(--tw-text-opacity,1))}.text-emerald-500{--tw-text-opacity:1;color:rgb(16 185 129/var(--tw-text-opacity,1))}.text-neutral-200{--tw-text-opacity:1;color:rgb(229 229 229/var(--tw-text-opacity,1))}.text-neutral-300{--tw-text-opacity:1;color:rgb(212 212 212/var(--tw-text-opacity,1))}.text-neutral-400{--tw-text-opacity:1;color:rgb(163 163 163/var(--tw-text-opacity,1))}.text-neutral-500{--tw-text-opacity:1;color:rgb(115 115 115/var(--tw-text-opacity,1))}.text-red-100{--tw-text-opacity:1;color:rgb(254 226 226/var(--tw-text-opacity,1))}.text-red-300{--tw-text-opacity:1;color:rgb(252 165 165/var(--tw-text-opacity,1))}.text-red-400{--tw-text-opacity:1;color:rgb(248 113 113/var(--tw-text-opacity,1))}.text-red-500{--tw-text-opacity:1;color:rgb(239 68 68/var(--tw-text-opacity,1))}.text-sky-400{--tw-text-opacity:1;color:rgb(56 189 248/var(--tw-text-opacity,1))}.text-teal-300{--tw-text-opacity:1;color:rgb(94 234 212/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.underline{text-decoration-line:underline}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.accent-emerald-500{accent-color:#10b981}.opacity-60{opacity:.6}.opacity-80{opacity:.8}.shadow-lg{--tw-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color),0 4px 6px -4px var(--tw-shadow-color)}.shadow-lg,.shadow-xl{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgba(0,0,0,.1),0 8px 10px -6px rgba(0,0,0,.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color),0 8px 10px -6px var(--tw-shadow-color)}.shadow-black\/40{--tw-shadow-color:rgba(0,0,0,.4);--tw-shadow:var(--tw-shadow-colored)}.shadow-emerald-500\/25{--tw-shadow-color:rgba(16,185,129,.25);--tw-shadow:var(--tw-shadow-colored)}.shadow-emerald-500\/30{--tw-shadow-color:rgba(16,185,129,.3);--tw-shadow:var(--tw-shadow-colored)}.shadow-emerald-900\/30{--tw-shadow-color:rgba(6,78,59,.3);--tw-shadow:var(--tw-shadow-colored)}.outline-none{outline:2px solid transparent;outline-offset:2px}.outline{outline-style:solid}.ring-2{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.ring-black{--tw-ring-opacity:1;--tw-ring-color:rgb(0 0 0/var(--tw-ring-opacity,1))}.blur{--tw-blur:blur(8px)}.blur,.blur-xl{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.blur-xl{--tw-blur:blur(24px)}.drop-shadow{--tw-drop-shadow:drop-shadow(0 1px 2px rgba(0,0,0,.1)) drop-shadow(0 1px 1px rgba(0,0,0,.06))}.drop-shadow,.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px)}.backdrop-blur-sm,.backdrop-filter{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.ease-in-out{transition-timing-function:cubic-bezier(.4,0,.2,1)}.ease-out{transition-timing-function:cubic-bezier(0,0,.2,1)}.hover\:border-white\/15:hover{border-color:hsla(0,0%,100%,.15)}.hover\:bg-white\/10:hover{background-color:hsla(0,0%,100%,.1)}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.hover\:opacity-100:hover{opacity:1}.focus\:border-emerald-500:focus{--tw-border-opacity:1;border-color:rgb(16 185 129/var(--tw-border-opacity,1))}.active\:bg-amber-300:active{--tw-bg-opacity:1;background-color:rgb(252 211 77/var(--tw-bg-opacity,1))}.active\:bg-blue-500\/20:active{background-color:rgba(59,130,246,.2)}.active\:bg-blue-500\/30:active{background-color:rgba(59,130,246,.3)}.active\:bg-emerald-400:active{--tw-bg-opacity:1;background-color:rgb(52 211 153/var(--tw-bg-opacity,1))}.active\:bg-neutral-800:active{--tw-bg-opacity:1;background-color:rgb(38 38 38/var(--tw-bg-opacity,1))}.active\:bg-white\/15:active{background-color:hsla(0,0%,100%,.15)}.active\:opacity-90:active{opacity:.9}.disabled\:opacity-30:disabled{opacity:.3}.disabled\:opacity-50:disabled{opacity:.5}.has-\[\:checked\]\:border-emerald-500\/60:has(:checked){border-color:rgba(16,185,129,.6)}.has-\[\:checked\]\:bg-emerald-500\/5:has(:checked){background-color:rgba(16,185,129,.05)}.has-\[\:disabled\]\:opacity-50:has(:disabled){opacity:.5}@media (min-width:640px){.sm\:hidden{display:none}.sm\:items-center{align-items:center}.sm\:rounded-3xl{border-radius:1.5rem}}/* tailwind:end */</style>
 
   <style>
     /* ============================================================
@@ -443,6 +443,43 @@
       <button id="deleteKeyBtn" type="button" class="px-4 py-3 rounded-xl bg-neutral-900 border border-neutral-800 text-red-400 active:bg-neutral-800">Smazat</button>
     </div>
 
+    <!-- Rozpoznávání řeči -->
+    <fieldset class="mt-6">
+      <legend class="flex items-center gap-2 text-sm font-semibold mb-2">
+        <span data-icon="mic" data-cls="w-4 h-4 text-emerald-400"></span>
+        Rozpoznávání řeči
+      </legend>
+      <div class="space-y-2">
+        <label class="flex items-start gap-3 p-3 rounded-xl bg-neutral-900 border border-neutral-800 has-[:checked]:border-emerald-500/60 has-[:checked]:bg-emerald-500/5 has-[:disabled]:opacity-50 cursor-pointer">
+          <input type="radio" name="sttMode" value="browser" class="mt-0.5 w-4 h-4 accent-emerald-500" />
+          <span>
+            <span class="block text-sm font-medium">Prohlížeč</span>
+            <span class="block text-xs text-neutral-400 mt-0.5">Rychlé, s živým přepisem. Výslovnost nehodnotí a rozumí jen němčině.</span>
+          </span>
+        </label>
+        <label class="flex items-start gap-3 p-3 rounded-xl bg-neutral-900 border border-neutral-800 has-[:checked]:border-emerald-500/60 has-[:checked]:bg-emerald-500/5 has-[:disabled]:opacity-50 cursor-pointer">
+          <input type="radio" name="sttMode" value="gemini" class="mt-0.5 w-4 h-4 accent-emerald-500" />
+          <span>
+            <span class="block text-sm font-medium">Gemini (nahrávka)</span>
+            <span class="block text-xs text-neutral-400 mt-0.5">Upozorní na chybnou výslovnost a rozumí i češtině. Odpověď trvá o chvilku déle a nahrávka se posílá do Google Gemini.</span>
+          </span>
+        </label>
+      </div>
+      <p id="sttNote" class="hidden text-xs text-amber-300 mt-2"></p>
+    </fieldset>
+
+    <!-- Nezhasínat displej -->
+    <label class="mt-3 flex items-start gap-3 p-3 rounded-xl bg-neutral-900 border border-neutral-800 has-[:disabled]:opacity-50 cursor-pointer">
+      <input id="wakeToggle" type="checkbox" class="mt-0.5 w-4 h-4 accent-emerald-500" />
+      <span>
+        <span class="flex items-center gap-1.5 text-sm font-medium">
+          <span data-icon="sun" data-cls="w-4 h-4 text-amber-300"></span>
+          Nezhasínat displej během konverzace
+        </span>
+        <span id="wakeNote" class="block text-xs text-neutral-400 mt-0.5">Po 5 minutách bez aktivity se displej zase může zhasnout.</span>
+      </span>
+    </label>
+
     <div class="mt-5 p-4 rounded-2xl bg-neutral-900 border border-white/5 text-sm leading-relaxed">
       <p class="font-semibold mb-2">Jak získat klíč zdarma:</p>
       <ol class="list-decimal list-inside space-y-1 text-neutral-300">
@@ -528,10 +565,26 @@ Formát tvé odpovědi musí být VŽDY striktně rozdělen na dvě části odd�
   // Doplňující pravidla (formát pro hlasový výstup)
   const SYSTEM_EXTRA =
 `Další pravidla:
-- Nepiš nadpisy "Část 1" ani "Část 2", jen samotný text obou částí oddělený '|||'.
+- Formát rozšiř o třetí část: za část 2 vždy přidej '|||' a pak Část 3 – přesný český překlad části 2. Celá odpověď tedy vypadá takto: oprava ||| německá reakce ||| český překlad
+- Nepiš nadpisy "Část 1", "Část 2" ani "Část 3", jen samotný text částí oddělený '|||'.
 - Nepoužívej markdown, odrážky ani emoji.
 - Uživatel mluví přes rozpoznávání řeči, takže chybějící interpunkci a velká písmena neopravuj.
 - Pokud uživatel odpoví česky, v části 1 mu česky ukaž, jak se to řekne německy.`;
+
+  // Přidává se jen k dotazům, kde uživatel poslal zvukovou nahrávku (režim "Gemini")
+  const AUDIO_RULES =
+`Poslední zpráva uživatele je zvuková nahrávka místo textu. Proto:
+- Odpověď začni přesným přepisem toho, co uživatel řekl, v jazyce, kterým mluvil, včetně jeho chyb. Za přepis dej '|||'. Celá odpověď tedy vypadá: přepis ||| oprava ||| německá reakce ||| český překlad
+- Pokud uživatel některé slovo výrazně špatně vyslovil (např. ü, ö, ä, ch, r, dlouhé samohlásky), zmiň to v opravě jednou krátkou českou větou. Drobnosti nekomentuj.
+- Pokud nahrávce nerozumíš, napiš jako přepis '?' a v opravě česky popros o zopakování.`;
+
+  // Nápověda – samostatný dotaz, neukládá se do historie konverzace
+  const HINT_SYSTEM =
+`Jsi pomocník pro úplného začátečníka v němčině (úroveň A1). Dostaneš dosavadní konverzaci uživatele s lektorem.
+Navrhni přesně 3 různé, velmi jednoduché odpovědi (maximálně 6 slov) na poslední otázku lektora, které by uživatel mohl říct.
+Každou napiš na samostatný řádek ve tvaru: německá věta ||| český překlad
+Nepiš nic jiného – žádný úvod, číslování, markdown ani emoji.`;
+  const HINT_REQUEST = 'Nevím, jak odpovědět. Navrhni mi prosím 3 jednoduché odpovědi.';
 
   // Barvy jsou celé názvy tříd (Tailwind je při buildu najde ve zdrojáku)
   const TOPICS = [
@@ -568,6 +621,19 @@ Formát tvé odpovědi musí být VŽDY striktně rozdělen na dvě části odd�
   let germanVoice = null;
   let voicesChecked = false;
 
+  // Režim rozpoznávání řeči: 'browser' (Web Speech API) | 'gemini' (nahrávka → Gemini)
+  const LS_STT = 'vysilacka_stt_mode';
+  const LS_WAKE = 'vysilacka_wake';
+  const canRecord = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia) &&
+    !!(window.AudioContext || window.webkitAudioContext);
+  function getSttMode() {
+    let m = '';
+    try { m = localStorage.getItem(LS_STT) || ''; } catch (_) { /* ignorovat */ }
+    if (m === 'gemini' && canRecord) return 'gemini';
+    if (m === 'browser' && SR) return 'browser';
+    return SR ? 'browser' : (canRecord ? 'gemini' : 'none');
+  }
+
   // ---------------------------------------------------------------
   // 3) DOM
   // ---------------------------------------------------------------
@@ -585,6 +651,8 @@ Formát tvé odpovědi musí být VŽDY striktně rozdělen na dvě části odd�
     modal: $('settingsModal'), modalClose: $('settingsClose'), apiKeyInput: $('apiKeyInput'),
     toggleKeyBtn: $('toggleKeyBtn'), toggleKeyIcon: $('toggleKeyIcon'), rememberKey: $('rememberKey'), saveKeyBtn: $('saveKeyBtn'), deleteKeyBtn: $('deleteKeyBtn'),
     keyStatus: $('keyStatus'), testVoiceBtn: $('testVoiceBtn'), voiceInfo: $('voiceInfo'), modelInfo: $('modelInfo'),
+    sttRadios: Array.from(document.querySelectorAll('input[name="sttMode"]')), sttNote: $('sttNote'),
+    wakeToggle: $('wakeToggle'), wakeNote: $('wakeNote'),
   };
 
   // ---------------------------------------------------------------
@@ -621,6 +689,9 @@ Formát tvé odpovědi musí být VŽDY striktně rozdělen na dvě části odd�
     keyboard: '<rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/>',
     send: '<path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/>',
     replay: '<path d="M1 4v6h6"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>',
+    languages: '<path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/>',
+    bulb: '<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6M10 22h4"/>',
+    sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>',
   };
   const FILLED_ICONS = new Set(['stop', 'dots']);
 
@@ -719,6 +790,7 @@ Formát tvé odpovědi musí být VŽDY striktně rozdělen na dvě části odd�
     el.rememberKey.checked = !getKey() || !!safeStorageGet(localStorage);
     refreshKeyUI();
     updateVoiceInfo();
+    refreshPrefsUI();
     el.modal.classList.remove('hidden');
     if (focusKey && !getKey()) setTimeout(() => el.apiKeyInput.focus(), 50);
   }
@@ -797,7 +869,7 @@ Formát tvé odpovědi musí být VŽDY striktně rozdělen na dvě části odd�
     try {
       const AC = window.AudioContext || window.webkitAudioContext;
       if (AC) {
-        audioCtx = new AC();
+        if (!audioCtx) audioCtx = new AC();
         const buffer = audioCtx.createBuffer(1, 1, 22050);
         const src = audioCtx.createBufferSource();
         src.buffer = buffer;
@@ -1046,21 +1118,35 @@ Formát tvé odpovědi musí být VŽDY striktně rozdělen na dvě části odd�
     requestAnimationFrame(() => { el.chat.scrollTop = el.chat.scrollHeight; });
   }
 
-  function addUserBubble(text) {
+  function addUserBubble(text, opts = {}) {
     const wrap = document.createElement('div');
     wrap.className = 'flex justify-end msg-in';
     const bubble = document.createElement('div');
     bubble.className = 'max-w-[85%] px-4 py-2.5 rounded-3xl rounded-br-lg bg-gradient-to-br from-emerald-500 to-teal-600 text-white text-base leading-snug shadow-lg shadow-emerald-900/30';
     bubble.lang = 'de';
-    bubble.textContent = text;
+    if (opts.voice) {
+      const icon = document.createElement('span');
+      icon.className = 'inline-block align-middle mr-1.5 -mt-0.5 opacity-80';
+      icon.innerHTML = svg('mic', 'w-4 h-4');
+      bubble.appendChild(icon);
+    }
+    const t = document.createElement('span');
+    t.dataset.role = 'text';
+    t.textContent = text;
+    bubble.appendChild(t);
     wrap.appendChild(bubble);
     el.messages.appendChild(wrap);
     scrollToBottom();
     return wrap;
   }
 
+  function setUserBubbleText(wrap, text) {
+    const t = wrap && wrap.querySelector('[data-role="text"]');
+    if (t) t.textContent = text;
+  }
+
   /** Bublina neúspěšné zprávy – přidá tlačítko "Zkusit znovu". */
-  function markFailed(wrap, text) {
+  function markFailed(wrap, text, audio) {
     if (!wrap || wrap.querySelector('.retry-btn')) return;
     wrap.classList.add('flex-col', 'items-end');
     const btn = document.createElement('button');
@@ -1069,14 +1155,47 @@ Formát tvé odpovědi musí být VŽDY striktně rozdělen na dvě části odd�
     btn.textContent = '↻ Neodesláno – zkusit znovu';
     btn.addEventListener('click', () => {
       btn.remove();
-      sendToTutor(text, { bubble: wrap });
+      sendToTutor(text, { bubble: wrap, audio });
     });
     wrap.appendChild(btn);
   }
 
   const PRAISE_RE = /^(skvěl|výborn|super|perfekt|správn|bezva|paráda|přesně|dobře|výtečn|jdeme|pojďme)/i;
 
-  function addTutorBubble(cz, de) {
+  /** Malé tlačítko pod bublinou (Přeložit / Nápověda). */
+  function makeChip(icon, label) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-medium text-neutral-300 active:bg-white/15 disabled:opacity-50';
+    b.innerHTML = svg(icon, 'w-3.5 h-3.5');
+    const span = document.createElement('span');
+    span.textContent = label;
+    b.appendChild(span);
+    return b;
+  }
+  const setChipLabel = (chip, text) => { chip.lastElementChild.textContent = text; };
+
+  /** Tlačítko pro přehrání německé věty. */
+  function makePlayButton(de, size = 'w-9 h-9') {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = `no-select shrink-0 ${size} rounded-full bg-blue-500/15 border border-blue-400/20 text-blue-300 active:bg-blue-500/30 flex items-center justify-center`;
+    b.setAttribute('aria-label', 'Přehrát znovu');
+    b.title = 'Přehrát';
+    b.innerHTML = svg('volume', 'w-4 h-4');
+    b.addEventListener('click', () => {
+      if (app.state === 'listening' || app.state === 'thinking') return;
+      unlockAudio();
+      keepAwake();
+      speak(de);
+    });
+    return b;
+  }
+
+  function addTutorBubble(cz, de, tr) {
+    // Nápověda dává smysl jen u poslední otázky lektora
+    el.messages.querySelectorAll('.hint-chip').forEach((b) => b.remove());
+
     const wrap = document.createElement('div');
     wrap.className = 'flex justify-start msg-in';
     const bubble = document.createElement('div');
@@ -1102,24 +1221,135 @@ Formát tvé odpovědi musí být VŽDY striktně rozdělen na dvě části odd�
     deText.lang = 'de';
     deText.className = 'flex-1 text-lg leading-snug text-white';
     deText.textContent = de;
-
-    const replay = document.createElement('button');
-    replay.type = 'button';
-    replay.className = 'no-select shrink-0 w-9 h-9 -mr-1 rounded-full bg-blue-500/15 border border-blue-400/20 text-blue-300 active:bg-blue-500/30 flex items-center justify-center';
-    replay.setAttribute('aria-label', 'Přehrát znovu');
+    const replay = makePlayButton(de);
+    replay.classList.add('-mr-1');
     replay.title = 'Přehrát znovu';
-    replay.innerHTML = svg('volume', 'w-4 h-4');
-    replay.addEventListener('click', () => {
-      if (app.state === 'listening' || app.state === 'thinking') return;
-      unlockAudio();
-      speak(de);
-    });
-
     deRow.append(deText, replay);
     bubble.appendChild(deRow);
+
+    const actions = document.createElement('div');
+    actions.className = 'no-select flex flex-wrap gap-2 px-4 pb-3 -mt-1';
+
+    if (tr) {
+      const trText = document.createElement('p');
+      trText.lang = 'cs';
+      trText.className = 'hidden px-4 pb-3 -mt-1 text-sm italic leading-snug text-neutral-400';
+      trText.textContent = tr;
+      bubble.appendChild(trText);
+      const trBtn = makeChip('languages', 'Přeložit');
+      trBtn.setAttribute('aria-expanded', 'false');
+      trBtn.addEventListener('click', () => {
+        const show = trText.classList.contains('hidden');
+        trText.classList.toggle('hidden', !show);
+        setChipLabel(trBtn, show ? 'Skrýt překlad' : 'Přeložit');
+        trBtn.setAttribute('aria-expanded', String(show));
+      });
+      actions.appendChild(trBtn);
+    }
+
+    const hintBtn = makeChip('bulb', 'Nápověda');
+    hintBtn.classList.add('hint-chip');
+    hintBtn.addEventListener('click', () => toggleHint(wrap, hintBtn));
+    actions.appendChild(hintBtn);
+    bubble.appendChild(actions);
+
     wrap.appendChild(bubble);
     el.messages.appendChild(wrap);
     scrollToBottom();
+    return wrap;
+  }
+
+  /** Rozparsuje nápovědu: řádky "německy ||| česky". */
+  function parseHints(raw) {
+    const lines = raw.split('\n')
+      .map((line) => line.replace(/^\s*(\d+[.)]|[-*•])\s*/, '').replace(/\*\*/g, '').trim())
+      .filter(Boolean);
+    const withSep = lines.filter((line) => line.includes(SEPARATOR));
+    const unquote = (x) => x.trim().replace(/^["„“'»]+|["“”'«]+$/g, '').trim();
+    return (withSep.length ? withSep : lines)
+      .map((line) => {
+        const [de, ...cz] = line.split(SEPARATOR);
+        return { de: unquote(de), cz: unquote(cz.join(' ')) };
+      })
+      .filter((h) => h.de)
+      .slice(0, 3);
+  }
+
+  function renderHintCard(afterEl, hints) {
+    const card = document.createElement('div');
+    card.className = 'msg-in ml-2 mr-6 p-3 rounded-2xl border border-amber-400/20 bg-amber-400/5';
+    const title = document.createElement('p');
+    title.className = 'flex items-center gap-1.5 text-xs font-semibold text-amber-200 mb-1';
+    title.innerHTML = svg('bulb', 'w-4 h-4 text-amber-300');
+    title.appendChild(document.createTextNode('Můžeš odpovědět třeba:'));
+    const list = document.createElement('div');
+    list.className = 'divide-y divide-white/5';
+    hints.forEach((h) => {
+      const row = document.createElement('div');
+      row.className = 'flex items-center gap-3 py-2';
+      const texts = document.createElement('div');
+      texts.className = 'flex-1 min-w-0';
+      const de = document.createElement('p');
+      de.lang = 'de';
+      de.className = 'text-base text-white leading-snug';
+      de.textContent = h.de;
+      texts.appendChild(de);
+      if (h.cz) {
+        const cz = document.createElement('p');
+        cz.lang = 'cs';
+        cz.className = 'text-xs text-neutral-400 leading-snug';
+        cz.textContent = h.cz;
+        texts.appendChild(cz);
+      }
+      row.append(texts, makePlayButton(h.de, 'w-8 h-8'));
+      list.appendChild(row);
+    });
+    card.append(title, list);
+    afterEl.after(card);
+    scrollToBottom();
+    return card;
+  }
+
+  /** Nápověda k poslední otázce lektora (první klepnutí načte, další skryje/zobrazí). */
+  async function toggleHint(wrap, btn) {
+    if (wrap.hintCard) {
+      const hidden = wrap.hintCard.classList.toggle('hidden');
+      setChipLabel(btn, hidden ? 'Nápověda' : 'Skrýt nápovědu');
+      return;
+    }
+    if (app.state === 'thinking' || app.state === 'listening') return;
+    const h = trimmedHistory();
+    if (!h.length || h[h.length - 1].role !== 'model') return;
+    unlockAudio();
+    stopSpeaking();
+    keepAwake();
+    hideBanner();
+    btn.disabled = true;
+    setChipLabel(btn, 'Hledám…');
+    setState('thinking');
+    const convId = app.convId;
+    try {
+      const raw = await callGemini({
+        system: HINT_SYSTEM,
+        contents: [...h, { role: 'user', parts: [{ text: HINT_REQUEST }] }],
+      });
+      if (convId !== app.convId) return;
+      const hints = parseHints(raw);
+      if (!hints.length) throw new TutorError('empty', 'Nápovědu se nepodařilo vytvořit. Zkus to znovu.');
+      wrap.hintCard = renderHintCard(wrap, hints);
+      setChipLabel(btn, 'Skrýt nápovědu');
+    } catch (err) {
+      if (convId !== app.convId) return;
+      setChipLabel(btn, 'Nápověda');
+      showBanner(err instanceof TutorError ? err.message : 'Nápovědu se nepodařilo načíst. Zkus to znovu.', 'error', 7000);
+      if (err.kind === 'badkey' || err.kind === 'nokey') openSettings(false);
+      console.error(err);
+    } finally {
+      if (convId === app.convId) {
+        btn.disabled = false;
+        if (app.state === 'thinking') setState('ready');
+      }
+    }
   }
 
   let typingEl = null;
@@ -1143,11 +1373,12 @@ Formát tvé odpovědi musí být VŽDY striktně rozdělen na dvě části odd�
     constructor(kind, message) { super(message); this.kind = kind; }
   }
 
-  function buildSystemInstruction() {
+  function buildSystemInstruction(opts = {}) {
     let text = `${SYSTEM_PROMPT}\n\n${SYSTEM_EXTRA}`;
     if (app.topic) {
       text += `\n\nTéma konverzace: ${app.topic.label}. Situace: ${app.topic.scenario} Drž se tohoto tématu.`;
     }
+    if (opts.audio) text += `\n\n${AUDIO_RULES}`;
     return text;
   }
 
@@ -1178,7 +1409,11 @@ Formát tvé odpovědi musí být VŽDY striktně rozdělen na dvě části odd�
       : `Bezplatný limit pro ${model} je vyčerpaný – dočasně používám jiný model.`, 'warn', 6000);
   }
 
-  async function callGemini() {
+  /**
+   * @param {object} opts  { audio: poslední zpráva je nahrávka,
+   *                         system/contents: vlastní instrukce a obsah (nápověda) }
+   */
+  async function callGemini(opts = {}) {
     const key = getKey();
     if (!key) throw new TutorError('nokey', 'Chybí API klíč. Zadej ho v nastavení (ozubené kolo vpravo nahoře).');
     // Hlavička HTTP smí obsahovat jen ASCII – jinak by fetch spadl s matoucí "síťovou" chybou
@@ -1190,8 +1425,8 @@ Formát tvé odpovědi musí být VŽDY striktně rozdělen na dvě části odd�
     }
 
     const base = {
-      system_instruction: { parts: [{ text: buildSystemInstruction() }] },
-      contents: trimmedHistory(),
+      system_instruction: { parts: [{ text: opts.system || buildSystemInstruction(opts) }] },
+      contents: opts.contents || trimmedHistory(),
     };
 
     for (const model of MODELS) {
@@ -1208,7 +1443,7 @@ Formát tvé odpovědi musí být VŽDY striktně rozdělen na dvě části odd�
 
     const quotaLeft = MODELS.some((m) => modelSkipUntil[m] !== Infinity);
     if (quotaLeft) {
-      throw new TutorError('quota', 'Došel bezplatný limit dotazů. Zkus to za minutu; denní limit se obnovuje v 9:00 ráno.');
+      throw new TutorError('quota', 'Došel bezplatný limit dotazů. Zkus to za minutu; denní limit se obnovuje kolem 9:00 ráno.');
     }
     throw new TutorError('api', 'Žádný z modelů Gemini teď není dostupný. Zkus to prosím později.');
   }
@@ -1305,27 +1540,39 @@ Formát tvé odpovědi musí být VŽDY striktně rozdělen na dvě části odd�
     throw new TutorError('server', 'Služba Google je teď přetížená. Zkus to za chvíli znovu.');
   }
 
-  /** Rozdělí odpověď na českou opravu a německou část. */
-  function parseReply(raw) {
-    const stripLabel = (s) => s
+  /** Odstraní případné nadpisy částí ("Část 2:", "Přepis:" …) a markdown. */
+  function stripLabel(s) {
+    return s
       .replace(/^\s*(\*\*)?\s*(část|teil|part)\s*\d\s*(\([^)]*\))?\s*:?\s*(\*\*)?\s*/i, '')
+      .replace(/^\s*(\*\*)?\s*(přepis|transkript|transcript|překlad|oprava)\s*(\([^)]*\))?\s*:\s*(\*\*)?\s*/i, '')
       .replace(/\*\*/g, '')
       .trim();
+  }
 
-    const idx = raw.indexOf(SEPARATOR);
-    if (idx === -1) {
-      return { cz: '', de: stripLabel(raw) };
+  /**
+   * Rozdělí odpověď lektora podle '|||':
+   *   text:  oprava ||| německy ||| překlad
+   *   audio: přepis ||| oprava ||| německy ||| překlad
+   * Chybějící části snese (bez oddělovače = vše je německá odpověď).
+   */
+  function parseReply(raw, opts = {}) {
+    const parts = raw.split(SEPARATOR).map(stripLabel);
+    let transcript = '';
+    if (opts.audio && parts.length >= 3) {
+      transcript = parts.shift().replace(/^["„“'»]+|["“”'«]+$/g, '').trim();
     }
-    const cz = stripLabel(raw.slice(0, idx));
-    const de = stripLabel(raw.slice(idx + SEPARATOR.length).split(SEPARATOR).join(' '));
-    if (!de) return { cz: '', de: cz };
-    return { cz, de };
+    if (parts.length === 1) return { transcript, cz: '', de: parts[0], tr: '' };
+    const [cz, de, ...rest] = parts;
+    const tr = rest.filter(Boolean).join(' ').trim();
+    if (!de) return { transcript, cz: '', de: cz, tr };
+    return { transcript, cz, de, tr };
   }
 
   /**
    * Odešle zprávu lektorovi.
-   * @param {string} text   text uživatele
-   * @param {object} opts   { hidden: nezobrazovat v chatu, bubble: existující bublina (opakování) }
+   * @param {string} text   text uživatele (u nahrávky prázdný)
+   * @param {object} opts   { hidden: nezobrazovat v chatu, bubble: existující bublina (opakování),
+   *                          audio: { data: base64 WAV, seconds } }
    */
   async function sendToTutor(text, opts = {}) {
     if (app.state === 'thinking') return;
@@ -1337,29 +1584,48 @@ Formát tvé odpovědi musí být VŽDY striktně rozdělen na dvě části odd�
 
     hideBanner();
     stopSpeaking();
+    keepAwake();
     el.topicPicker.classList.add('hidden');
 
+    const audio = opts.audio || null;
     let bubble = opts.bubble || null;
-    if (!opts.hidden && !bubble) bubble = addUserBubble(text);
+    if (!opts.hidden && !bubble) {
+      bubble = audio
+        ? addUserBubble(`Hlasová zpráva · ${Math.max(1, Math.round(audio.seconds))} s`, { voice: true })
+        : addUserBubble(text);
+    }
 
-    app.history.push({ role: 'user', parts: [{ text }] });
+    const userEntry = audio
+      ? { role: 'user', parts: [{ inline_data: { mime_type: 'audio/wav', data: audio.data } }, { text: '(Moje odpověď je v nahrávce.)' }] }
+      : { role: 'user', parts: [{ text }] };
+    app.history.push(userEntry);
     setState('thinking');
     showTyping();
     const convId = app.convId;
 
     try {
-      const raw = await callGemini();
+      const raw = await callGemini({ audio: !!audio });
       if (convId !== app.convId) return; // mezitím začala nová konverzace
       hideTyping();
-      app.history.push({ role: 'model', parts: [{ text: raw }] });
+      const reply = parseReply(raw, { audio: !!audio });
+
+      let modelText = raw;
+      if (audio) {
+        // Nahrávku v historii nahradíme přepisem – další dotazy jsou menší a levnější
+        userEntry.parts = [{ text: reply.transcript || '(nesrozumitelná hlasová zpráva)' }];
+        if (reply.transcript) {
+          setUserBubbleText(bubble, reply.transcript);
+          modelText = raw.slice(raw.indexOf(SEPARATOR) + SEPARATOR.length).trim();
+        }
+      }
+      app.history.push({ role: 'model', parts: [{ text: modelText }] });
       // Držíme v paměti jen rozumnou délku historie
       if (app.history.length > MAX_HISTORY * 2) app.history = app.history.slice(-MAX_HISTORY * 2);
 
-      const { cz, de } = parseReply(raw);
-      addTutorBubble(cz, de);
-      app.lastGerman = de;
+      addTutorBubble(reply.cz, reply.de, reply.tr);
+      app.lastGerman = reply.de;
       el.replayLastBtn.disabled = false;
-      speak(de); // nahlas se čte jen německá část
+      speak(reply.de); // nahlas se čte jen německá část
     } catch (err) {
       if (convId !== app.convId) return;
       hideTyping();
@@ -1372,7 +1638,7 @@ Formát tvé odpovědi musí být VŽDY striktně rozdělen na dvě části odd�
         // Nepovedl se start tématu → zobrazit znovu výběr
         if (!app.history.length) el.topicPicker.classList.remove('hidden');
       } else {
-        markFailed(bubble, text);
+        markFailed(bubble, text, audio);
       }
       console.error(err);
     }
@@ -1420,6 +1686,8 @@ Formát tvé odpovědi musí být VŽDY striktně rozdělen na dvě části odd�
   function resetConversation(showPicker = true) {
     stopSpeaking();
     abortListening();
+    abortRecording();
+    releaseWake();
     hideTyping();
     app.convId++;
     app.history = [];
@@ -1438,6 +1706,7 @@ Formát tvé odpovědi musí být VŽDY striktně rozdělen na dvě části odd�
   el.replayLastBtn.addEventListener('click', () => {
     if (!app.lastGerman || app.state === 'listening' || app.state === 'thinking') return;
     unlockAudio();
+    keepAwake();
     speak(app.lastGerman);
   });
 
@@ -1609,18 +1878,301 @@ Formát tvé odpovědi musí být VŽDY striktně rozdělen na dvě části odd�
   }
 
   // ---------------------------------------------------------------
+  // 12b) NAHRÁVÁNÍ PRO GEMINI (režim "Gemini")
+  //     Zvuk se zachytává přes Web Audio a kóduje do WAV 16 kHz mono –
+  //     formát, který Gemini spolehlivě přijímá na všech platformách
+  //     (MediaRecorder dává WebM/MP4, které Gemini oficiálně nepodporuje).
+  // ---------------------------------------------------------------
+  const REC_MAX_MS = 30000;          // nejdelší nahrávka
+  const REC_KEEP_MIC_MS = 60000;     // mikrofon nechat chvíli otevřený → další nahrávka začne hned
+  const REC_TAIL_MS = 200;           // po puštění tlačítka ještě chvilku nahrávat (konec slova)
+  const recorder = {
+    pressed: false, finished: true, session: 0,
+    stream: null, source: null, proc: null,
+    chunks: [], length: 0, peak: 0, rate: 48000,
+    startedAt: 0, tick: null, releaseTimer: null,
+  };
+
+  function getAudioCtx() {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!audioCtx) audioCtx = new AC();
+    if (audioCtx.state === 'suspended' && audioCtx.resume) audioCtx.resume().catch(() => {});
+    return audioCtx;
+  }
+
+  async function getMicStream() {
+    clearTimeout(recorder.releaseTimer);
+    if (recorder.stream && recorder.stream.getAudioTracks().some((t) => t.readyState === 'live')) {
+      return recorder.stream;
+    }
+    recorder.stream = await navigator.mediaDevices.getUserMedia({
+      audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true, autoGainControl: true },
+    });
+    return recorder.stream;
+  }
+
+  function releaseMic() {
+    clearTimeout(recorder.releaseTimer);
+    if (recorder.stream) recorder.stream.getTracks().forEach((t) => t.stop());
+    recorder.stream = null;
+  }
+
+  function disconnectRecorder() {
+    clearInterval(recorder.tick);
+    if (recorder.proc) recorder.proc.onaudioprocess = null;
+    try { if (recorder.source) recorder.source.disconnect(); } catch (_) { /* ignorovat */ }
+    try { if (recorder.proc) recorder.proc.disconnect(); } catch (_) { /* ignorovat */ }
+    recorder.source = recorder.proc = null;
+  }
+
+  /** Spojí zachycené bloky do jednoho pole. */
+  function mergeChunks(chunks, length) {
+    const out = new Float32Array(length);
+    let offset = 0;
+    for (const c of chunks) { out.set(c, offset); offset += c.length; }
+    return out;
+  }
+
+  /** Převzorkování (průměrováním) např. 48 kHz → 16 kHz. */
+  function downsample(buf, inRate, outRate) {
+    if (outRate >= inRate) return buf;
+    const ratio = inRate / outRate;
+    const len = Math.floor(buf.length / ratio);
+    const out = new Float32Array(len);
+    for (let i = 0; i < len; i++) {
+      const from = Math.floor(i * ratio);
+      const to = Math.min(Math.floor((i + 1) * ratio), buf.length);
+      let sum = 0;
+      for (let j = from; j < to; j++) sum += buf[j];
+      out[i] = to > from ? sum / (to - from) : 0;
+    }
+    return out;
+  }
+
+  /** PCM 16 bit mono WAV. */
+  function encodeWav(samples, rate) {
+    const buffer = new ArrayBuffer(44 + samples.length * 2);
+    const view = new DataView(buffer);
+    const str = (offset, text) => { for (let i = 0; i < text.length; i++) view.setUint8(offset + i, text.charCodeAt(i)); };
+    str(0, 'RIFF');
+    view.setUint32(4, 36 + samples.length * 2, true);
+    str(8, 'WAVE');
+    str(12, 'fmt ');
+    view.setUint32(16, 16, true);       // velikost fmt bloku
+    view.setUint16(20, 1, true);        // PCM
+    view.setUint16(22, 1, true);        // mono
+    view.setUint32(24, rate, true);
+    view.setUint32(28, rate * 2, true); // bajtů za sekundu
+    view.setUint16(32, 2, true);        // zarovnání bloku
+    view.setUint16(34, 16, true);       // bitů na vzorek
+    str(36, 'data');
+    view.setUint32(40, samples.length * 2, true);
+    for (let i = 0, o = 44; i < samples.length; i++, o += 2) {
+      const x = Math.max(-1, Math.min(1, samples[i]));
+      view.setInt16(o, x < 0 ? x * 0x8000 : x * 0x7fff, true);
+    }
+    return new Uint8Array(buffer);
+  }
+
+  function bytesToBase64(bytes) {
+    let bin = '';
+    for (let i = 0; i < bytes.length; i += 0x8000) {
+      bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+    }
+    return btoa(bin);
+  }
+
+  async function startRecording() {
+    if (!canRecord) {
+      showBanner('Tento prohlížeč neumí nahrávat zvuk. V nastavení přepni rozpoznávání na „Prohlížeč“, nebo piš.', 'error', 8000);
+      return;
+    }
+    if (!window.isSecureContext) {
+      showBanner('Mikrofon funguje jen na zabezpečené adrese (https://). Otevři aplikaci přes GitHub Pages.', 'error', 10000);
+      return;
+    }
+    const session = ++recorder.session;
+    Object.assign(recorder, { pressed: true, finished: false, chunks: [], length: 0, peak: 0, startedAt: Date.now() });
+    hideBanner();
+    setState('listening');
+    el.transcript.textContent = 'Nahrávám…';
+    if (navigator.vibrate) navigator.vibrate(30);
+    const ctx = getAudioCtx();
+
+    let stream;
+    try {
+      stream = await getMicStream();
+    } catch (err) {
+      if (session !== recorder.session) return;
+      recorder.pressed = false;
+      recorder.finished = true;
+      el.transcript.textContent = '';
+      setState('ready');
+      showBanner(err && err.name === 'NotAllowedError'
+        ? 'Přístup k mikrofonu je zakázaný. Povol mikrofon pro tuto stránku v nastavení prohlížeče (ikona zámku v adresním řádku).'
+        : err && err.name === 'NotFoundError'
+          ? 'Nenašel jsem mikrofon, nebo ho používá jiná aplikace.'
+          : 'Nepodařilo se spustit mikrofon. Zkus to znovu.', 'error', 12000);
+      return;
+    }
+    if (session !== recorder.session || recorder.finished) return; // mezitím zrušeno/dokončeno
+
+    recorder.rate = ctx.sampleRate;
+    recorder.source = ctx.createMediaStreamSource(stream);
+    recorder.proc = ctx.createScriptProcessor(4096, 1, 1);
+    recorder.proc.onaudioprocess = (e) => {
+      if (session !== recorder.session || recorder.finished) return;
+      const data = e.inputBuffer.getChannelData(0);
+      recorder.chunks.push(new Float32Array(data));
+      recorder.length += data.length;
+      for (let i = 0; i < data.length; i++) {
+        const a = Math.abs(data[i]);
+        if (a > recorder.peak) recorder.peak = a;
+      }
+      e.outputBuffer.getChannelData(0).fill(0); // na výstup ticho (žádná zpětná vazba)
+    };
+    recorder.source.connect(recorder.proc);
+    recorder.proc.connect(ctx.destination);
+    recorder.tick = setInterval(() => {
+      if (session !== recorder.session || !recorder.pressed) return;
+      const elapsed = Date.now() - recorder.startedAt;
+      el.transcript.textContent = `Nahrávám… ${Math.floor(elapsed / 1000)} s`;
+      if (elapsed > REC_MAX_MS) stopRecording();
+    }, 250);
+  }
+
+  function stopRecording() {
+    if (!recorder.pressed) return;
+    recorder.pressed = false;
+    const session = recorder.session;
+    setState('thinking');
+    setTimeout(() => finishRecording(session), REC_TAIL_MS);
+  }
+
+  function finishRecording(session) {
+    if (session !== recorder.session || recorder.finished) return;
+    recorder.finished = true;
+    recorder.pressed = false;
+    disconnectRecorder();
+    clearTimeout(recorder.releaseTimer);
+    recorder.releaseTimer = setTimeout(releaseMic, REC_KEEP_MIC_MS);
+    el.transcript.textContent = '';
+    setState('ready');
+
+    const seconds = recorder.length / recorder.rate;
+    if (seconds < 0.5) {
+      if (Date.now() - recorder.startedAt > 700) {
+        showBanner('Nahrávka je moc krátká. Drž tlačítko po celou dobu mluvení.', 'warn', 4000);
+      }
+      return;
+    }
+    if (recorder.peak < 0.02) {
+      showBanner('Nic jsem neslyšel – zkontroluj mikrofon a mluv blíž k telefonu.', 'warn', 5000);
+      return;
+    }
+    const samples = mergeChunks(recorder.chunks, recorder.length);
+    recorder.chunks = [];
+    const wav = encodeWav(downsample(samples, recorder.rate, 16000), 16000);
+    sendToTutor('', { audio: { data: bytesToBase64(wav), seconds } });
+  }
+
+  /** Okamžité zrušení nahrávání bez odeslání. */
+  function abortRecording() {
+    recorder.session++;
+    recorder.pressed = false;
+    recorder.finished = true;
+    disconnectRecorder();
+    recorder.chunks = [];
+  }
+
+  // ---------------------------------------------------------------
+  // 12c) NEZHASÍNAT DISPLEJ (Screen Wake Lock API)
+  //     Drží displej rozsvícený během konverzace; po 5 minutách bez
+  //     aktivity se zámek uvolní (šetří baterii). Dá se vypnout v nastavení.
+  // ---------------------------------------------------------------
+  const WAKE_IDLE_MS = 5 * 60 * 1000;
+  const wakeSupported = 'wakeLock' in navigator;
+  const wake = { lock: null, pending: false, wanted: false, idleTimer: null, lastActivity: 0 };
+
+  function wakeEnabled() {
+    try { return localStorage.getItem(LS_WAKE) !== '0'; } catch (_) { return true; }
+  }
+
+  async function keepAwake() {
+    wake.lastActivity = Date.now();
+    clearTimeout(wake.idleTimer);
+    wake.idleTimer = setTimeout(releaseWake, WAKE_IDLE_MS);
+    if (!wakeSupported || !wakeEnabled()) return;
+    wake.wanted = true;
+    if (document.hidden || wake.lock || wake.pending) return;
+    wake.pending = true;
+    try {
+      const lock = await navigator.wakeLock.request('screen');
+      if (!wake.wanted) { lock.release().catch(() => {}); return; }
+      wake.lock = lock;
+      lock.addEventListener('release', () => { if (wake.lock === lock) wake.lock = null; });
+    } catch (_) {
+      /* nepodporováno nebo odmítnuto (např. úsporný režim baterie) */
+    } finally {
+      wake.pending = false;
+    }
+  }
+
+  function releaseWake() {
+    clearTimeout(wake.idleTimer);
+    wake.wanted = false;
+    const lock = wake.lock;
+    wake.lock = null;
+    if (lock) lock.release().catch(() => {});
+  }
+
+  // ---------------------------------------------------------------
+  // 12d) NASTAVENÍ: režim rozpoznávání + displej
+  // ---------------------------------------------------------------
+  function refreshPrefsUI() {
+    const mode = getSttMode();
+    el.sttRadios.forEach((r) => {
+      r.checked = r.value === mode;
+      r.disabled = (r.value === 'browser' && !SR) || (r.value === 'gemini' && !canRecord);
+    });
+    const notes = [];
+    if (!SR) notes.push('Tento prohlížeč neumí rozpoznávat řeč sám – použij Gemini.');
+    if (!canRecord) notes.push('Tento prohlížeč neumí nahrávat zvuk pro Gemini.');
+    el.sttNote.textContent = notes.join(' ');
+    el.sttNote.classList.toggle('hidden', !notes.length);
+    el.wakeToggle.checked = wakeSupported && wakeEnabled();
+    el.wakeToggle.disabled = !wakeSupported;
+    el.wakeNote.textContent = wakeSupported
+      ? 'Po 5 minutách bez aktivity se displej zase může zhasnout.'
+      : 'Tento prohlížeč neumí držet displej rozsvícený.';
+  }
+
+  el.sttRadios.forEach((r) => r.addEventListener('change', () => {
+    if (!r.checked) return;
+    try { localStorage.setItem(LS_STT, r.value); } catch (_) { /* ignorovat */ }
+    if (r.value === 'browser') releaseMic();
+  }));
+  el.wakeToggle.addEventListener('change', () => {
+    try { localStorage.setItem(LS_WAKE, el.wakeToggle.checked ? '1' : '0'); } catch (_) { /* ignorovat */ }
+    if (el.wakeToggle.checked) { if (app.history.length) keepAwake(); } else releaseWake();
+  });
+
+  // ---------------------------------------------------------------
   // 13) OVLÁDÁNÍ TLAČÍTKA VYSÍLAČKY
   // ---------------------------------------------------------------
   function onPressStart() {
     unlockAudio(); // první dotyk odemkne přehrávání
     if (!getKey()) { openSettings(); return; }
-    if (app.state === 'thinking' || listen.pressed) return;
+    if (app.state === 'thinking' || listen.pressed || recorder.pressed) return;
     if (app.state === 'speaking') stopSpeaking(); // klepnutí přeruší mluvení
-    startListening();
+    keepAwake();
+    if (getSttMode() === 'gemini') startRecording();
+    else startListening();
   }
   function onPressEnd() {
     unlockAudio(); // na iOS je platným gestem až zvednutí prstu
     if (listen.pressed) stopListening();
+    if (recorder.pressed) stopRecording();
   }
 
   el.ptt.addEventListener('pointerdown', (e) => {
@@ -1657,8 +2209,12 @@ Formát tvé odpovědi musí být VŽDY striktně rozdělen na dvě části odd�
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) {
       if (listen.pressed) abortListening();
+      if (recorder.pressed) abortRecording();
+      releaseMic();
       stopSpeaking();
-      if (app.state === 'listening') setState('ready');
+      if (app.state === 'listening') { el.transcript.textContent = ''; setState('ready'); }
+    } else if (wake.wanted && Date.now() - wake.lastActivity < WAKE_IDLE_MS) {
+      keepAwake(); // prohlížeč zámek při skrytí stránky uvolní → obnovit
     }
   });
 
@@ -1676,7 +2232,12 @@ Formát tvé odpovědi musí být VŽDY striktně rozdělen na dvě části odd�
     unlockAudio();
     const text = el.textInput.value.trim();
     if (!text || app.state === 'thinking') return;
-    if (app.state === 'listening') abortListening();
+    if (app.state === 'listening') {
+      abortListening();
+      abortRecording();
+      el.transcript.textContent = '';
+      setState('ready');
+    }
     el.textInput.value = '';
     sendToTutor(text);
   });
@@ -1698,8 +2259,8 @@ Formát tvé odpovědi musí být VŽDY striktně rozdělen na dvě části odd�
     setState('ready');
     refreshKeyUI();
 
-    if (!SR) {
-      showBanner('Tvůj prohlížeč nepodporuje rozpoznávání řeči. Použij Chrome (Android) nebo Safari (iOS). Zatím můžeš psát (tlačítko klávesnice vlevo dole).', 'error', 0);
+    if (!SR && !canRecord) {
+      showBanner('Tvůj prohlížeč neumí rozpoznávat řeč ani nahrávat zvuk. Použij Chrome (Android) nebo Safari (iOS). Zatím můžeš psát (tlačítko klávesnice vlevo dole).', 'error', 0);
       showTextInput(true);
     } else if (!window.isSecureContext) {
       showBanner('Mikrofon funguje jen přes https://. Otevři aplikaci z GitHub Pages.', 'warn', 0);
