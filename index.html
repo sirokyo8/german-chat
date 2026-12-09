@@ -1,0 +1,1286 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="description" content="Hlasový lektor němčiny pro začátečníky – vysílačka na procvičování konverzace." />
+  <title>Vysílačka – lektor němčiny</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎙️</text></svg>" />
+
+  <!-- Tailwind CSS přes CDN (žádný build krok) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* ============================================================
+       ZÁKLAD: tmavý režim pro OLED, žádné nechtěné označování textu
+       ============================================================ */
+    html, body {
+      background: #000;
+      color: #f5f5f5;
+      height: 100%;
+      overscroll-behavior: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    .app {
+      height: 100vh;      /* záloha pro starší prohlížeče */
+      height: 100dvh;     /* správná výška na mobilu (bez skákání lišty) */
+      padding-top: env(safe-area-inset-top);
+    }
+    /* Ovládací prvky: žádné označování, lupa ani kontextové menu */
+    .no-select, .no-select * {
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+    }
+    .footer-safe {
+      padding-bottom: calc(0.75rem + env(safe-area-inset-bottom));
+    }
+
+    /* ============================================================
+       PUSH-TO-TALK TLAČÍTKO a jeho stavy
+       ============================================================ */
+    #pttBtn {
+      position: relative;
+      width: 7.5rem;
+      height: 7.5rem;
+      border-radius: 9999px;
+      touch-action: manipulation;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+      transition: background-color .2s ease, transform .12s ease, box-shadow .2s ease;
+      outline: none;
+    }
+    #pttBtn:focus-visible { box-shadow: 0 0 0 4px rgba(255,255,255,.5); }
+    #pttBtn svg { pointer-events: none; position: relative; z-index: 2; }
+    #pttBtn::before, #pttBtn::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      pointer-events: none;
+      opacity: 0;
+    }
+
+    /* Připraveno – zelená */
+    #pttBtn[data-state="ready"] {
+      background: #10b981;
+      box-shadow: 0 0 0 6px rgba(16,185,129,.15), 0 10px 30px rgba(16,185,129,.25);
+    }
+    #pttBtn[data-state="ready"]:active { transform: scale(.96); }
+
+    /* Poslouchám – pulzující červená */
+    #pttBtn[data-state="listening"] {
+      background: #dc2626;
+      transform: scale(1.06);
+      box-shadow: 0 0 0 6px rgba(220,38,38,.25), 0 10px 40px rgba(220,38,38,.45);
+    }
+    #pttBtn[data-state="listening"]::before,
+    #pttBtn[data-state="listening"]::after {
+      border: 3px solid #ef4444;
+      animation: ptt-pulse 1.4s ease-out infinite;
+    }
+    #pttBtn[data-state="listening"]::after { animation-delay: .7s; }
+
+    /* Přemýšlím – rotující prstenec */
+    #pttBtn[data-state="thinking"] {
+      background: #262626;
+      box-shadow: 0 0 0 6px rgba(245,158,11,.12);
+    }
+    #pttBtn[data-state="thinking"]::before {
+      opacity: 1;
+      inset: -6px;
+      background: conic-gradient(from 0deg, transparent 0deg, #f59e0b 300deg, transparent 360deg);
+      -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4px));
+              mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4px));
+      animation: ptt-spin 1s linear infinite;
+    }
+
+    /* Mluvím – modrá s vlnami */
+    #pttBtn[data-state="speaking"] {
+      background: #2563eb;
+      box-shadow: 0 0 0 6px rgba(37,99,235,.25), 0 10px 40px rgba(37,99,235,.4);
+    }
+    #pttBtn[data-state="speaking"]::before,
+    #pttBtn[data-state="speaking"]::after {
+      border: 2px solid #60a5fa;
+      animation: ptt-wave 2s ease-out infinite;
+    }
+    #pttBtn[data-state="speaking"]::after { animation-delay: 1s; }
+
+    @keyframes ptt-pulse {
+      0%   { transform: scale(1);   opacity: .9; }
+      100% { transform: scale(1.6); opacity: 0; }
+    }
+    @keyframes ptt-wave {
+      0%   { transform: scale(1);    opacity: .7; }
+      100% { transform: scale(1.45); opacity: 0; }
+    }
+    @keyframes ptt-spin { to { transform: rotate(360deg); } }
+
+    /* Tečky "píše..." v bublině */
+    .typing-dot {
+      width: .5rem; height: .5rem; border-radius: 9999px; background: #a3a3a3;
+      animation: typing 1.2s infinite ease-in-out;
+    }
+    .typing-dot:nth-child(2) { animation-delay: .15s; }
+    .typing-dot:nth-child(3) { animation-delay: .3s; }
+    @keyframes typing {
+      0%, 80%, 100% { transform: translateY(0); opacity: .4; }
+      40%           { transform: translateY(-5px); opacity: 1; }
+    }
+
+    /* Stavová tečka */
+    .status-dot { width: .6rem; height: .6rem; border-radius: 9999px; }
+    .status-dot.pulse { animation: dot-pulse 1s ease-in-out infinite; }
+    @keyframes dot-pulse { 50% { opacity: .3; } }
+
+    /* Posuvník rychlosti */
+    input[type="range"] { accent-color: #10b981; }
+
+    /* Jemné najetí zprávy */
+    .msg-in { animation: msg-in .22s ease-out; }
+    @keyframes msg-in {
+      from { opacity: 0; transform: translateY(6px); }
+      to   { opacity: 1; transform: none; }
+    }
+
+    #chat { scroll-behavior: smooth; -webkit-overflow-scrolling: touch; }
+  </style>
+</head>
+
+<body>
+<div class="app flex flex-col max-w-xl mx-auto">
+
+  <!-- ============================================================
+       HORNÍ LIŠTA
+       ============================================================ -->
+  <header class="no-select flex items-center justify-between gap-2 px-4 py-3 border-b border-neutral-900">
+    <div class="flex items-center gap-2 min-w-0">
+      <span class="text-2xl" aria-hidden="true">🇩🇪</span>
+      <div class="min-w-0">
+        <h1 class="font-bold text-lg leading-tight">Vysílačka</h1>
+        <p id="topicLabel" class="text-xs text-neutral-400 truncate">Lektor němčiny A1</p>
+      </div>
+    </div>
+    <div class="flex items-center gap-1">
+      <button id="newConvBtn" type="button"
+              class="flex items-center gap-1.5 px-3 py-2 rounded-full bg-neutral-900 hover:bg-neutral-800 active:bg-neutral-700 text-sm font-medium"
+              aria-label="Nová konverzace">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+        <span>Nová</span>
+      </button>
+      <button id="settingsBtn" type="button"
+              class="relative p-2.5 rounded-full bg-neutral-900 hover:bg-neutral-800 active:bg-neutral-700"
+              aria-label="Nastavení">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+        </svg>
+        <!-- Červená tečka, když chybí API klíč -->
+        <span id="keyMissingDot" class="hidden absolute top-1.5 right-1.5 w-2.5 h-2.5 rounded-full bg-red-500 ring-2 ring-black"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       BANNER S CHYBAMI / UPOZORNĚNÍMI
+       ============================================================ -->
+  <div id="banner" role="alert" aria-live="assertive"
+       class="hidden mx-3 mt-3 px-4 py-3 rounded-2xl text-sm flex items-start gap-3 border">
+    <span id="bannerIcon" class="text-lg leading-none mt-0.5" aria-hidden="true">⚠️</span>
+    <p id="bannerText" class="flex-1 leading-snug"></p>
+    <button id="bannerClose" type="button" class="text-neutral-400 hover:text-white px-1 -mr-1 text-lg leading-none" aria-label="Zavřít">×</button>
+  </div>
+
+  <!-- ============================================================
+       CHAT
+       ============================================================ -->
+  <main id="chat" class="flex-1 overflow-y-auto px-3 py-4 space-y-3" aria-live="polite">
+
+    <!-- Výběr tématu (úvodní obrazovka) -->
+    <section id="topicPicker" class="no-select">
+      <div class="text-center pt-2 pb-5">
+        <div class="text-5xl mb-3" aria-hidden="true">🎙️</div>
+        <h2 class="text-xl font-bold">Hallo! O čem si popovídáme?</h2>
+        <p class="text-neutral-400 text-sm mt-1">Vyber téma a lektor ti položí první otázku.<br>Pak drž tlačítko dole a mluv německy.</p>
+      </div>
+      <div id="topicGrid" class="grid grid-cols-2 gap-3"></div>
+
+      <!-- Karta, když chybí API klíč -->
+      <div id="noKeyCard" class="hidden mt-5 p-4 rounded-2xl border border-amber-500/40 bg-amber-500/10">
+        <p class="font-semibold text-amber-300">🔑 Nejdřív potřebuješ Gemini API klíč</p>
+        <p class="text-sm text-neutral-300 mt-1">Je zdarma a získáš ho za minutu v Google AI Studio. Klíč se uloží jen v tomto prohlížeči.</p>
+        <button id="noKeyBtn" type="button" class="mt-3 w-full py-3 rounded-xl bg-amber-500 text-black font-semibold active:bg-amber-400">Zadat API klíč</button>
+      </div>
+    </section>
+
+    <!-- Sem se vkládají zprávy -->
+    <div id="messages" class="space-y-3"></div>
+  </main>
+
+  <!-- ============================================================
+       SPODNÍ PANEL – stav, přepis, rychlost, tlačítko vysílačky
+       ============================================================ -->
+  <footer class="no-select footer-safe border-t border-neutral-900 bg-black px-4 pt-3">
+
+    <!-- Stav aplikace -->
+    <div class="flex items-center justify-center gap-2 h-6">
+      <span id="statusDot" class="status-dot bg-emerald-500"></span>
+      <span id="statusText" class="text-sm font-semibold text-emerald-400">Připraveno</span>
+    </div>
+
+    <!-- Živý přepis -->
+    <p id="transcript" class="text-center text-neutral-300 italic text-base min-h-[1.5rem] mt-1 px-2 leading-snug break-words"></p>
+
+    <!-- Záložní textový vstup (když chybí rozpoznávání řeči nebo je hluk) -->
+    <form id="textForm" class="hidden mt-2 flex gap-2">
+      <input id="textInput" type="text" autocomplete="off" autocapitalize="sentences" enterkeyhint="send"
+             lang="de" placeholder="Napiš německy…"
+             class="flex-1 min-w-0 px-4 py-3 rounded-full bg-neutral-900 border border-neutral-800 focus:border-emerald-500 outline-none text-base"
+             style="-webkit-user-select:text;user-select:text" />
+      <button type="submit" class="px-4 rounded-full bg-emerald-500 text-black font-semibold active:bg-emerald-400" aria-label="Odeslat">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+      </button>
+    </form>
+
+    <!-- Rychlost čtení -->
+    <div class="flex items-center gap-3 mt-2">
+      <span class="text-lg" aria-hidden="true">🐢</span>
+      <input id="rateSlider" type="range" min="0.5" max="1.2" step="0.05" value="0.75" class="flex-1" aria-label="Rychlost řeči" />
+      <span class="text-lg" aria-hidden="true">🐇</span>
+      <span id="rateValue" class="text-sm tabular-nums text-neutral-300 w-12 text-right">0.75×</span>
+    </div>
+
+    <!-- Tlačítka: klávesnice | VYSÍLAČKA | zopakovat poslední -->
+    <div class="flex items-center justify-between mt-3 mb-1">
+      <button id="keyboardBtn" type="button"
+              class="w-14 h-14 rounded-full bg-neutral-900 active:bg-neutral-800 flex items-center justify-center text-neutral-300"
+              aria-label="Psát místo mluvení">
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg>
+      </button>
+
+      <div class="flex flex-col items-center">
+        <button id="pttBtn" type="button" data-state="ready" oncontextmenu="return false"
+                class="flex items-center justify-center text-white" aria-label="Drž a mluv">
+          <!-- Ikona se mění podle stavu (viz JS) -->
+          <span id="pttIcon"></span>
+        </button>
+        <span id="pttLabel" class="text-xs text-neutral-400 mt-2 font-medium tracking-wide uppercase">Drž a mluv</span>
+      </div>
+
+      <button id="replayLastBtn" type="button"
+              class="w-14 h-14 rounded-full bg-neutral-900 active:bg-neutral-800 flex items-center justify-center text-neutral-300 disabled:opacity-30"
+              aria-label="Zopakovat poslední větu lektora" disabled>
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 4v6h6"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+      </button>
+    </div>
+  </footer>
+</div>
+
+<!-- ============================================================
+     MODÁL NASTAVENÍ (API klíč)
+     ============================================================ -->
+<div id="settingsModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+  <div class="w-full max-w-xl bg-neutral-950 border border-neutral-800 rounded-t-3xl sm:rounded-3xl p-5 footer-safe max-h-[92dvh] overflow-y-auto">
+    <div class="flex items-center justify-between mb-4">
+      <h2 id="settingsTitle" class="text-lg font-bold">⚙️ Nastavení</h2>
+      <button id="settingsClose" type="button" class="p-2 -mr-2 text-neutral-400 hover:text-white text-2xl leading-none" aria-label="Zavřít">×</button>
+    </div>
+
+    <label for="apiKeyInput" class="block text-sm font-semibold mb-2">Gemini API klíč</label>
+    <div class="flex gap-2">
+      <input id="apiKeyInput" type="password" autocomplete="off" autocapitalize="off" spellcheck="false"
+             placeholder="AIza…"
+             class="flex-1 min-w-0 px-4 py-3 rounded-xl bg-neutral-900 border border-neutral-800 focus:border-emerald-500 outline-none font-mono text-sm" />
+      <button id="toggleKeyBtn" type="button" class="px-3 rounded-xl bg-neutral-900 border border-neutral-800 text-neutral-300" aria-label="Zobrazit / skrýt klíč">👁️</button>
+    </div>
+    <p id="keyStatus" class="text-xs mt-2 text-neutral-400"></p>
+
+    <div class="flex gap-2 mt-4">
+      <button id="saveKeyBtn" type="button" class="flex-1 py-3 rounded-xl bg-emerald-500 text-black font-semibold active:bg-emerald-400">Uložit klíč</button>
+      <button id="deleteKeyBtn" type="button" class="px-4 py-3 rounded-xl bg-neutral-900 border border-neutral-800 text-red-400 active:bg-neutral-800">Smazat</button>
+    </div>
+
+    <div class="mt-5 p-4 rounded-2xl bg-neutral-900 text-sm leading-relaxed">
+      <p class="font-semibold mb-2">Jak získat klíč zdarma:</p>
+      <ol class="list-decimal list-inside space-y-1 text-neutral-300">
+        <li>Otevři <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="text-emerald-400 underline">Google AI Studio</a> a přihlas se Google účtem.</li>
+        <li>Klikni na <b>„Create API key"</b> (Vytvořit API klíč).</li>
+        <li>Klíč (začíná na <code class="text-amber-300">AIza</code>) zkopíruj a vlož sem.</li>
+      </ol>
+      <p class="mt-3 text-xs text-neutral-400">🔒 Klíč se ukládá jen do paměti tohoto prohlížeče (localStorage) a posílá se výhradně na Google Gemini API. Nikam jinam neodchází.</p>
+    </div>
+
+    <button id="testVoiceBtn" type="button" class="mt-4 w-full py-3 rounded-xl bg-neutral-900 border border-neutral-800 active:bg-neutral-800 text-sm">🔊 Vyzkoušet německý hlas</button>
+    <p id="voiceInfo" class="text-xs text-neutral-500 mt-2 text-center"></p>
+  </div>
+</div>
+
+<script>
+/* ==================================================================
+   VYSÍLAČKA – hlasový lektor němčiny
+   STT: Web Speech API (de-DE) → LLM: Google Gemini → TTS: speechSynthesis
+   ================================================================== */
+(() => {
+  'use strict';
+
+  // ---------------------------------------------------------------
+  // 1) KONFIGURACE
+  // ---------------------------------------------------------------
+  const MODEL = 'gemini-2.5-flash';
+  const API_URL = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`;
+  const LS_KEY = 'vysilacka_gemini_key';
+  const LS_RATE = 'vysilacka_rate';
+  const MAX_HISTORY = 10;          // kolik posledních zpráv posíláme do API
+  const REQUEST_TIMEOUT_MS = 25000;
+  const SEPARATOR = '|||';
+
+  const SYSTEM_PROMPT =
+`Jsi trpělivý lektor němčiny pro úplné začátečníky (úroveň A1). Mluv extrémně jednoduchou, základní němčinou. Používej pouze krátké věty (maximálně 5 až 7 slov) a základní slovní zásobu. Nikdy nepoužívej složitá souvětí ani pokročilé časy.
+Formát tvé odpovědi musí být VŽDY striktně rozdělen na dvě části oddělené znakem '|||':
+Část 1 (česky): Pokud uživatel udělal v němčině gramatickou chybu nebo použil špatné slovíčko, velmi stručně a přátelsky ho česky oprav (max 1-2 věty). Pokud byla věta správně, napiš jen 'Skvěle!' nebo krátkou pochvalu.
+Část 2 (německy): Tvá přirozená reakce a jedna nová, velmi jednoduchá otázka v němčině, která udrží konverzaci v chodu.`;
+
+  // Doplňující pravidla (formát pro hlasový výstup)
+  const SYSTEM_EXTRA =
+`Další pravidla:
+- Nepiš nadpisy "Část 1" ani "Část 2", jen samotný text obou částí oddělený '|||'.
+- Nepoužívej markdown, odrážky ani emoji.
+- Uživatel mluví přes rozpoznávání řeči, takže chybějící interpunkci a velká písmena neopravuj.
+- Pokud uživatel odpoví česky, v části 1 mu česky ukaž, jak se to řekne německy.`;
+
+  const TOPICS = [
+    { id: 'intro',   emoji: '👋', label: 'Představení se',
+      scenario: 'Seznamujeme se. Ptej se na jméno, odkud jsem, kde bydlím, práci a koníčky.' },
+    { id: 'cafe',    emoji: '☕', label: 'V kavárně',
+      scenario: 'Ty jsi číšník v kavárně, já jsem host. Objednávám si pití a jídlo a pak platím.' },
+    { id: 'station', emoji: '🚆', label: 'Na nádraží',
+      scenario: 'Ty pracuješ u pokladny na nádraží, já kupuji jízdenku a ptám se na vlak, nástupiště a čas.' },
+    { id: 'shop',    emoji: '🛒', label: 'V obchodě',
+      scenario: 'Ty jsi prodavač v obchodě s potravinami, já nakupuji a ptám se na ceny.' },
+    { id: 'city',    emoji: '🗺️', label: 'Cesta po městě',
+      scenario: 'Jsem turista ve městě a ptám se tě na cestu (nádraží, hotel, muzeum, lékárna).' },
+    { id: 'free',    emoji: '💬', label: 'Volný pokec',
+      scenario: 'Volná konverzace o běžných věcech: počasí, můj den, jídlo, rodina, víkend.' },
+  ];
+
+  // ---------------------------------------------------------------
+  // 2) STAV APLIKACE
+  // ---------------------------------------------------------------
+  const app = {
+    state: 'ready',           // ready | listening | thinking | speaking
+    history: [],              // Gemini "contents": [{role, parts:[{text}]}]
+    topic: null,
+    audioUnlocked: false,
+    lastGerman: '',
+    speakToken: 0,
+    convId: 0,                // mění se při nové konverzaci (zahodí rozpracované odpovědi)
+  };
+
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const synth = window.speechSynthesis || null;
+  let germanVoice = null;
+  let voicesChecked = false;
+
+  // ---------------------------------------------------------------
+  // 3) DOM
+  // ---------------------------------------------------------------
+  const $ = (id) => document.getElementById(id);
+  const el = {
+    chat: $('chat'), messages: $('messages'), topicPicker: $('topicPicker'), topicGrid: $('topicGrid'),
+    topicLabel: $('topicLabel'), noKeyCard: $('noKeyCard'), noKeyBtn: $('noKeyBtn'),
+    banner: $('banner'), bannerText: $('bannerText'), bannerIcon: $('bannerIcon'), bannerClose: $('bannerClose'),
+    statusDot: $('statusDot'), statusText: $('statusText'), transcript: $('transcript'),
+    ptt: $('pttBtn'), pttIcon: $('pttIcon'), pttLabel: $('pttLabel'),
+    rate: $('rateSlider'), rateValue: $('rateValue'),
+    keyboardBtn: $('keyboardBtn'), replayLastBtn: $('replayLastBtn'),
+    textForm: $('textForm'), textInput: $('textInput'),
+    newConvBtn: $('newConvBtn'), settingsBtn: $('settingsBtn'), keyMissingDot: $('keyMissingDot'),
+    modal: $('settingsModal'), modalClose: $('settingsClose'), apiKeyInput: $('apiKeyInput'),
+    toggleKeyBtn: $('toggleKeyBtn'), saveKeyBtn: $('saveKeyBtn'), deleteKeyBtn: $('deleteKeyBtn'),
+    keyStatus: $('keyStatus'), testVoiceBtn: $('testVoiceBtn'), voiceInfo: $('voiceInfo'),
+  };
+
+  // Ikony (inline SVG)
+  const ICONS = {
+    mic: '<svg class="w-12 h-12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10v1a7 7 0 0 1-14 0v-1M12 18v4M8 22h8"/></svg>',
+    stop: '<svg class="w-11 h-11" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>',
+    dots: '<svg class="w-12 h-12" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>',
+    speaker: '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>',
+  };
+
+  // ---------------------------------------------------------------
+  // 4) STAVOVÝ AUTOMAT – barva tlačítka + stavový text
+  // ---------------------------------------------------------------
+  const STATE_UI = {
+    ready:     { text: 'Připraveno',                       color: 'text-emerald-400', dot: 'bg-emerald-500', icon: 'mic',  label: 'Drž a mluv' },
+    listening: { text: 'Poslouchám…',                      color: 'text-red-400',     dot: 'bg-red-500 pulse', icon: 'mic', label: 'Pusť = odeslat' },
+    thinking:  { text: 'Přemýšlím…',                       color: 'text-amber-400',   dot: 'bg-amber-500 pulse', icon: 'dots', label: 'Chvilku…' },
+    speaking:  { text: 'Mluvím… (klepni pro přerušení)',   color: 'text-blue-400',    dot: 'bg-blue-500 pulse', icon: 'stop', label: 'Klepni = stop' },
+  };
+
+  function setState(state) {
+    app.state = state;
+    const ui = STATE_UI[state];
+    el.ptt.dataset.state = state;
+    el.pttIcon.innerHTML = ICONS[ui.icon];
+    el.pttLabel.textContent = ui.label;
+    el.statusText.textContent = ui.text;
+    el.statusText.className = `text-sm font-semibold ${ui.color}`;
+    el.statusDot.className = `status-dot ${ui.dot}`;
+    el.ptt.setAttribute('aria-label', ui.label);
+  }
+
+  // ---------------------------------------------------------------
+  // 5) BANNER S HLÁŠKAMI
+  // ---------------------------------------------------------------
+  let bannerTimer = null;
+  const BANNER_STYLES = {
+    error: { cls: 'bg-red-950/70 border-red-800 text-red-100',         icon: '⚠️' },
+    warn:  { cls: 'bg-amber-950/60 border-amber-800 text-amber-100',   icon: '💡' },
+    info:  { cls: 'bg-emerald-950/60 border-emerald-800 text-emerald-100', icon: '✅' },
+  };
+
+  function showBanner(message, type = 'error', timeoutMs = 7000) {
+    const s = BANNER_STYLES[type] || BANNER_STYLES.error;
+    el.banner.className = `mx-3 mt-3 px-4 py-3 rounded-2xl text-sm flex items-start gap-3 border ${s.cls}`;
+    el.bannerIcon.textContent = s.icon;
+    el.bannerText.textContent = message;
+    clearTimeout(bannerTimer);
+    if (timeoutMs) bannerTimer = setTimeout(hideBanner, timeoutMs);
+  }
+  function hideBanner() {
+    el.banner.classList.add('hidden');
+    clearTimeout(bannerTimer);
+  }
+  el.bannerClose.addEventListener('click', hideBanner);
+
+  // ---------------------------------------------------------------
+  // 6) API KLÍČ (localStorage) + MODÁL NASTAVENÍ
+  // ---------------------------------------------------------------
+  const getKey = () => (localStorage.getItem(LS_KEY) || '').trim();
+
+  function refreshKeyUI() {
+    const has = !!getKey();
+    el.keyMissingDot.classList.toggle('hidden', has);
+    el.noKeyCard.classList.toggle('hidden', has);
+    el.keyStatus.textContent = has
+      ? '✅ Klíč je uložený v tomto prohlížeči.'
+      : 'Zatím není uložen žádný klíč.';
+  }
+
+  function openSettings(focusKey = true) {
+    el.apiKeyInput.value = getKey();
+    el.apiKeyInput.type = 'password';
+    refreshKeyUI();
+    updateVoiceInfo();
+    el.modal.classList.remove('hidden');
+    if (focusKey && !getKey()) setTimeout(() => el.apiKeyInput.focus(), 50);
+  }
+  function closeSettings() { el.modal.classList.add('hidden'); }
+
+  el.settingsBtn.addEventListener('click', () => openSettings());
+  el.noKeyBtn.addEventListener('click', () => openSettings());
+  el.modalClose.addEventListener('click', closeSettings);
+  el.modal.addEventListener('click', (e) => { if (e.target === el.modal) closeSettings(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeSettings(); });
+
+  el.toggleKeyBtn.addEventListener('click', () => {
+    el.apiKeyInput.type = el.apiKeyInput.type === 'password' ? 'text' : 'password';
+  });
+
+  el.saveKeyBtn.addEventListener('click', () => {
+    const key = el.apiKeyInput.value.trim();
+    if (!key) {
+      el.keyStatus.textContent = '❗ Vlož prosím klíč.';
+      return;
+    }
+    if (!/^[A-Za-z0-9_\-]{20,}$/.test(key)) {
+      el.keyStatus.textContent = '❗ Tohle nevypadá jako API klíč (má být dlouhý a obvykle začíná na „AIza").';
+      return;
+    }
+    localStorage.setItem(LS_KEY, key);
+    refreshKeyUI();
+    closeSettings();
+    showBanner('API klíč uložen. Vyber téma a jdeme na to!', 'info', 4000);
+  });
+
+  el.deleteKeyBtn.addEventListener('click', () => {
+    localStorage.removeItem(LS_KEY);
+    el.apiKeyInput.value = '';
+    refreshKeyUI();
+  });
+
+  el.testVoiceBtn.addEventListener('click', () => {
+    unlockAudio();
+    speak('Hallo! Wie geht es dir?');
+  });
+
+  // ---------------------------------------------------------------
+  // 7) ODEMČENÍ AUDIA NA MOBILU (iOS / Android)
+  //    Prohlížeč povolí pozdější automatické přehrání jen tehdy,
+  //    když první přehrání proběhne přímo v reakci na dotyk.
+  // ---------------------------------------------------------------
+  let audioCtx = null;
+  function unlockAudio() {
+    if (app.audioUnlocked) return;
+    // Odemknout jde jen v rámci skutečného gesta (u dotyku je to až touchend/click)
+    if (navigator.userActivation && !navigator.userActivation.isActive) return;
+    app.audioUnlocked = true;
+    try {
+      if (synth) {
+        const u = new SpeechSynthesisUtterance('');
+        u.volume = 0;
+        synth.speak(u);
+      }
+    } catch (_) { /* ignorovat */ }
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) {
+        audioCtx = new AC();
+        const buffer = audioCtx.createBuffer(1, 1, 22050);
+        const src = audioCtx.createBufferSource();
+        src.buffer = buffer;
+        src.connect(audioCtx.destination);
+        src.start(0);
+        if (audioCtx.resume) audioCtx.resume();
+      }
+    } catch (_) { /* ignorovat */ }
+  }
+  // Pojistka: odemknout při jakémkoli prvním doteku na stránce
+  ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown'].forEach((ev) =>
+    document.addEventListener(ev, unlockAudio, { passive: true, capture: true })
+  );
+
+  // ---------------------------------------------------------------
+  // 8) TTS – hlas lektora (speechSynthesis)
+  // ---------------------------------------------------------------
+  function pickGermanVoice() {
+    if (!synth) return;
+    const voices = synth.getVoices();
+    if (!voices.length) return;
+    const score = (v) => {
+      let s = 0;
+      const lang = (v.lang || '').replace('_', '-').toLowerCase();
+      if (lang === 'de-de') s += 10;
+      else if (lang.startsWith('de')) s += 5;
+      else return -1;
+      if (/google/i.test(v.name)) s += 3;
+      if (/anna|petra|helena|markus|yannick|katja|conrad|amala|seraphina/i.test(v.name)) s += 2;
+      if (v.localService) s += 1;
+      return s;
+    };
+    const best = voices.map((v) => [score(v), v]).filter(([s]) => s >= 0).sort((a, b) => b[0] - a[0])[0];
+    germanVoice = best ? best[1] : null;
+    if (!germanVoice && !voicesChecked) {
+      showBanner('V zařízení jsem nenašel německý hlas. Nainstaluj ho v nastavení telefonu (Převod textu na řeč / Mluvený obsah). Zatím zkusím výchozí hlas.', 'warn', 10000);
+    }
+    voicesChecked = true;
+    updateVoiceInfo();
+  }
+
+  function updateVoiceInfo() {
+    if (!synth) { el.voiceInfo.textContent = 'Tento prohlížeč neumí předčítat text.'; return; }
+    el.voiceInfo.textContent = germanVoice
+      ? `Hlas: ${germanVoice.name} (${germanVoice.lang})`
+      : 'Německý hlas zatím nenalezen – použije se výchozí.';
+  }
+
+  if (synth) {
+    pickGermanVoice();
+    if ('onvoiceschanged' in synth) synth.onvoiceschanged = pickGermanVoice;
+    // Některé prohlížeče hlasy načítají se zpožděním
+    setTimeout(pickGermanVoice, 1000);
+  }
+
+  /** Odstraní markdown, emoji apod., aby je hlas nečetl. */
+  function cleanForSpeech(text) {
+    return text
+      .replace(/[*_#`~>|]/g, ' ')
+      .replace(/\p{Extended_Pictographic}/gu, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  let speakWatchdog = null;
+
+  /** Přečte německý text. Rozdělí ho na věty (obchází chybu Chrome s dlouhými promluvami). */
+  function speak(text) {
+    if (!synth) {
+      showBanner('Tvůj prohlížeč neumí předčítat text (chybí speechSynthesis). Odpověď si přečti v chatu.', 'warn');
+      setState('ready');
+      return;
+    }
+    const clean = cleanForSpeech(text);
+    if (!clean) { setState('ready'); return; }
+
+    const token = ++app.speakToken;
+    synth.cancel();
+    clearInterval(speakWatchdog);
+
+    const chunks = (clean.match(/[^.!?…]+[.!?…]*/g) || [clean]).map((c) => c.trim()).filter(Boolean);
+    const rate = parseFloat(el.rate.value) || 0.75;
+    setState('speaking');
+
+    const finish = () => {
+      if (token !== app.speakToken) return;
+      clearInterval(speakWatchdog);
+      if (app.state === 'speaking') setState('ready');
+    };
+
+    // Krátká pauza po cancel() – jinak Chrome občas první promluvu zahodí
+    setTimeout(() => {
+      if (token !== app.speakToken) return;
+      chunks.forEach((chunk, i) => {
+        const u = new SpeechSynthesisUtterance(chunk);
+        u.lang = 'de-DE';
+        if (germanVoice) u.voice = germanVoice;
+        u.rate = rate;
+        u.pitch = 1;
+        if (i === chunks.length - 1) u.onend = finish;
+        u.onerror = (e) => {
+          if (e.error === 'interrupted' || e.error === 'canceled') return;
+          if (e.error === 'not-allowed') {
+            showBanner('Prohlížeč zablokoval automatické přehrání. Klepni na 🔊 u zprávy.', 'warn');
+          }
+          finish();
+        };
+        synth.speak(u);
+      });
+      if (synth.paused) synth.resume();
+
+      // Pojistka: některé prohlížeče (hlavně Safari) neodešlou "onend"
+      let idleTicks = 0;
+      speakWatchdog = setInterval(() => {
+        if (token !== app.speakToken) { clearInterval(speakWatchdog); return; }
+        if (!synth.speaking && !synth.pending) {
+          if (++idleTicks >= 3) finish();
+        } else {
+          idleTicks = 0;
+        }
+      }, 400);
+    }, 60);
+  }
+
+  function stopSpeaking() {
+    app.speakToken++;
+    clearInterval(speakWatchdog);
+    if (synth) synth.cancel();
+    if (app.state === 'speaking') setState('ready');
+  }
+
+  // Posuvník rychlosti (uložený v localStorage)
+  function updateRateLabel() {
+    el.rateValue.textContent = `${parseFloat(el.rate.value).toFixed(2)}×`;
+  }
+  const savedRate = parseFloat(localStorage.getItem(LS_RATE));
+  if (savedRate >= 0.5 && savedRate <= 1.2) el.rate.value = String(savedRate);
+  updateRateLabel();
+  el.rate.addEventListener('input', () => {
+    updateRateLabel();
+    localStorage.setItem(LS_RATE, el.rate.value);
+  });
+
+  // ---------------------------------------------------------------
+  // 9) CHAT – vykreslování bublin
+  // ---------------------------------------------------------------
+  function scrollToBottom() {
+    requestAnimationFrame(() => { el.chat.scrollTop = el.chat.scrollHeight; });
+  }
+
+  function addUserBubble(text) {
+    const wrap = document.createElement('div');
+    wrap.className = 'flex justify-end msg-in';
+    const bubble = document.createElement('div');
+    bubble.className = 'max-w-[85%] px-4 py-2.5 rounded-2xl rounded-br-md bg-emerald-600 text-white text-base leading-snug';
+    bubble.lang = 'de';
+    bubble.textContent = text;
+    wrap.appendChild(bubble);
+    el.messages.appendChild(wrap);
+    scrollToBottom();
+    return wrap;
+  }
+
+  /** Bublina neúspěšné zprávy – přidá tlačítko "Zkusit znovu". */
+  function markFailed(wrap, text) {
+    if (!wrap || wrap.querySelector('.retry-btn')) return;
+    wrap.classList.add('flex-col', 'items-end');
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'retry-btn mt-1 text-xs text-red-300 underline px-1';
+    btn.textContent = '↻ Neodesláno – zkusit znovu';
+    btn.addEventListener('click', () => {
+      btn.remove();
+      sendToTutor(text, { bubble: wrap });
+    });
+    wrap.appendChild(btn);
+  }
+
+  const PRAISE_RE = /^(skvěl|výborn|super|perfekt|správn|bezva|paráda|přesně|dobře|výtečn|jdeme|pojďme)/i;
+
+  function addTutorBubble(cz, de) {
+    const wrap = document.createElement('div');
+    wrap.className = 'flex justify-start msg-in';
+    const bubble = document.createElement('div');
+    bubble.className = 'max-w-[90%] rounded-2xl rounded-bl-md bg-neutral-900 border border-neutral-800 overflow-hidden';
+
+    if (cz) {
+      const isPraise = PRAISE_RE.test(cz);
+      const czDiv = document.createElement('div');
+      czDiv.lang = 'cs';
+      czDiv.className = `px-4 py-2 text-sm leading-snug border-b border-neutral-800 ${isPraise ? 'bg-emerald-500/10 text-emerald-300' : 'bg-amber-500/10 text-amber-200'}`;
+      czDiv.textContent = `${isPraise ? '✅' : '✏️'} ${cz}`;
+      bubble.appendChild(czDiv);
+    }
+
+    const deRow = document.createElement('div');
+    deRow.className = 'flex items-start gap-3 px-4 py-3';
+    const deText = document.createElement('p');
+    deText.lang = 'de';
+    deText.className = 'flex-1 text-lg leading-snug text-white';
+    deText.textContent = de;
+
+    const replay = document.createElement('button');
+    replay.type = 'button';
+    replay.className = 'no-select shrink-0 w-9 h-9 -mr-1 rounded-full bg-blue-600/20 text-blue-300 active:bg-blue-600/40 flex items-center justify-center';
+    replay.setAttribute('aria-label', 'Přehrát znovu');
+    replay.title = 'Přehrát znovu';
+    replay.innerHTML = ICONS.speaker;
+    replay.addEventListener('click', () => {
+      if (app.state === 'listening' || app.state === 'thinking') return;
+      unlockAudio();
+      speak(de);
+    });
+
+    deRow.append(deText, replay);
+    bubble.appendChild(deRow);
+    wrap.appendChild(bubble);
+    el.messages.appendChild(wrap);
+    scrollToBottom();
+  }
+
+  let typingEl = null;
+  function showTyping() {
+    hideTyping();
+    typingEl = document.createElement('div');
+    typingEl.className = 'flex justify-start msg-in';
+    typingEl.innerHTML = '<div class="px-4 py-3.5 rounded-2xl rounded-bl-md bg-neutral-900 border border-neutral-800 flex gap-1.5"><span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span></div>';
+    el.messages.appendChild(typingEl);
+    scrollToBottom();
+  }
+  function hideTyping() {
+    if (typingEl) typingEl.remove();
+    typingEl = null;
+  }
+
+  // ---------------------------------------------------------------
+  // 10) GEMINI API
+  // ---------------------------------------------------------------
+  class TutorError extends Error {
+    constructor(kind, message) { super(message); this.kind = kind; }
+  }
+
+  function buildSystemInstruction() {
+    let text = `${SYSTEM_PROMPT}\n\n${SYSTEM_EXTRA}`;
+    if (app.topic) {
+      text += `\n\nTéma konverzace: ${app.topic.label}. Situace: ${app.topic.scenario} Drž se tohoto tématu.`;
+    }
+    return text;
+  }
+
+  /** Posledních MAX_HISTORY zpráv; první zpráva musí být od uživatele (požadavek API). */
+  function trimmedHistory() {
+    const h = app.history.slice(-MAX_HISTORY);
+    while (h.length && h[0].role !== 'user') h.shift();
+    return h;
+  }
+
+  async function callGemini() {
+    const key = getKey();
+    if (!key) throw new TutorError('nokey', 'Chybí API klíč. Zadej ho v nastavení (ozubené kolo vpravo nahoře).');
+    if (navigator.onLine === false) {
+      throw new TutorError('offline', 'Jsi offline. Zkontroluj připojení k internetu a zkus to znovu.');
+    }
+
+    const body = {
+      system_instruction: { parts: [{ text: buildSystemInstruction() }] },
+      contents: trimmedHistory(),
+      generationConfig: {
+        temperature: 0.7,
+        maxOutputTokens: 400,
+        thinkingConfig: { thinkingBudget: 0 }, // rychlejší odpověď bez "přemýšlení"
+      },
+    };
+
+    // Jeden automatický pokus navíc při přetížení serveru (500/503)
+    for (let attempt = 1; attempt <= 2; attempt++) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+      let res;
+      try {
+        res = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+          body: JSON.stringify(body),
+          signal: controller.signal,
+        });
+      } catch (err) {
+        clearTimeout(timer);
+        if (err.name === 'AbortError') {
+          throw new TutorError('timeout', 'Odpověď trvá moc dlouho (možná slabý signál). Zkus to znovu.');
+        }
+        if (navigator.onLine === false) {
+          throw new TutorError('offline', 'Jsi offline. Zkontroluj připojení k internetu a zkus to znovu.');
+        }
+        throw new TutorError('network', 'Nepodařilo se spojit se serverem Google. Asi máš slabý signál – zkus to znovu.');
+      }
+      clearTimeout(timer);
+
+      let data = null;
+      try { data = await res.json(); } catch (_) { /* tělo nemusí být JSON */ }
+
+      if (res.ok) {
+        const cand = data && data.candidates && data.candidates[0];
+        const text = cand && cand.content && Array.isArray(cand.content.parts)
+          ? cand.content.parts.map((p) => p.text || '').join('').trim()
+          : '';
+        if (!text) {
+          if (data && data.promptFeedback && data.promptFeedback.blockReason) {
+            throw new TutorError('blocked', 'Lektor na tohle nemůže odpovědět. Zkus jinou větu.');
+          }
+          throw new TutorError('empty', 'Lektor vrátil prázdnou odpověď. Zkus to prosím znovu.');
+        }
+        return text;
+      }
+
+      // --- chybové stavy ---
+      const apiMsg = (data && data.error && data.error.message) || '';
+      const apiStatus = (data && data.error && data.error.status) || '';
+      const keyInvalid = /API key|API_KEY/i.test(apiMsg) || JSON.stringify(data || {}).includes('API_KEY_INVALID');
+
+      if ((res.status === 400 && keyInvalid) || res.status === 401 || res.status === 403) {
+        throw new TutorError('badkey', 'API klíč je neplatný nebo nemá oprávnění. Zkontroluj ho v nastavení.');
+      }
+      if (res.status === 429 || apiStatus === 'RESOURCE_EXHAUSTED') {
+        throw new TutorError('quota', 'Vyčerpal jsi limit bezplatných dotazů. Počkej chvilku (minutu) a zkus to znovu.');
+      }
+      if ((res.status === 500 || res.status === 503) && attempt === 1) {
+        await new Promise((r) => setTimeout(r, 1500));
+        continue;
+      }
+      if (res.status >= 500) {
+        throw new TutorError('server', 'Služba Google je teď přetížená. Zkus to za chvíli znovu.');
+      }
+      throw new TutorError('api', `Chyba Gemini API (${res.status})${apiMsg ? ': ' + apiMsg : ''}`);
+    }
+    throw new TutorError('server', 'Služba Google je teď přetížená. Zkus to za chvíli znovu.');
+  }
+
+  /** Rozdělí odpověď na českou opravu a německou část. */
+  function parseReply(raw) {
+    const stripLabel = (s) => s
+      .replace(/^\s*(\*\*)?\s*(část|teil|part)\s*\d\s*(\([^)]*\))?\s*:?\s*(\*\*)?\s*/i, '')
+      .replace(/\*\*/g, '')
+      .trim();
+
+    const idx = raw.indexOf(SEPARATOR);
+    if (idx === -1) {
+      return { cz: '', de: stripLabel(raw) };
+    }
+    const cz = stripLabel(raw.slice(0, idx));
+    const de = stripLabel(raw.slice(idx + SEPARATOR.length).split(SEPARATOR).join(' '));
+    if (!de) return { cz: '', de: cz };
+    return { cz, de };
+  }
+
+  /**
+   * Odešle zprávu lektorovi.
+   * @param {string} text   text uživatele
+   * @param {object} opts   { hidden: nezobrazovat v chatu, bubble: existující bublina (opakování) }
+   */
+  async function sendToTutor(text, opts = {}) {
+    if (app.state === 'thinking') return;
+    if (!getKey()) {
+      openSettings();
+      setState('ready');
+      return;
+    }
+
+    hideBanner();
+    stopSpeaking();
+    el.topicPicker.classList.add('hidden');
+
+    let bubble = opts.bubble || null;
+    if (!opts.hidden && !bubble) bubble = addUserBubble(text);
+
+    app.history.push({ role: 'user', parts: [{ text }] });
+    setState('thinking');
+    showTyping();
+    const convId = app.convId;
+
+    try {
+      const raw = await callGemini();
+      if (convId !== app.convId) return; // mezitím začala nová konverzace
+      hideTyping();
+      app.history.push({ role: 'model', parts: [{ text: raw }] });
+      // Držíme v paměti jen rozumnou délku historie
+      if (app.history.length > MAX_HISTORY * 2) app.history = app.history.slice(-MAX_HISTORY * 2);
+
+      const { cz, de } = parseReply(raw);
+      addTutorBubble(cz, de);
+      app.lastGerman = de;
+      el.replayLastBtn.disabled = false;
+      speak(de); // nahlas se čte jen německá část
+    } catch (err) {
+      if (convId !== app.convId) return;
+      hideTyping();
+      app.history.pop(); // neodeslanou zprávu vyjmeme, aby se nerozbilo střídání rolí
+      setState('ready');
+      const msg = err instanceof TutorError ? err.message : 'Něco se pokazilo. Zkus to znovu.';
+      showBanner(msg, 'error', 9000);
+      if (err.kind === 'badkey' || err.kind === 'nokey') openSettings(false);
+      if (opts.hidden) {
+        // Nepovedl se start tématu → zobrazit znovu výběr
+        if (!app.history.length) el.topicPicker.classList.remove('hidden');
+      } else {
+        markFailed(bubble, text);
+      }
+      console.error(err);
+    }
+  }
+
+  // ---------------------------------------------------------------
+  // 11) TÉMATA A NOVÁ KONVERZACE
+  // ---------------------------------------------------------------
+  function renderTopics() {
+    TOPICS.forEach((t) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'flex flex-col items-start gap-1 p-4 rounded-2xl bg-neutral-900 border border-neutral-800 active:bg-neutral-800 active:scale-[.98] transition text-left';
+      b.innerHTML = `<span class="text-2xl">${t.emoji}</span><span class="font-semibold"></span>`;
+      b.lastElementChild.textContent = t.label;
+      b.addEventListener('click', () => startTopic(t));
+      el.topicGrid.appendChild(b);
+    });
+  }
+
+  function startTopic(topic) {
+    unlockAudio(); // klepnutí na téma = gesto → odemkne přehrávání odpovědi
+    if (!getKey()) { openSettings(); return; }
+    resetConversation(false);
+    app.topic = topic;
+    el.topicLabel.textContent = `${topic.emoji} ${topic.label}`;
+    const starter =
+      `Začni prosím konverzaci na téma „${topic.label}". ` +
+      'V části 1 česky jednou krátkou větou řekni, jakou situaci hrajeme. ' +
+      'V části 2 mě německy pozdrav a polož mi první velmi jednoduchou otázku.';
+    sendToTutor(starter, { hidden: true });
+  }
+
+  function resetConversation(showPicker = true) {
+    stopSpeaking();
+    abortListening();
+    hideTyping();
+    app.convId++;
+    app.history = [];
+    app.topic = null;
+    app.lastGerman = '';
+    el.replayLastBtn.disabled = true;
+    el.messages.innerHTML = '';
+    el.transcript.textContent = '';
+    el.topicLabel.textContent = 'Lektor němčiny A1';
+    el.topicPicker.classList.toggle('hidden', !showPicker);
+    setState('ready');
+    el.chat.scrollTop = 0;
+  }
+
+  el.newConvBtn.addEventListener('click', () => resetConversation(true));
+  el.replayLastBtn.addEventListener('click', () => {
+    if (!app.lastGerman || app.state === 'listening' || app.state === 'thinking') return;
+    unlockAudio();
+    speak(app.lastGerman);
+  });
+
+  // ---------------------------------------------------------------
+  // 12) STT – ROZPOZNÁVÁNÍ ŘEČI (push-to-talk)
+  //     Používáme continuous=false a při delším držení rozpoznávání
+  //     automaticky restartujeme (spolehlivější na Androidu i iOS).
+  // ---------------------------------------------------------------
+  const listen = {
+    rec: null,
+    pressed: false,      // uživatel drží tlačítko
+    segments: [],        // hotové úseky (při restartu rozpoznávání)
+    current: '',         // text aktuálního úseku (finální + průběžný)
+    startedAt: 0,
+    session: 0,          // ochrana proti dvojímu dokončení
+    finished: true,
+    fatal: false,
+    endTimer: null,
+  };
+
+  function renderTranscript() {
+    const text = [...listen.segments, listen.current].join(' ').replace(/\s+/g, ' ').trim();
+    el.transcript.textContent = text || (listen.pressed ? '…' : '');
+  }
+
+  function detachRec(rec) {
+    if (!rec) return;
+    rec.onresult = rec.onerror = rec.onend = null;
+    try { rec.abort(); } catch (_) { /* ignorovat */ }
+  }
+
+  function startRecSegment(session) {
+    const rec = new SR();
+    rec.lang = 'de-DE';
+    rec.continuous = false;
+    rec.interimResults = true;
+    rec.maxAlternatives = 1;
+    listen.rec = rec;
+
+    rec.onresult = (e) => {
+      if (session !== listen.session) return;
+      let fin = '', interim = '';
+      for (let i = 0; i < e.results.length; i++) {
+        const t = e.results[i][0].transcript;
+        if (e.results[i].isFinal) fin += t; else interim += t;
+      }
+      listen.current = `${fin} ${interim}`.trim();
+      renderTranscript();
+    };
+
+    rec.onerror = (e) => {
+      if (session !== listen.session) return;
+      switch (e.error) {
+        case 'not-allowed':
+        case 'service-not-allowed':
+          listen.fatal = true;
+          showBanner('Přístup k mikrofonu je zakázaný. Povol mikrofon pro tuto stránku v nastavení prohlížeče (ikona zámku v adresním řádku).', 'error', 12000);
+          break;
+        case 'audio-capture':
+          listen.fatal = true;
+          showBanner('Nenašel jsem mikrofon, nebo ho používá jiná aplikace.', 'error');
+          break;
+        case 'network':
+          listen.fatal = true;
+          showBanner('Rozpoznávání řeči potřebuje internet a spojení selhalo. Zkus to znovu, případně použij psaní (⌨️).', 'error');
+          break;
+        case 'language-not-supported':
+          listen.fatal = true;
+          showBanner('Tento prohlížeč neumí rozpoznávat němčinu. Zkus Chrome (Android) nebo Safari (iOS).', 'error');
+          break;
+        case 'no-speech':
+        case 'aborted':
+        default:
+          // Ticho / přerušení – nic hlásit, případně se restartuje v onend
+          break;
+      }
+    };
+
+    rec.onend = () => {
+      if (session !== listen.session) return;
+      if (listen.pressed && !listen.fatal) {
+        // Uživatel pořád drží → uložit úsek a poslouchat dál
+        if (listen.current) listen.segments.push(listen.current);
+        listen.current = '';
+        try { startRecSegment(session); } catch (_) { finishListening(session); }
+      } else {
+        finishListening(session);
+      }
+    };
+
+    rec.start();
+  }
+
+  function startListening() {
+    if (!SR) {
+      showBanner('Tvůj prohlížeč nepodporuje rozpoznávání řeči. Použij Chrome (Android) nebo Safari (iOS), nebo piš přes ⌨️.', 'error', 10000);
+      showTextInput(true);
+      return;
+    }
+    if (!window.isSecureContext) {
+      showBanner('Mikrofon funguje jen na zabezpečené adrese (https://). Otevři aplikaci přes GitHub Pages.', 'error', 10000);
+      return;
+    }
+    detachRec(listen.rec);
+    clearTimeout(listen.endTimer);
+    const session = ++listen.session;
+    Object.assign(listen, {
+      pressed: true, segments: [], current: '', startedAt: Date.now(), finished: false, fatal: false,
+    });
+    hideBanner();
+    setState('listening');
+    renderTranscript();
+    if (navigator.vibrate) navigator.vibrate(30);
+    try {
+      startRecSegment(session);
+    } catch (err) {
+      listen.pressed = false;
+      listen.finished = true;
+      setState('ready');
+      showBanner('Nepodařilo se spustit mikrofon. Zkus to znovu.', 'error');
+      console.error(err);
+    }
+  }
+
+  function stopListening() {
+    if (!listen.pressed) return;
+    listen.pressed = false;
+    const session = listen.session;
+    setState('thinking'); // krátce: dokončuje se přepis
+    try { listen.rec && listen.rec.stop(); } catch (_) { /* ignorovat */ }
+    // Pojistka, kdyby prohlížeč neposlal "onend"
+    clearTimeout(listen.endTimer);
+    listen.endTimer = setTimeout(() => finishListening(session), 2000);
+  }
+
+  function finishListening(session) {
+    if (session !== listen.session || listen.finished) return;
+    listen.finished = true;
+    listen.pressed = false;
+    clearTimeout(listen.endTimer);
+    const rec = listen.rec;
+    listen.rec = null;
+    detachRec(rec);
+
+    const text = [...listen.segments, listen.current].join(' ').replace(/\s+/g, ' ').trim();
+    el.transcript.textContent = '';
+    setState('ready');
+
+    if (listen.fatal) return;
+    if (!text) {
+      // Krátké klepnutí (např. přerušení řeči) → žádná hláška
+      if (Date.now() - listen.startedAt > 700) {
+        showBanner('Nic jsem neslyšel. Drž tlačítko, mluv a pusť ho až po dokončení věty.', 'warn', 4000);
+      }
+      return;
+    }
+    sendToTutor(text);
+  }
+
+  /** Okamžité zrušení poslechu bez odeslání. */
+  function abortListening() {
+    listen.session++;
+    listen.pressed = false;
+    listen.finished = true;
+    clearTimeout(listen.endTimer);
+    detachRec(listen.rec);
+    listen.rec = null;
+    el.transcript.textContent = '';
+  }
+
+  // ---------------------------------------------------------------
+  // 13) OVLÁDÁNÍ TLAČÍTKA VYSÍLAČKY
+  // ---------------------------------------------------------------
+  function onPressStart() {
+    unlockAudio(); // první dotyk odemkne přehrávání
+    if (!getKey()) { openSettings(); return; }
+    if (app.state === 'thinking' || listen.pressed) return;
+    if (app.state === 'speaking') stopSpeaking(); // klepnutí přeruší mluvení
+    startListening();
+  }
+  function onPressEnd() {
+    unlockAudio(); // na iOS je platným gestem až zvednutí prstu
+    if (listen.pressed) stopListening();
+  }
+
+  el.ptt.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    e.preventDefault();
+    try { el.ptt.setPointerCapture(e.pointerId); } catch (_) { /* ignorovat */ }
+    onPressStart();
+  });
+  el.ptt.addEventListener('pointerup', onPressEnd);
+  el.ptt.addEventListener('pointercancel', onPressEnd);
+  el.ptt.addEventListener('lostpointercapture', onPressEnd);
+  // Zabránit lupě, označení textu a "ghost" klikům na iOS
+  el.ptt.addEventListener('touchstart', (e) => e.preventDefault(), { passive: false });
+  el.ptt.addEventListener('touchend', (e) => { unlockAudio(); e.preventDefault(); }, { passive: false });
+  el.ptt.addEventListener('contextmenu', (e) => e.preventDefault());
+
+  // Desktop: mezerník = vysílačka
+  document.addEventListener('keydown', (e) => {
+    if (e.code !== 'Space' || e.repeat) return;
+    const tag = (document.activeElement && document.activeElement.tagName) || '';
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || !el.modal.classList.contains('hidden')) return;
+    e.preventDefault();
+    onPressStart();
+  });
+  document.addEventListener('keyup', (e) => {
+    if (e.code !== 'Space') return;
+    const tag = (document.activeElement && document.activeElement.tagName) || '';
+    if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+    e.preventDefault();
+    onPressEnd();
+  });
+
+  // Při přepnutí aplikace / zhasnutí displeje vše zastavit
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      if (listen.pressed) abortListening();
+      stopSpeaking();
+      if (app.state === 'listening') setState('ready');
+    }
+  });
+
+  // ---------------------------------------------------------------
+  // 14) ZÁLOŽNÍ TEXTOVÝ VSTUP
+  // ---------------------------------------------------------------
+  function showTextInput(show) {
+    el.textForm.classList.toggle('hidden', !show);
+    el.keyboardBtn.classList.toggle('text-emerald-400', show);
+    if (show) setTimeout(() => el.textInput.focus(), 50);
+  }
+  el.keyboardBtn.addEventListener('click', () => showTextInput(el.textForm.classList.contains('hidden')));
+  el.textForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    unlockAudio();
+    const text = el.textInput.value.trim();
+    if (!text || app.state === 'thinking') return;
+    if (app.state === 'listening') abortListening();
+    el.textInput.value = '';
+    sendToTutor(text);
+  });
+
+  // ---------------------------------------------------------------
+  // 15) STAV SÍTĚ
+  // ---------------------------------------------------------------
+  window.addEventListener('offline', () =>
+    showBanner('Jsi offline. Lektor potřebuje internet – počkej na signál.', 'error', 0));
+  window.addEventListener('online', () =>
+    showBanner('Připojení je zpět. Můžeš pokračovat.', 'info', 3000));
+
+  // ---------------------------------------------------------------
+  // 16) START APLIKACE
+  // ---------------------------------------------------------------
+  function init() {
+    renderTopics();
+    setState('ready');
+    refreshKeyUI();
+
+    if (!SR) {
+      showBanner('Tvůj prohlížeč nepodporuje rozpoznávání řeči. Použij Chrome (Android) nebo Safari (iOS). Zatím můžeš psát přes ⌨️.', 'error', 0);
+      showTextInput(true);
+    } else if (!window.isSecureContext) {
+      showBanner('Mikrofon funguje jen přes https://. Otevři aplikaci z GitHub Pages.', 'warn', 0);
+    } else if (!synth) {
+      showBanner('Tvůj prohlížeč neumí předčítat text. Odpovědi uvidíš jen v chatu.', 'warn', 0);
+    } else if (navigator.onLine === false) {
+      showBanner('Jsi offline. Lektor potřebuje internet.', 'error', 0);
+    }
+
+    if (!getKey()) openSettings();
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>
