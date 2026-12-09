@@ -7,8 +7,10 @@ Držíš tlačítko, mluvíš německy, pustíš – lektor tě česky opraví a
 
 ## Jak to funguje
 - **Rozpoznávání řeči:** Web Speech API prohlížeče (`de-DE`)
-- **Lektor:** Google Gemini (`gemini-2.5-flash`)
-- **Hlas:** `speechSynthesis` prohlížeče (německý hlas)
+- **Lektor:** Google Gemini (`gemini-2.5-flash`). Když ho Google vypne (404) nebo dojde bezplatný limit (429),
+  aplikace sama přejde na `gemini-flash-latest`, případně `gemini-flash-lite-latest`.
+- **Hlas:** `speechSynthesis` prohlížeče (německý hlas); když v zařízení žádný německý hlas není
+  (typicky desktopový Linux), přehraje se záložně hlas Google Translate přes `<audio>`.
 
 Celá aplikace je jeden soubor `index.html`, bez buildu.
 
@@ -25,3 +27,30 @@ Celá aplikace je jeden soubor `index.html`, bez buildu.
 - Na počítači funguje jako vysílačka i mezerník.
 - Pokud lektor mluví anglickým přízvukem, nainstaluj si v telefonu německý hlas
   (Nastavení → Převod textu na řeč / Mluvený obsah).
+
+## Bezpečnost
+- Stránka **nenačítá žádný cizí kód**: Tailwind CSS je předkompilovaný a vložený přímo do `index.html`.
+- **Content Security Policy** dovolí spustit jen vložený skript (ověřený SHA-256 otiskem)
+  a síťová spojení (fetch) jen na `generativelanguage.googleapis.com`. API klíč tak technicky nemůže odejít jinam.
+  Audio smí jen z `translate.google.com` (záložní hlas – posílá se tam jen německý text lektora).
+- Stránka neposílá `Referer`; požadavek na Gemini posílá jen origin (kvůli omezení klíče na web).
+- Text od uživatele i od modelu se vkládá jen jako text (`textContent`), nikdy jako HTML.
+- Aplikace se nespustí uvnitř cizí stránky (ochrana proti clickjackingu).
+- Klíč jde volitelně držet jen do zavření panelu (`sessionStorage`) místo trvalého uložení.
+
+**Doporučení pro klíč:** projekt bez zapnuté fakturace, v Google Cloud Console omezit klíč
+jen na *Generative Language API* a případně na web `https://sirokyo8.github.io/*`.
+
+> ⚠️ Všechny GitHub Pages projekty účtu `sirokyo8` sdílí jeden origin `sirokyo8.github.io`,
+> a tedy i `localStorage`. Nepublikuj na Pages pod tímto účtem cizí nebo neprověřený kód,
+> případně pro Vysílačku použij vlastní doménu.
+
+## Úpravy a build
+Po každé úpravě `index.html` spusť:
+
+```
+node tools/build.mjs
+```
+
+Skript znovu zkompiluje Tailwind (jen použité třídy) a přepočítá CSP otisky.
+Bez toho by prohlížeč upravený skript kvůli CSP nespustil.

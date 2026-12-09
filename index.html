@@ -9,10 +9,22 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="description" content="Hlasový lektor němčiny pro začátečníky – vysílačka na procvičování konverzace." />
   <title>Vysílačka – lektor němčiny</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎙️</text></svg>" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%2310b981'/%3E%3Cg fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Crect x='9.5' y='4' width='5' height='10' rx='2.5'/%3E%3Cpath d='M17 11a5 5 0 0 1-10 0M12 16v4'/%3E%3C/g%3E%3C/svg%3E" />
 
-  <!-- Tailwind CSS přes CDN (žádný build krok) -->
-  <script src="https://cdn.tailwindcss.com"></script>
+  <!--
+    BEZPEČNOST – Content Security Policy (doplňuje `node tools/build.mjs`):
+    - spustí se jen vložený skript s ověřeným SHA-256 otiskem, žádný cizí kód,
+    - fetch/XHR jen na Google Gemini API → API klíč nemůže odejít jinam,
+    - audio jen z Google Translate TTS (záložní hlas, posílá se jen německý text lektora),
+    - žádné formuláře, <base>, pluginy.
+  -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-kL3XNWXtYESWkHb3BLFeE7IAHrx9OHjtNCIqEbXzQEU='; style-src 'sha256-eEuQjdS3losIgq7H2exl8YWZruN8oMNEAXKy6bffIvI=' 'sha256-DSoFP4XLuVIEkCUxDJB7MGu6LzEk9KcCn9Ae1HIG86A='; img-src data:; connect-src https://generativelanguage.googleapis.com; media-src https://translate.google.com data:; base-uri 'none'; form-action 'none'; object-src 'none'" />
+  <!-- Žádný Referer: neprozrazuje adresu stránky a Google Translate TTS s cizím Refererem vrací 404.
+       Požadavek na Gemini si Referer nastavuje sám (kvůli omezení klíče na web). -->
+  <meta name="referrer" content="no-referrer" />
+
+  <!-- Tailwind CSS je předkompilovaný a vložený přímo sem (žádné CDN = žádný cizí kód). -->
+  <style id="tailwind">/* tailwind:start */*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0}.right-0\.5{right:.125rem}.top-0\.5{top:.125rem}.z-50{z-index:50}.mx-3{margin-left:.75rem;margin-right:.75rem}.mx-auto{margin-left:auto;margin-right:auto}.-mr-1{margin-right:-.25rem}.-mt-1{margin-top:-.25rem}.mb-1{margin-bottom:.25rem}.mb-2{margin-bottom:.5rem}.mb-4{margin-bottom:1rem}.mb-5{margin-bottom:1.25rem}.ml-6{margin-left:1.5rem}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-2{margin-top:.5rem}.mt-2\.5{margin-top:.625rem}.mt-3{margin-top:.75rem}.mt-4{margin-top:1rem}.mt-5{margin-top:1.25rem}.mt-px{margin-top:1px}.block{display:block}.flex{display:flex}.grid{display:grid}.contents{display:contents}.hidden{display:none}.h-1{height:.25rem}.h-10{height:2.5rem}.h-11{height:2.75rem}.h-12{height:3rem}.h-14{height:3.5rem}.h-2\.5{height:.625rem}.h-20{height:5rem}.h-3\.5{height:.875rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-6{height:1.5rem}.h-9{height:2.25rem}.max-h-\[92dvh\]{max-height:92dvh}.min-h-\[1\.5rem\]{min-height:1.5rem}.w-10{width:2.5rem}.w-11{width:2.75rem}.w-12{width:3rem}.w-14{width:3.5rem}.w-2\.5{width:.625rem}.w-20{width:5rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-6{width:1.5rem}.w-9{width:2.25rem}.w-full{width:100%}.min-w-0{min-width:0}.max-w-\[85\%\]{max-width:85%}.max-w-\[90\%\]{max-width:90%}.max-w-xl{max-width:36rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.list-inside{list-style-position:inside}.list-decimal{list-style-type:decimal}.list-disc{list-style-type:disc}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.flex-col{flex-direction:column}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.justify-start{justify-content:flex-start}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-3{gap:.75rem}.space-y-1>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.25rem*var(--tw-space-y-reverse))}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem*var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.break-words{overflow-wrap:break-word}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-md{border-radius:.375rem}.rounded-xl{border-radius:.75rem}.rounded-t-3xl{border-top-left-radius:1.5rem;border-top-right-radius:1.5rem}.rounded-bl-lg{border-bottom-left-radius:.5rem}.rounded-br-lg{border-bottom-right-radius:.5rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-amber-500\/30{border-color:rgba(245,158,11,.3)}.border-blue-400\/20{border-color:rgba(96,165,250,.2)}.border-blue-500\/20{border-color:rgba(59,130,246,.2)}.border-emerald-500\/30{border-color:rgba(16,185,129,.3)}.border-neutral-800{--tw-border-opacity:1;border-color:rgb(38 38 38/var(--tw-border-opacity,1))}.border-red-500\/30{border-color:rgba(239,68,68,.3)}.border-white\/10{border-color:hsla(0,0%,100%,.1)}.border-white\/5{border-color:hsla(0,0%,100%,.05)}.bg-amber-400{--tw-bg-opacity:1;background-color:rgb(251 191 36/var(--tw-bg-opacity,1))}.bg-amber-400\/15{background-color:rgba(251,191,36,.15)}.bg-amber-500{--tw-bg-opacity:1;background-color:rgb(245 158 11/var(--tw-bg-opacity,1))}.bg-amber-500\/10{background-color:rgba(245,158,11,.1)}.bg-black\/80{background-color:rgba(0,0,0,.8)}.bg-blue-500{--tw-bg-opacity:1;background-color:rgb(59 130 246/var(--tw-bg-opacity,1))}.bg-blue-500\/10{background-color:rgba(59,130,246,.1)}.bg-blue-500\/15{background-color:rgba(59,130,246,.15)}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129/var(--tw-bg-opacity,1))}.bg-emerald-500\/10{background-color:rgba(16,185,129,.1)}.bg-emerald-500\/25{background-color:rgba(16,185,129,.25)}.bg-neutral-900{--tw-bg-opacity:1;background-color:rgb(23 23 23/var(--tw-bg-opacity,1))}.bg-neutral-900\/80{background-color:hsla(0,0%,9%,.8)}.bg-neutral-950{--tw-bg-opacity:1;background-color:rgb(10 10 10/var(--tw-bg-opacity,1))}.bg-red-500{--tw-bg-opacity:1;background-color:rgb(239 68 68/var(--tw-bg-opacity,1))}.bg-red-500\/10{background-color:rgba(239,68,68,.1)}.bg-teal-400\/15{background-color:rgba(45,212,191,.15)}.bg-white\/10{background-color:hsla(0,0%,100%,.1)}.bg-white\/15{background-color:hsla(0,0%,100%,.15)}.bg-white\/5{background-color:hsla(0,0%,100%,.05)}.bg-white\/\[0\.03\]{background-color:hsla(0,0%,100%,.03)}.bg-gradient-to-br{background-image:linear-gradient(to bottom right,var(--tw-gradient-stops))}.bg-gradient-to-r{background-image:linear-gradient(to right,var(--tw-gradient-stops))}.from-amber-300{--tw-gradient-from:#fcd34d var(--tw-gradient-from-position);--tw-gradient-to:rgba(252,211,77,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-amber-500\/15{--tw-gradient-from:rgba(245,158,11,.15) var(--tw-gradient-from-position);--tw-gradient-to:rgba(245,158,11,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-emerald-300{--tw-gradient-from:#6ee7b7 var(--tw-gradient-from-position);--tw-gradient-to:rgba(110,231,183,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-emerald-400{--tw-gradient-from:#34d399 var(--tw-gradient-from-position);--tw-gradient-to:rgba(52,211,153,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-emerald-500{--tw-gradient-from:#10b981 var(--tw-gradient-from-position);--tw-gradient-to:rgba(16,185,129,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-lime-300{--tw-gradient-from:#bef264 var(--tw-gradient-from-position);--tw-gradient-to:hsla(82,85%,67%,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-rose-400{--tw-gradient-from:#fb7185 var(--tw-gradient-from-position);--tw-gradient-to:rgba(251,113,133,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-sky-400{--tw-gradient-from:#38bdf8 var(--tw-gradient-from-position);--tw-gradient-to:rgba(56,189,248,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-teal-300{--tw-gradient-from:#5eead4 var(--tw-gradient-from-position);--tw-gradient-to:rgba(94,234,212,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-violet-400{--tw-gradient-from:#a78bfa var(--tw-gradient-from-position);--tw-gradient-to:rgba(167,139,250,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.via-emerald-500{--tw-gradient-to:rgba(16,185,129,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),#10b981 var(--tw-gradient-via-position),var(--tw-gradient-to)}.to-amber-500\/5{--tw-gradient-to:rgba(245,158,11,.05) var(--tw-gradient-to-position)}.to-blue-600{--tw-gradient-to:#2563eb var(--tw-gradient-to-position)}.to-cyan-600{--tw-gradient-to:#0891b2 var(--tw-gradient-to-position)}.to-green-600{--tw-gradient-to:#16a34a var(--tw-gradient-to-position)}.to-orange-600{--tw-gradient-to:#ea580c var(--tw-gradient-to-position)}.to-purple-600{--tw-gradient-to:#9333ea var(--tw-gradient-to-position)}.to-red-600{--tw-gradient-to:#dc2626 var(--tw-gradient-to-position)}.to-teal-500{--tw-gradient-to:#14b8a6 var(--tw-gradient-to-position)}.to-teal-600{--tw-gradient-to:#0d9488 var(--tw-gradient-to-position)}.p-0\.5{padding:.125rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-8{padding:2rem}.px-1{padding-left:.25rem;padding-right:.25rem}.px-1\.5{padding-left:.375rem;padding-right:.375rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-3\.5{padding-top:.875rem;padding-bottom:.875rem}.py-4{padding-top:1rem;padding-bottom:1rem}.pb-2{padding-bottom:.5rem}.pb-6{padding-bottom:1.5rem}.pl-2\.5{padding-left:.625rem}.pr-3\.5{padding-right:.875rem}.pt-2\.5{padding-top:.625rem}.pt-3{padding-top:.75rem}.text-left{text-align:left}.text-center{text-align:center}.font-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.tabular-nums{--tw-numeric-spacing:tabular-nums;font-variant-numeric:var(--tw-ordinal) var(--tw-slashed-zero) var(--tw-numeric-figure) var(--tw-numeric-spacing) var(--tw-numeric-fraction)}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.leading-tight{line-height:1.25}.tracking-tight{letter-spacing:-.025em}.tracking-wider{letter-spacing:.05em}.tracking-widest{letter-spacing:.1em}.text-amber-100{--tw-text-opacity:1;color:rgb(254 243 199/var(--tw-text-opacity,1))}.text-amber-200{--tw-text-opacity:1;color:rgb(253 230 138/var(--tw-text-opacity,1))}.text-amber-300{--tw-text-opacity:1;color:rgb(252 211 77/var(--tw-text-opacity,1))}.text-amber-400{--tw-text-opacity:1;color:rgb(251 191 36/var(--tw-text-opacity,1))}.text-amber-500{--tw-text-opacity:1;color:rgb(245 158 11/var(--tw-text-opacity,1))}.text-black{--tw-text-opacity:1;color:rgb(0 0 0/var(--tw-text-opacity,1))}.text-blue-300{--tw-text-opacity:1;color:rgb(147 197 253/var(--tw-text-opacity,1))}.text-blue-400{--tw-text-opacity:1;color:rgb(96 165 250/var(--tw-text-opacity,1))}.text-blue-500{--tw-text-opacity:1;color:rgb(59 130 246/var(--tw-text-opacity,1))}.text-emerald-100{--tw-text-opacity:1;color:rgb(209 250 229/var(--tw-text-opacity,1))}.text-emerald-200{--tw-text-opacity:1;color:rgb(167 243 208/var(--tw-text-opacity,1))}.text-emerald-400{--tw-text-opacity:1;color:rgb(52 211 153/var(--tw-text-opacity,1))}.text-emerald-500{--tw-text-opacity:1;color:rgb(16 185 129/var(--tw-text-opacity,1))}.text-neutral-200{--tw-text-opacity:1;color:rgb(229 229 229/var(--tw-text-opacity,1))}.text-neutral-300{--tw-text-opacity:1;color:rgb(212 212 212/var(--tw-text-opacity,1))}.text-neutral-400{--tw-text-opacity:1;color:rgb(163 163 163/var(--tw-text-opacity,1))}.text-neutral-500{--tw-text-opacity:1;color:rgb(115 115 115/var(--tw-text-opacity,1))}.text-red-100{--tw-text-opacity:1;color:rgb(254 226 226/var(--tw-text-opacity,1))}.text-red-300{--tw-text-opacity:1;color:rgb(252 165 165/var(--tw-text-opacity,1))}.text-red-400{--tw-text-opacity:1;color:rgb(248 113 113/var(--tw-text-opacity,1))}.text-red-500{--tw-text-opacity:1;color:rgb(239 68 68/var(--tw-text-opacity,1))}.text-sky-400{--tw-text-opacity:1;color:rgb(56 189 248/var(--tw-text-opacity,1))}.text-teal-300{--tw-text-opacity:1;color:rgb(94 234 212/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.underline{text-decoration-line:underline}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.accent-emerald-500{accent-color:#10b981}.opacity-60{opacity:.6}.shadow-lg{--tw-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color),0 4px 6px -4px var(--tw-shadow-color)}.shadow-lg,.shadow-xl{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgba(0,0,0,.1),0 8px 10px -6px rgba(0,0,0,.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color),0 8px 10px -6px var(--tw-shadow-color)}.shadow-black\/40{--tw-shadow-color:rgba(0,0,0,.4);--tw-shadow:var(--tw-shadow-colored)}.shadow-emerald-500\/25{--tw-shadow-color:rgba(16,185,129,.25);--tw-shadow:var(--tw-shadow-colored)}.shadow-emerald-500\/30{--tw-shadow-color:rgba(16,185,129,.3);--tw-shadow:var(--tw-shadow-colored)}.shadow-emerald-900\/30{--tw-shadow-color:rgba(6,78,59,.3);--tw-shadow:var(--tw-shadow-colored)}.outline-none{outline:2px solid transparent;outline-offset:2px}.outline{outline-style:solid}.ring-2{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.ring-black{--tw-ring-opacity:1;--tw-ring-color:rgb(0 0 0/var(--tw-ring-opacity,1))}.blur{--tw-blur:blur(8px)}.blur,.blur-xl{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.blur-xl{--tw-blur:blur(24px)}.drop-shadow{--tw-drop-shadow:drop-shadow(0 1px 2px rgba(0,0,0,.1)) drop-shadow(0 1px 1px rgba(0,0,0,.06))}.drop-shadow,.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px)}.backdrop-blur-sm,.backdrop-filter{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.ease-in-out{transition-timing-function:cubic-bezier(.4,0,.2,1)}.ease-out{transition-timing-function:cubic-bezier(0,0,.2,1)}.hover\:border-white\/15:hover{border-color:hsla(0,0%,100%,.15)}.hover\:bg-white\/10:hover{background-color:hsla(0,0%,100%,.1)}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.hover\:opacity-100:hover{opacity:1}.focus\:border-emerald-500:focus{--tw-border-opacity:1;border-color:rgb(16 185 129/var(--tw-border-opacity,1))}.active\:bg-amber-300:active{--tw-bg-opacity:1;background-color:rgb(252 211 77/var(--tw-bg-opacity,1))}.active\:bg-blue-500\/20:active{background-color:rgba(59,130,246,.2)}.active\:bg-blue-500\/30:active{background-color:rgba(59,130,246,.3)}.active\:bg-emerald-400:active{--tw-bg-opacity:1;background-color:rgb(52 211 153/var(--tw-bg-opacity,1))}.active\:bg-neutral-800:active{--tw-bg-opacity:1;background-color:rgb(38 38 38/var(--tw-bg-opacity,1))}.active\:bg-white\/15:active{background-color:hsla(0,0%,100%,.15)}.active\:opacity-90:active{opacity:.9}.disabled\:opacity-30:disabled{opacity:.3}@media (min-width:640px){.sm\:hidden{display:none}.sm\:items-center{align-items:center}.sm\:rounded-3xl{border-radius:1.5rem}}/* tailwind:end */</style>
 
   <style>
     /* ============================================================
@@ -26,12 +38,19 @@
       -webkit-tap-highlight-color: transparent;
     }
     body {
-      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-family: ui-sans-serif, system-ui, -apple-system, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+      -webkit-font-smoothing: antialiased;
     }
     .app {
       height: 100vh;      /* záloha pro starší prohlížeče */
       height: 100dvh;     /* správná výška na mobilu (bez skákání lišty) */
       padding-top: env(safe-area-inset-top);
+    }
+    /* Jemná barevná záře nahoře (na OLED je zbytek čistě černý) */
+    .glow-top {
+      background:
+        radial-gradient(120% 60% at 50% -10%, rgba(16,185,129,.16), transparent 60%),
+        #000;
     }
     /* Ovládací prvky: žádné označování, lupa ani kontextové menu */
     .no-select, .no-select * {
@@ -39,8 +58,18 @@
       user-select: none;
       -webkit-touch-callout: none;
     }
+    /* Textové pole uvnitř ".no-select" musí jít normálně označovat */
+    .no-select .selectable, .selectable {
+      -webkit-user-select: text;
+      user-select: text;
+    }
     .footer-safe {
       padding-bottom: calc(0.75rem + env(safe-area-inset-bottom));
+    }
+    .glass {
+      background: rgba(10,10,10,.82);
+      -webkit-backdrop-filter: blur(14px);
+              backdrop-filter: blur(14px);
     }
 
     /* ============================================================
@@ -48,18 +77,18 @@
        ============================================================ */
     #pttBtn {
       position: relative;
-      width: 7.5rem;
-      height: 7.5rem;
+      width: 7.25rem;
+      height: 7.25rem;
       border-radius: 9999px;
       touch-action: manipulation;
       -webkit-user-select: none;
       user-select: none;
       -webkit-touch-callout: none;
-      transition: background-color .2s ease, transform .12s ease, box-shadow .2s ease;
+      transition: background .25s ease, transform .12s ease, box-shadow .25s ease;
       outline: none;
     }
     #pttBtn:focus-visible { box-shadow: 0 0 0 4px rgba(255,255,255,.5); }
-    #pttBtn svg { pointer-events: none; position: relative; z-index: 2; }
+    #pttBtn svg { pointer-events: none; position: relative; z-index: 2; filter: drop-shadow(0 1px 2px rgba(0,0,0,.25)); }
     #pttBtn::before, #pttBtn::after {
       content: "";
       position: absolute;
@@ -71,46 +100,50 @@
 
     /* Připraveno – zelená */
     #pttBtn[data-state="ready"] {
-      background: #10b981;
-      box-shadow: 0 0 0 6px rgba(16,185,129,.15), 0 10px 30px rgba(16,185,129,.25);
+      background: radial-gradient(circle at 32% 26%, #6ee7b7 0%, #10b981 45%, #047857 100%);
+      box-shadow: inset 0 2px 6px rgba(255,255,255,.35), inset 0 -6px 14px rgba(0,0,0,.25),
+                  0 0 0 7px rgba(16,185,129,.12), 0 12px 34px rgba(16,185,129,.35);
     }
-    #pttBtn[data-state="ready"]:active { transform: scale(.96); }
+    #pttBtn[data-state="ready"]:active { transform: scale(.95); }
 
     /* Poslouchám – pulzující červená */
     #pttBtn[data-state="listening"] {
-      background: #dc2626;
-      transform: scale(1.06);
-      box-shadow: 0 0 0 6px rgba(220,38,38,.25), 0 10px 40px rgba(220,38,38,.45);
+      background: radial-gradient(circle at 32% 26%, #fca5a5 0%, #ef4444 45%, #b91c1c 100%);
+      transform: scale(1.07);
+      box-shadow: inset 0 2px 6px rgba(255,255,255,.3), inset 0 -6px 14px rgba(0,0,0,.25),
+                  0 0 0 7px rgba(239,68,68,.22), 0 12px 44px rgba(239,68,68,.5);
     }
     #pttBtn[data-state="listening"]::before,
     #pttBtn[data-state="listening"]::after {
-      border: 3px solid #ef4444;
+      border: 3px solid #f87171;
       animation: ptt-pulse 1.4s ease-out infinite;
     }
     #pttBtn[data-state="listening"]::after { animation-delay: .7s; }
 
     /* Přemýšlím – rotující prstenec */
     #pttBtn[data-state="thinking"] {
-      background: #262626;
-      box-shadow: 0 0 0 6px rgba(245,158,11,.12);
+      background: radial-gradient(circle at 32% 26%, #3f3f46 0%, #18181b 100%);
+      color: #fbbf24;
+      box-shadow: inset 0 2px 6px rgba(255,255,255,.08), 0 0 0 7px rgba(245,158,11,.10);
     }
     #pttBtn[data-state="thinking"]::before {
       opacity: 1;
-      inset: -6px;
-      background: conic-gradient(from 0deg, transparent 0deg, #f59e0b 300deg, transparent 360deg);
+      inset: -7px;
+      background: conic-gradient(from 0deg, transparent 0deg, #f59e0b 250deg, #fde68a 330deg, transparent 360deg);
       -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4px));
               mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4px));
-      animation: ptt-spin 1s linear infinite;
+      animation: ptt-spin .9s linear infinite;
     }
 
     /* Mluvím – modrá s vlnami */
     #pttBtn[data-state="speaking"] {
-      background: #2563eb;
-      box-shadow: 0 0 0 6px rgba(37,99,235,.25), 0 10px 40px rgba(37,99,235,.4);
+      background: radial-gradient(circle at 32% 26%, #93c5fd 0%, #3b82f6 45%, #1d4ed8 100%);
+      box-shadow: inset 0 2px 6px rgba(255,255,255,.3), inset 0 -6px 14px rgba(0,0,0,.25),
+                  0 0 0 7px rgba(59,130,246,.22), 0 12px 44px rgba(59,130,246,.45);
     }
     #pttBtn[data-state="speaking"]::before,
     #pttBtn[data-state="speaking"]::after {
-      border: 2px solid #60a5fa;
+      border: 2px solid #93c5fd;
       animation: ptt-wave 2s ease-out infinite;
     }
     #pttBtn[data-state="speaking"]::after { animation-delay: 1s; }
@@ -138,12 +171,63 @@
     }
 
     /* Stavová tečka */
-    .status-dot { width: .6rem; height: .6rem; border-radius: 9999px; }
+    .status-dot { width: .55rem; height: .55rem; border-radius: 9999px; box-shadow: 0 0 10px currentColor; }
     .status-dot.pulse { animation: dot-pulse 1s ease-in-out infinite; }
     @keyframes dot-pulse { 50% { opacity: .3; } }
 
-    /* Posuvník rychlosti */
-    input[type="range"] { accent-color: #10b981; }
+    /* ============================================================
+       POSUVNÍK RYCHLOSTI – vyplněná dráha s přechodem + velký úchyt
+       (--fill nastavuje JS podle hodnoty)
+       ============================================================ */
+    .speed-range {
+      --fill: 35.7%;
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 30px;
+      background: transparent;
+      cursor: pointer;
+      touch-action: pan-x;
+    }
+    .speed-range:focus { outline: none; }
+    .speed-range::-webkit-slider-runnable-track {
+      height: 8px;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, #10b981 0%, #22d3ee var(--fill), #27272a var(--fill), #27272a 100%);
+      box-shadow: inset 0 1px 2px rgba(0,0,0,.6);
+    }
+    .speed-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 24px;
+      height: 24px;
+      margin-top: -8px;
+      border-radius: 9999px;
+      background: #fff;
+      border: 5px solid #14b8a6;
+      box-shadow: 0 0 0 6px rgba(20,184,166,.18), 0 3px 10px rgba(0,0,0,.6);
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+    .speed-range:active::-webkit-slider-thumb,
+    .speed-range:focus-visible::-webkit-slider-thumb {
+      transform: scale(1.15);
+      box-shadow: 0 0 0 9px rgba(20,184,166,.22), 0 3px 10px rgba(0,0,0,.6);
+    }
+    .speed-range::-moz-range-track { height: 8px; border-radius: 9999px; background: #27272a; }
+    .speed-range::-moz-range-progress {
+      height: 8px; border-radius: 9999px;
+      background: linear-gradient(90deg, #10b981, #22d3ee);
+    }
+    .speed-range::-moz-range-thumb {
+      width: 14px; height: 14px; border-radius: 9999px; background: #fff;
+      border: 5px solid #14b8a6;
+      box-shadow: 0 0 0 6px rgba(20,184,166,.18), 0 3px 10px rgba(0,0,0,.6);
+    }
+    /* Značky pod posuvníkem (pozice = (hodnota - 0.5) / 0.7, korekce o šířku úchytu) */
+    .tick { position: absolute; top: 0; transform: translateX(-50%); }
+    .tick-050 { left: 12px; }
+    .tick-075 { left: calc(12px + (100% - 24px) * .357); }
+    .tick-100 { left: calc(12px + (100% - 24px) * .714); }
+    .tick-120 { left: calc(100% - 12px); }
 
     /* Jemné najetí zprávy */
     .msg-in { animation: msg-in .22s ease-out; }
@@ -152,40 +236,49 @@
       to   { opacity: 1; transform: none; }
     }
 
+    /* Karty témat */
+    .topic-card { transition: transform .12s ease, border-color .2s ease, background-color .2s ease; }
+    .topic-card:active { transform: scale(.97); }
+
     #chat { scroll-behavior: smooth; -webkit-overflow-scrolling: touch; }
+    details > summary { list-style: none; }
+    details > summary::-webkit-details-marker { display: none; }
+    details[open] .chev { transform: rotate(180deg); }
   </style>
 </head>
 
 <body>
-<div class="app flex flex-col max-w-xl mx-auto">
+<div class="app glow-top flex flex-col max-w-xl mx-auto">
 
   <!-- ============================================================
        HORNÍ LIŠTA
        ============================================================ -->
-  <header class="no-select flex items-center justify-between gap-2 px-4 py-3 border-b border-neutral-900">
-    <div class="flex items-center gap-2 min-w-0">
-      <span class="text-2xl" aria-hidden="true">🇩🇪</span>
+  <header class="no-select flex items-center justify-between gap-2 px-4 py-3">
+    <div class="flex items-center gap-3 min-w-0">
+      <div class="w-10 h-10 shrink-0 rounded-2xl bg-gradient-to-br from-emerald-300 via-emerald-500 to-teal-600 text-black flex items-center justify-center shadow-lg shadow-emerald-500/25">
+        <span data-icon="radio" data-cls="w-5 h-5"></span>
+      </div>
       <div class="min-w-0">
-        <h1 class="font-bold text-lg leading-tight">Vysílačka</h1>
-        <p id="topicLabel" class="text-xs text-neutral-400 truncate">Lektor němčiny A1</p>
+        <div class="flex items-center gap-2">
+          <h1 class="font-bold text-lg leading-tight tracking-tight">Vysílačka</h1>
+          <span class="px-1.5 py-0.5 rounded-md bg-white/10 text-[10px] font-bold tracking-wider text-neutral-300">DE · A1</span>
+        </div>
+        <p id="topicLabel" class="text-xs text-neutral-400 truncate">Lektor němčiny pro začátečníky</p>
       </div>
     </div>
-    <div class="flex items-center gap-1">
+    <div class="flex items-center gap-1.5">
       <button id="newConvBtn" type="button"
-              class="flex items-center gap-1.5 px-3 py-2 rounded-full bg-neutral-900 hover:bg-neutral-800 active:bg-neutral-700 text-sm font-medium"
+              class="flex items-center gap-1.5 pl-2.5 pr-3.5 py-2 rounded-full bg-white/5 border border-white/10 hover:bg-white/10 active:bg-white/15 text-sm font-medium"
               aria-label="Nová konverzace">
-        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+        <span data-icon="plus" data-cls="w-4 h-4"></span>
         <span>Nová</span>
       </button>
       <button id="settingsBtn" type="button"
-              class="relative p-2.5 rounded-full bg-neutral-900 hover:bg-neutral-800 active:bg-neutral-700"
+              class="relative w-10 h-10 flex items-center justify-center rounded-full bg-white/5 border border-white/10 hover:bg-white/10 active:bg-white/15"
               aria-label="Nastavení">
-        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="3"/>
-          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
-        </svg>
+        <span data-icon="settings" data-cls="w-5 h-5"></span>
         <!-- Červená tečka, když chybí API klíč -->
-        <span id="keyMissingDot" class="hidden absolute top-1.5 right-1.5 w-2.5 h-2.5 rounded-full bg-red-500 ring-2 ring-black"></span>
+        <span id="keyMissingDot" class="hidden absolute top-0.5 right-0.5 w-2.5 h-2.5 rounded-full bg-red-500 ring-2 ring-black"></span>
       </button>
     </div>
   </header>
@@ -194,10 +287,12 @@
        BANNER S CHYBAMI / UPOZORNĚNÍMI
        ============================================================ -->
   <div id="banner" role="alert" aria-live="assertive"
-       class="hidden mx-3 mt-3 px-4 py-3 rounded-2xl text-sm flex items-start gap-3 border">
-    <span id="bannerIcon" class="text-lg leading-none mt-0.5" aria-hidden="true">⚠️</span>
+       class="hidden mx-3 mt-1 px-4 py-3 rounded-2xl text-sm flex items-start gap-3 border">
+    <span id="bannerIcon" class="shrink-0 mt-0.5" aria-hidden="true"></span>
     <p id="bannerText" class="flex-1 leading-snug"></p>
-    <button id="bannerClose" type="button" class="text-neutral-400 hover:text-white px-1 -mr-1 text-lg leading-none" aria-label="Zavřít">×</button>
+    <button id="bannerClose" type="button" class="shrink-0 -mr-1 p-0.5 opacity-60 hover:opacity-100" aria-label="Zavřít">
+      <span data-icon="x" data-cls="w-4 h-4"></span>
+    </button>
   </div>
 
   <!-- ============================================================
@@ -207,18 +302,30 @@
 
     <!-- Výběr tématu (úvodní obrazovka) -->
     <section id="topicPicker" class="no-select">
-      <div class="text-center pt-2 pb-5">
-        <div class="text-5xl mb-3" aria-hidden="true">🎙️</div>
-        <h2 class="text-xl font-bold">Hallo! O čem si popovídáme?</h2>
-        <p class="text-neutral-400 text-sm mt-1">Vyber téma a lektor ti položí první otázku.<br>Pak drž tlačítko dole a mluv německy.</p>
+      <div class="text-center pt-3 pb-6">
+        <div class="relative w-20 h-20 mx-auto mb-4">
+          <div class="absolute inset-0 rounded-full bg-emerald-500/25 blur-xl"></div>
+          <div class="relative w-20 h-20 rounded-full bg-gradient-to-br from-emerald-300 via-emerald-500 to-teal-600 text-black flex items-center justify-center shadow-xl shadow-emerald-500/30">
+            <span data-icon="mic" data-cls="w-9 h-9"></span>
+          </div>
+        </div>
+        <h2 class="text-2xl font-bold tracking-tight">Hallo! <span class="text-neutral-400 font-semibold">O čem si popovídáme?</span></h2>
+        <p class="text-neutral-400 text-sm mt-2">Vyber téma a lektor ti položí první otázku.<br>Pak drž tlačítko dole a mluv německy.</p>
       </div>
       <div id="topicGrid" class="grid grid-cols-2 gap-3"></div>
 
       <!-- Karta, když chybí API klíč -->
-      <div id="noKeyCard" class="hidden mt-5 p-4 rounded-2xl border border-amber-500/40 bg-amber-500/10">
-        <p class="font-semibold text-amber-300">🔑 Nejdřív potřebuješ Gemini API klíč</p>
-        <p class="text-sm text-neutral-300 mt-1">Je zdarma a získáš ho za minutu v Google AI Studio. Klíč se uloží jen v tomto prohlížeči.</p>
-        <button id="noKeyBtn" type="button" class="mt-3 w-full py-3 rounded-xl bg-amber-500 text-black font-semibold active:bg-amber-400">Zadat API klíč</button>
+      <div id="noKeyCard" class="hidden mt-5 p-4 rounded-2xl border border-amber-500/30 bg-gradient-to-br from-amber-500/15 to-amber-500/5">
+        <div class="flex items-start gap-3">
+          <div class="w-10 h-10 shrink-0 rounded-xl bg-amber-400/15 text-amber-300 flex items-center justify-center">
+            <span data-icon="key" data-cls="w-5 h-5"></span>
+          </div>
+          <div>
+            <p class="font-semibold text-amber-200">Nejdřív potřebuješ Gemini API klíč</p>
+            <p class="text-sm text-neutral-300 mt-0.5">Je zdarma a získáš ho za minutu v Google AI Studio. Klíč zůstane jen v tomto prohlížeči.</p>
+          </div>
+        </div>
+        <button id="noKeyBtn" type="button" class="mt-3 w-full py-3 rounded-xl bg-amber-400 text-black font-semibold active:bg-amber-300">Zadat API klíč</button>
       </div>
     </section>
 
@@ -229,57 +336,68 @@
   <!-- ============================================================
        SPODNÍ PANEL – stav, přepis, rychlost, tlačítko vysílačky
        ============================================================ -->
-  <footer class="no-select footer-safe border-t border-neutral-900 bg-black px-4 pt-3">
+  <footer class="no-select footer-safe glass border-t border-white/5 px-4 pt-3 rounded-t-3xl">
 
     <!-- Stav aplikace -->
-    <div class="flex items-center justify-center gap-2 h-6">
-      <span id="statusDot" class="status-dot bg-emerald-500"></span>
-      <span id="statusText" class="text-sm font-semibold text-emerald-400">Připraveno</span>
+    <div class="flex justify-center">
+      <div class="flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10">
+        <span id="statusDot" class="status-dot bg-emerald-500 text-emerald-500"></span>
+        <span id="statusText" class="text-xs font-semibold text-emerald-400">Připraveno</span>
+      </div>
     </div>
 
     <!-- Živý přepis -->
-    <p id="transcript" class="text-center text-neutral-300 italic text-base min-h-[1.5rem] mt-1 px-2 leading-snug break-words"></p>
+    <p id="transcript" lang="de" class="text-center text-neutral-200 text-base min-h-[1.5rem] mt-2 px-2 leading-snug break-words"></p>
 
     <!-- Záložní textový vstup (když chybí rozpoznávání řeči nebo je hluk) -->
     <form id="textForm" class="hidden mt-2 flex gap-2">
       <input id="textInput" type="text" autocomplete="off" autocapitalize="sentences" enterkeyhint="send"
-             lang="de" placeholder="Napiš německy…"
-             class="flex-1 min-w-0 px-4 py-3 rounded-full bg-neutral-900 border border-neutral-800 focus:border-emerald-500 outline-none text-base"
-             style="-webkit-user-select:text;user-select:text" />
-      <button type="submit" class="px-4 rounded-full bg-emerald-500 text-black font-semibold active:bg-emerald-400" aria-label="Odeslat">
-        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+             lang="de" placeholder="Napiš německy…" maxlength="500"
+             class="selectable flex-1 min-w-0 px-4 py-3 rounded-full bg-neutral-900 border border-neutral-800 focus:border-emerald-500 outline-none text-base" />
+      <button type="submit" class="w-12 shrink-0 flex items-center justify-center rounded-full bg-emerald-500 text-black active:bg-emerald-400" aria-label="Odeslat">
+        <span data-icon="send" data-cls="w-5 h-5"></span>
       </button>
     </form>
 
     <!-- Rychlost čtení -->
-    <div class="flex items-center gap-3 mt-2">
-      <span class="text-lg" aria-hidden="true">🐢</span>
-      <input id="rateSlider" type="range" min="0.5" max="1.2" step="0.05" value="0.75" class="flex-1" aria-label="Rychlost řeči" />
-      <span class="text-lg" aria-hidden="true">🐇</span>
-      <span id="rateValue" class="text-sm tabular-nums text-neutral-300 w-12 text-right">0.75×</span>
+    <div class="mt-2 px-3.5 pt-2.5 pb-2 rounded-2xl bg-white/[0.03] border border-white/5">
+      <div class="flex items-center justify-between">
+        <label for="rateSlider" class="flex items-center gap-1.5 text-xs font-medium text-neutral-400">
+          <span data-icon="gauge" data-cls="w-4 h-4"></span>
+          Rychlost řeči
+        </label>
+        <span id="rateValue" class="px-2 py-0.5 rounded-full bg-teal-400/15 text-teal-300 text-xs font-bold tabular-nums">0.75×</span>
+      </div>
+      <input id="rateSlider" type="range" min="0.5" max="1.2" step="0.05" value="0.75" class="speed-range mt-0.5" aria-label="Rychlost řeči" />
+      <div class="relative h-3.5 text-[10px] font-medium text-neutral-500 tabular-nums" aria-hidden="true">
+        <span class="tick tick-050">0.5×</span>
+        <span class="tick tick-075">0.75×</span>
+        <span class="tick tick-100">1×</span>
+        <span class="tick tick-120">1.2×</span>
+      </div>
     </div>
 
     <!-- Tlačítka: klávesnice | VYSÍLAČKA | zopakovat poslední -->
-    <div class="flex items-center justify-between mt-3 mb-1">
+    <div class="flex items-center justify-between mt-3 mb-1 px-2">
       <button id="keyboardBtn" type="button"
-              class="w-14 h-14 rounded-full bg-neutral-900 active:bg-neutral-800 flex items-center justify-center text-neutral-300"
+              class="w-14 h-14 rounded-full bg-white/5 border border-white/10 active:bg-white/15 flex items-center justify-center text-neutral-300"
               aria-label="Psát místo mluvení">
-        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg>
+        <span data-icon="keyboard" data-cls="w-6 h-6"></span>
       </button>
 
       <div class="flex flex-col items-center">
-        <button id="pttBtn" type="button" data-state="ready" oncontextmenu="return false"
+        <button id="pttBtn" type="button" data-state="ready"
                 class="flex items-center justify-center text-white" aria-label="Drž a mluv">
           <!-- Ikona se mění podle stavu (viz JS) -->
           <span id="pttIcon"></span>
         </button>
-        <span id="pttLabel" class="text-xs text-neutral-400 mt-2 font-medium tracking-wide uppercase">Drž a mluv</span>
+        <span id="pttLabel" class="text-[11px] text-neutral-400 mt-2.5 font-semibold tracking-widest uppercase">Drž a mluv</span>
       </div>
 
       <button id="replayLastBtn" type="button"
-              class="w-14 h-14 rounded-full bg-neutral-900 active:bg-neutral-800 flex items-center justify-center text-neutral-300 disabled:opacity-30"
+              class="w-14 h-14 rounded-full bg-white/5 border border-white/10 active:bg-white/15 flex items-center justify-center text-neutral-300 disabled:opacity-30"
               aria-label="Zopakovat poslední větu lektora" disabled>
-        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 4v6h6"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+        <span data-icon="replay" data-cls="w-6 h-6"></span>
       </button>
     </div>
   </footer>
@@ -289,38 +407,75 @@
      MODÁL NASTAVENÍ (API klíč)
      ============================================================ -->
 <div id="settingsModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
-  <div class="w-full max-w-xl bg-neutral-950 border border-neutral-800 rounded-t-3xl sm:rounded-3xl p-5 footer-safe max-h-[92dvh] overflow-y-auto">
-    <div class="flex items-center justify-between mb-4">
-      <h2 id="settingsTitle" class="text-lg font-bold">⚙️ Nastavení</h2>
-      <button id="settingsClose" type="button" class="p-2 -mr-2 text-neutral-400 hover:text-white text-2xl leading-none" aria-label="Zavřít">×</button>
+  <div class="w-full max-w-xl bg-neutral-950 border border-white/10 rounded-t-3xl sm:rounded-3xl p-5 footer-safe max-h-[92dvh] overflow-y-auto">
+    <div class="w-10 h-1 rounded-full bg-white/15 mx-auto -mt-1 mb-4 sm:hidden"></div>
+    <div class="flex items-center justify-between mb-5">
+      <h2 id="settingsTitle" class="flex items-center gap-2 text-lg font-bold">
+        <span data-icon="settings" data-cls="w-5 h-5 text-neutral-400"></span>
+        Nastavení
+      </h2>
+      <button id="settingsClose" type="button" class="w-9 h-9 -mr-1 flex items-center justify-center rounded-full bg-white/5 text-neutral-400 hover:text-white" aria-label="Zavřít">
+        <span data-icon="x" data-cls="w-5 h-5"></span>
+      </button>
     </div>
 
-    <label for="apiKeyInput" class="block text-sm font-semibold mb-2">Gemini API klíč</label>
+    <label for="apiKeyInput" class="flex items-center gap-2 text-sm font-semibold mb-2">
+      <span data-icon="key" data-cls="w-4 h-4 text-amber-300"></span>
+      Gemini API klíč
+    </label>
     <div class="flex gap-2">
-      <input id="apiKeyInput" type="password" autocomplete="off" autocapitalize="off" spellcheck="false"
-             placeholder="AIza…"
-             class="flex-1 min-w-0 px-4 py-3 rounded-xl bg-neutral-900 border border-neutral-800 focus:border-emerald-500 outline-none font-mono text-sm" />
-      <button id="toggleKeyBtn" type="button" class="px-3 rounded-xl bg-neutral-900 border border-neutral-800 text-neutral-300" aria-label="Zobrazit / skrýt klíč">👁️</button>
+      <input id="apiKeyInput" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"
+             placeholder="Vlož svůj API klíč"
+             class="selectable flex-1 min-w-0 px-4 py-3 rounded-xl bg-neutral-900 border border-neutral-800 focus:border-emerald-500 outline-none font-mono text-sm" />
+      <button id="toggleKeyBtn" type="button" class="w-12 shrink-0 flex items-center justify-center rounded-xl bg-neutral-900 border border-neutral-800 text-neutral-300" aria-label="Zobrazit / skrýt klíč">
+        <span id="toggleKeyIcon" data-icon="eye" data-cls="w-5 h-5"></span>
+      </button>
     </div>
+    <label class="flex items-center gap-2 mt-3 text-sm text-neutral-300">
+      <input id="rememberKey" type="checkbox" checked class="w-4 h-4 accent-emerald-500" />
+      Zapamatovat si klíč v tomto zařízení
+    </label>
+    <p class="text-xs text-neutral-500 mt-1 ml-6">Na cizím nebo sdíleném zařízení to vypni – klíč se pak smaže po zavření panelu prohlížeče.</p>
     <p id="keyStatus" class="text-xs mt-2 text-neutral-400"></p>
 
     <div class="flex gap-2 mt-4">
-      <button id="saveKeyBtn" type="button" class="flex-1 py-3 rounded-xl bg-emerald-500 text-black font-semibold active:bg-emerald-400">Uložit klíč</button>
+      <button id="saveKeyBtn" type="button" class="flex-1 py-3 rounded-xl bg-gradient-to-r from-emerald-400 to-teal-500 text-black font-semibold active:opacity-90">Uložit klíč</button>
       <button id="deleteKeyBtn" type="button" class="px-4 py-3 rounded-xl bg-neutral-900 border border-neutral-800 text-red-400 active:bg-neutral-800">Smazat</button>
     </div>
 
-    <div class="mt-5 p-4 rounded-2xl bg-neutral-900 text-sm leading-relaxed">
+    <div class="mt-5 p-4 rounded-2xl bg-neutral-900 border border-white/5 text-sm leading-relaxed">
       <p class="font-semibold mb-2">Jak získat klíč zdarma:</p>
       <ol class="list-decimal list-inside space-y-1 text-neutral-300">
         <li>Otevři <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="text-emerald-400 underline">Google AI Studio</a> a přihlas se Google účtem.</li>
         <li>Klikni na <b>„Create API key"</b> (Vytvořit API klíč).</li>
-        <li>Klíč (začíná na <code class="text-amber-300">AIza</code>) zkopíruj a vlož sem.</li>
+        <li>Klíč (začíná třeba na <code class="text-amber-300">AQ.</code> nebo <code class="text-amber-300">AIza</code>) zkopíruj a vlož sem.</li>
       </ol>
-      <p class="mt-3 text-xs text-neutral-400">🔒 Klíč se ukládá jen do paměti tohoto prohlížeče (localStorage) a posílá se výhradně na Google Gemini API. Nikam jinam neodchází.</p>
+      <p class="mt-3 flex items-start gap-2 text-xs text-neutral-400">
+        <span data-icon="lock" data-cls="w-4 h-4 shrink-0 mt-px text-emerald-400"></span>
+        <span>Klíč se ukládá jen do paměti tohoto prohlížeče a posílá se výhradně na Google Gemini API. Stránka technicky nemůže navázat spojení nikam jinam.</span>
+      </p>
     </div>
 
-    <button id="testVoiceBtn" type="button" class="mt-4 w-full py-3 rounded-xl bg-neutral-900 border border-neutral-800 active:bg-neutral-800 text-sm">🔊 Vyzkoušet německý hlas</button>
+    <details class="mt-3 p-4 rounded-2xl bg-neutral-900 border border-white/5 text-sm leading-relaxed">
+      <summary class="flex items-center gap-2 font-semibold cursor-pointer">
+        <span data-icon="shield" data-cls="w-4 h-4 text-sky-400"></span>
+        <span class="flex-1">Doporučené zabezpečení klíče</span>
+        <span class="chev transition-transform" data-icon="chevron" data-cls="w-4 h-4 text-neutral-500"></span>
+      </summary>
+      <ul class="list-disc list-inside space-y-1 text-neutral-300 mt-2">
+        <li>Používej klíč z projektu <b>bez zapnuté fakturace</b> (free tier). Při zneužití pak hrozí jen vyčerpání bezplatného limitu, ne účet.</li>
+        <li>V <a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener noreferrer" class="text-emerald-400 underline">Google Cloud Console → Credentials</a> u klíče nastav <b>API restrictions</b> jen na „Generative Language API".</li>
+        <li>Volitelně <b>Application restrictions → Websites</b>: <code class="text-amber-300">https://sirokyo8.github.io/*</code></li>
+        <li>Klíč nikam nevkládej (chat, e-mail, GitHub). Když unikne, v AI Studiu ho smaž a vytvoř nový.</li>
+      </ul>
+    </details>
+
+    <button id="testVoiceBtn" type="button" class="mt-4 w-full py-3 flex items-center justify-center gap-2 rounded-xl bg-blue-500/10 border border-blue-500/20 text-blue-300 active:bg-blue-500/20 text-sm font-medium">
+      <span data-icon="volume" data-cls="w-4 h-4"></span>
+      Vyzkoušet německý hlas
+    </button>
     <p id="voiceInfo" class="text-xs text-neutral-500 mt-2 text-center"></p>
+    <p id="modelInfo" class="text-xs text-neutral-500 mt-1 text-center">Model: gemini-2.5-flash</p>
   </div>
 </div>
 
@@ -333,10 +488,31 @@
   'use strict';
 
   // ---------------------------------------------------------------
+  // 0) OCHRANA PROTI VLOŽENÍ DO CIZÍ STRÁNKY (clickjacking)
+  //    GitHub Pages neumí poslat hlavičku X-Frame-Options, proto to
+  //    řešíme tady: v rámu (iframe) se aplikace nespustí.
+  // ---------------------------------------------------------------
+  if (window.top !== window.self) {
+    document.body.textContent = '';
+    const a = document.createElement('a');
+    a.href = location.href;
+    a.target = '_top';
+    a.rel = 'noopener';
+    a.textContent = 'Otevřít Vysílačku v samostatném okně';
+    a.className = 'block p-8 text-emerald-400 underline';
+    document.body.appendChild(a);
+    return;
+  }
+
+  // ---------------------------------------------------------------
   // 1) KONFIGURACE
   // ---------------------------------------------------------------
-  const MODEL = 'gemini-2.5-flash';
-  const API_URL = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`;
+  // Primární model (dle zadání) + záložní modely. Když Google primární model vypne (404)
+  // nebo dojde jeho bezplatný limit (429), zkusí se další. Aliasy "-latest" ukazují
+  // vždy na nejnovější verzi, takže aplikace přežije i budoucí vyřazení modelů.
+  const MODELS = ['gemini-2.5-flash', 'gemini-flash-latest', 'gemini-flash-lite-latest'];
+  const apiUrl = (model) => `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
+  const QUOTA_SKIP_MS = 60 * 1000;  // model s vyčerpaným limitem chvíli přeskakovat
   const LS_KEY = 'vysilacka_gemini_key';
   const LS_RATE = 'vysilacka_rate';
   const MAX_HISTORY = 10;          // kolik posledních zpráv posíláme do API
@@ -357,18 +533,19 @@ Formát tvé odpovědi musí být VŽDY striktně rozdělen na dvě části odd�
 - Uživatel mluví přes rozpoznávání řeči, takže chybějící interpunkci a velká písmena neopravuj.
 - Pokud uživatel odpoví česky, v části 1 mu česky ukaž, jak se to řekne německy.`;
 
+  // Barvy jsou celé názvy tříd (Tailwind je při buildu najde ve zdrojáku)
   const TOPICS = [
-    { id: 'intro',   emoji: '👋', label: 'Představení se',
+    { id: 'intro',   icon: 'hand',    tile: 'from-sky-400 to-blue-600',      label: 'Představení se', desc: 'Jméno, odkud jsi, koníčky',
       scenario: 'Seznamujeme se. Ptej se na jméno, odkud jsem, kde bydlím, práci a koníčky.' },
-    { id: 'cafe',    emoji: '☕', label: 'V kavárně',
+    { id: 'cafe',    icon: 'coffee',  tile: 'from-amber-300 to-orange-600',  label: 'V kavárně',      desc: 'Objednat kafe a dort',
       scenario: 'Ty jsi číšník v kavárně, já jsem host. Objednávám si pití a jídlo a pak platím.' },
-    { id: 'station', emoji: '🚆', label: 'Na nádraží',
+    { id: 'station', icon: 'train',   tile: 'from-rose-400 to-red-600',      label: 'Na nádraží',     desc: 'Jízdenka, vlak, nástupiště',
       scenario: 'Ty pracuješ u pokladny na nádraží, já kupuji jízdenku a ptám se na vlak, nástupiště a čas.' },
-    { id: 'shop',    emoji: '🛒', label: 'V obchodě',
+    { id: 'shop',    icon: 'cart',    tile: 'from-lime-300 to-green-600',    label: 'V obchodě',      desc: 'Nákup a ceny',
       scenario: 'Ty jsi prodavač v obchodě s potravinami, já nakupuji a ptám se na ceny.' },
-    { id: 'city',    emoji: '🗺️', label: 'Cesta po městě',
+    { id: 'city',    icon: 'map',     tile: 'from-violet-400 to-purple-600', label: 'Cesta po městě', desc: 'Kudy na hotel nebo muzeum',
       scenario: 'Jsem turista ve městě a ptám se tě na cestu (nádraží, hotel, muzeum, lékárna).' },
-    { id: 'free',    emoji: '💬', label: 'Volný pokec',
+    { id: 'free',    icon: 'chat',    tile: 'from-teal-300 to-cyan-600',     label: 'Volný pokec',    desc: 'Počasí, den, rodina',
       scenario: 'Volná konverzace o běžných věcech: počasí, můj den, jídlo, rodina, víkend.' },
   ];
 
@@ -383,6 +560,7 @@ Formát tvé odpovědi musí být VŽDY striktně rozdělen na dvě části odd�
     lastGerman: '',
     speakToken: 0,
     convId: 0,                // mění se při nové konverzaci (zahodí rozpracované odpovědi)
+    lastModel: '',            // model, který naposledy odpověděl
   };
 
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -405,36 +583,78 @@ Formát tvé odpovědi musí být VŽDY striktně rozdělen na dvě části odd�
     textForm: $('textForm'), textInput: $('textInput'),
     newConvBtn: $('newConvBtn'), settingsBtn: $('settingsBtn'), keyMissingDot: $('keyMissingDot'),
     modal: $('settingsModal'), modalClose: $('settingsClose'), apiKeyInput: $('apiKeyInput'),
-    toggleKeyBtn: $('toggleKeyBtn'), saveKeyBtn: $('saveKeyBtn'), deleteKeyBtn: $('deleteKeyBtn'),
-    keyStatus: $('keyStatus'), testVoiceBtn: $('testVoiceBtn'), voiceInfo: $('voiceInfo'),
+    toggleKeyBtn: $('toggleKeyBtn'), toggleKeyIcon: $('toggleKeyIcon'), rememberKey: $('rememberKey'), saveKeyBtn: $('saveKeyBtn'), deleteKeyBtn: $('deleteKeyBtn'),
+    keyStatus: $('keyStatus'), testVoiceBtn: $('testVoiceBtn'), voiceInfo: $('voiceInfo'), modelInfo: $('modelInfo'),
   };
 
-  // Ikony (inline SVG)
-  const ICONS = {
-    mic: '<svg class="w-12 h-12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10v1a7 7 0 0 1-14 0v-1M12 18v4M8 22h8"/></svg>',
-    stop: '<svg class="w-11 h-11" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>',
-    dots: '<svg class="w-12 h-12" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>',
-    speaker: '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>',
+  // ---------------------------------------------------------------
+  // IKONY – vlastní sada SVG (styl "line icons"), místo systémových emoji.
+  // Vkládají se jen tyto pevné řetězce, nikdy text od uživatele nebo modelu.
+  // ---------------------------------------------------------------
+  const ICON_PATHS = {
+    mic: '<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10v1a7 7 0 0 1-14 0v-1M12 18v4M8 22h8"/>',
+    radio: '<path d="M4.9 19.1a10 10 0 0 1 0-14.2M7.8 16.2a6 6 0 0 1 0-8.4M16.2 7.8a6 6 0 0 1 0 8.4M19.1 4.9a10 10 0 0 1 0 14.2"/><circle cx="12" cy="12" r="2"/>',
+    stop: '<rect x="6" y="6" width="12" height="12" rx="2.5"/>',
+    dots: '<circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/>',
+    volume: '<path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14"/>',
+    settings: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>',
+    plus: '<path d="M12 5v14M5 12h14"/>',
+    x: '<path d="M18 6 6 18M6 6l12 12"/>',
+    key: '<circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6M15.5 7.5l3 3L22 7l-3-3"/>',
+    eye: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+    eyeOff: '<path d="M9.9 4.24A9.1 9.1 0 0 1 12 4c7 0 10 8 10 8a18.5 18.5 0 0 1-2.16 3.19M6.6 6.6A18.4 18.4 0 0 0 2 12s3 8 10 8a9.7 9.7 0 0 0 5.4-1.6M14.12 14.12a3 3 0 1 1-4.24-4.24M2 2l20 20"/>',
+    lock: '<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+    shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>',
+    chevron: '<path d="m6 9 6 6 6-6"/>',
+    alert: '<path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/>',
+    info: '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>',
+    check: '<circle cx="12" cy="12" r="10"/><path d="m8.5 12 2.5 2.5 4.5-5"/>',
+    sparkle: '<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>',
+    pencil: '<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>',
+    hand: '<path d="M18 11V6a2 2 0 0 0-4 0M14 10V4a2 2 0 0 0-4 0v2M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/>',
+    coffee: '<path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><path d="M6 2v2M10 2v2M14 2v2"/>',
+    train: '<rect x="4" y="3" width="16" height="15" rx="3"/><path d="M4 11h16M12 3v8M8 22l2-4M16 22l-2-4"/><path d="M8 14.5h.01M16 14.5h.01"/>',
+    cart: '<circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>',
+    map: '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
+    chat: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/>',
+    gauge: '<path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/>',
+    keyboard: '<rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/>',
+    send: '<path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/>',
+    replay: '<path d="M1 4v6h6"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>',
   };
+  const FILLED_ICONS = new Set(['stop', 'dots']);
+
+  /** Vrátí SVG ikonu jako řetězec. `cls` pochází jen z našeho kódu/HTML. */
+  function svg(name, cls = 'w-5 h-5') {
+    const filled = FILLED_ICONS.has(name);
+    return `<svg class="${cls}" viewBox="0 0 24 24" fill="${filled ? 'currentColor' : 'none'}" stroke="${filled ? 'none' : 'currentColor'}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON_PATHS[name] || ''}</svg>`;
+  }
+
+  /** Vyplní všechny <span data-icon="…"> v HTML. */
+  function hydrateIcons(root = document) {
+    root.querySelectorAll('[data-icon]').forEach((n) => {
+      if (ICON_PATHS[n.dataset.icon]) n.innerHTML = svg(n.dataset.icon, n.dataset.cls || 'w-5 h-5');
+    });
+  }
 
   // ---------------------------------------------------------------
   // 4) STAVOVÝ AUTOMAT – barva tlačítka + stavový text
   // ---------------------------------------------------------------
   const STATE_UI = {
-    ready:     { text: 'Připraveno',                       color: 'text-emerald-400', dot: 'bg-emerald-500', icon: 'mic',  label: 'Drž a mluv' },
-    listening: { text: 'Poslouchám…',                      color: 'text-red-400',     dot: 'bg-red-500 pulse', icon: 'mic', label: 'Pusť = odeslat' },
-    thinking:  { text: 'Přemýšlím…',                       color: 'text-amber-400',   dot: 'bg-amber-500 pulse', icon: 'dots', label: 'Chvilku…' },
-    speaking:  { text: 'Mluvím… (klepni pro přerušení)',   color: 'text-blue-400',    dot: 'bg-blue-500 pulse', icon: 'stop', label: 'Klepni = stop' },
+    ready:     { text: 'Připraveno',                     color: 'text-emerald-400', dot: 'bg-emerald-500 text-emerald-500',     icon: 'mic',  size: 'w-12 h-12', label: 'Drž a mluv' },
+    listening: { text: 'Poslouchám…',                    color: 'text-red-400',     dot: 'bg-red-500 text-red-500 pulse',       icon: 'mic',  size: 'w-12 h-12', label: 'Pusť = odeslat' },
+    thinking:  { text: 'Přemýšlím…',                     color: 'text-amber-400',   dot: 'bg-amber-500 text-amber-500 pulse',   icon: 'dots', size: 'w-12 h-12', label: 'Chvilku…' },
+    speaking:  { text: 'Mluvím… (klepni pro přerušení)', color: 'text-blue-400',    dot: 'bg-blue-500 text-blue-500 pulse',     icon: 'stop', size: 'w-10 h-10', label: 'Klepni = stop' },
   };
 
   function setState(state) {
     app.state = state;
     const ui = STATE_UI[state];
     el.ptt.dataset.state = state;
-    el.pttIcon.innerHTML = ICONS[ui.icon];
+    el.pttIcon.innerHTML = svg(ui.icon, ui.size);
     el.pttLabel.textContent = ui.label;
     el.statusText.textContent = ui.text;
-    el.statusText.className = `text-sm font-semibold ${ui.color}`;
+    el.statusText.className = `text-xs font-semibold ${ui.color}`;
     el.statusDot.className = `status-dot ${ui.dot}`;
     el.ptt.setAttribute('aria-label', ui.label);
   }
@@ -444,15 +664,15 @@ Formát tvé odpovědi musí být VŽDY striktně rozdělen na dvě části odd�
   // ---------------------------------------------------------------
   let bannerTimer = null;
   const BANNER_STYLES = {
-    error: { cls: 'bg-red-950/70 border-red-800 text-red-100',         icon: '⚠️' },
-    warn:  { cls: 'bg-amber-950/60 border-amber-800 text-amber-100',   icon: '💡' },
-    info:  { cls: 'bg-emerald-950/60 border-emerald-800 text-emerald-100', icon: '✅' },
+    error: { cls: 'bg-red-500/10 border-red-500/30 text-red-100',         icon: 'alert', iconCls: 'w-5 h-5 text-red-400' },
+    warn:  { cls: 'bg-amber-500/10 border-amber-500/30 text-amber-100',   icon: 'info',  iconCls: 'w-5 h-5 text-amber-300' },
+    info:  { cls: 'bg-emerald-500/10 border-emerald-500/30 text-emerald-100', icon: 'check', iconCls: 'w-5 h-5 text-emerald-400' },
   };
 
   function showBanner(message, type = 'error', timeoutMs = 7000) {
     const s = BANNER_STYLES[type] || BANNER_STYLES.error;
-    el.banner.className = `mx-3 mt-3 px-4 py-3 rounded-2xl text-sm flex items-start gap-3 border ${s.cls}`;
-    el.bannerIcon.textContent = s.icon;
+    el.banner.className = `mx-3 mt-1 px-4 py-3 rounded-2xl text-sm flex items-start gap-3 border ${s.cls}`;
+    el.bannerIcon.innerHTML = svg(s.icon, s.iconCls);
     el.bannerText.textContent = message;
     clearTimeout(bannerTimer);
     if (timeoutMs) bannerTimer = setTimeout(hideBanner, timeoutMs);
@@ -466,26 +686,47 @@ Formát tvé odpovědi musí být VŽDY striktně rozdělen na dvě části odd�
   // ---------------------------------------------------------------
   // 6) API KLÍČ (localStorage) + MODÁL NASTAVENÍ
   // ---------------------------------------------------------------
-  const getKey = () => (localStorage.getItem(LS_KEY) || '').trim();
+  //    "Zapamatovat" = localStorage, jinak sessionStorage (zmizí se zavřením panelu).
+  function safeStorageGet(store) {
+    try { return store.getItem(LS_KEY) || ''; } catch (_) { return ''; }
+  }
+  const getKey = () => (safeStorageGet(localStorage) || safeStorageGet(sessionStorage)).trim();
+  function setKey(key, remember) {
+    clearKey();
+    try { (remember ? localStorage : sessionStorage).setItem(LS_KEY, key); } catch (_) { /* soukromý režim */ }
+  }
+  function clearKey() {
+    try { localStorage.removeItem(LS_KEY); } catch (_) { /* ignorovat */ }
+    try { sessionStorage.removeItem(LS_KEY); } catch (_) { /* ignorovat */ }
+  }
 
   function refreshKeyUI() {
     const has = !!getKey();
     el.keyMissingDot.classList.toggle('hidden', has);
     el.noKeyCard.classList.toggle('hidden', has);
-    el.keyStatus.textContent = has
-      ? '✅ Klíč je uložený v tomto prohlížeči.'
-      : 'Zatím není uložen žádný klíč.';
+    const remembered = !!safeStorageGet(localStorage);
+    el.keyStatus.textContent = !has
+      ? 'Zatím není uložen žádný klíč.'
+      : remembered
+        ? 'Klíč je uložený v tomto zařízení.'
+        : 'Klíč platí jen do zavření panelu prohlížeče.';
   }
 
   function openSettings(focusKey = true) {
     el.apiKeyInput.value = getKey();
     el.apiKeyInput.type = 'password';
+    el.toggleKeyIcon.innerHTML = svg('eye', 'w-5 h-5');
+    el.rememberKey.checked = !getKey() || !!safeStorageGet(localStorage);
     refreshKeyUI();
     updateVoiceInfo();
     el.modal.classList.remove('hidden');
     if (focusKey && !getKey()) setTimeout(() => el.apiKeyInput.focus(), 50);
   }
-  function closeSettings() { el.modal.classList.add('hidden'); }
+  function closeSettings() {
+    el.modal.classList.add('hidden');
+    el.apiKeyInput.value = '';          // klíč nenechávat v DOM
+    el.apiKeyInput.type = 'password';
+  }
 
   el.settingsBtn.addEventListener('click', () => openSettings());
   el.noKeyBtn.addEventListener('click', () => openSettings());
@@ -494,27 +735,25 @@ Formát tvé odpovědi musí být VŽDY striktně rozdělen na dvě části odd�
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeSettings(); });
 
   el.toggleKeyBtn.addEventListener('click', () => {
-    el.apiKeyInput.type = el.apiKeyInput.type === 'password' ? 'text' : 'password';
+    const show = el.apiKeyInput.type === 'password';
+    el.apiKeyInput.type = show ? 'text' : 'password';
+    el.toggleKeyIcon.innerHTML = svg(show ? 'eyeOff' : 'eye', 'w-5 h-5');
   });
 
   el.saveKeyBtn.addEventListener('click', () => {
     const key = el.apiKeyInput.value.trim();
     if (!key) {
-      el.keyStatus.textContent = '❗ Vlož prosím klíč.';
+      el.keyStatus.textContent = 'Vlož prosím klíč.';
       return;
     }
-    if (!/^[A-Za-z0-9_\-]{20,}$/.test(key)) {
-      el.keyStatus.textContent = '❗ Tohle nevypadá jako API klíč (má být dlouhý a obvykle začíná na „AIza").';
-      return;
-    }
-    localStorage.setItem(LS_KEY, key);
+    setKey(key, el.rememberKey.checked);
     refreshKeyUI();
     closeSettings();
     showBanner('API klíč uložen. Vyber téma a jdeme na to!', 'info', 4000);
   });
 
   el.deleteKeyBtn.addEventListener('click', () => {
-    localStorage.removeItem(LS_KEY);
+    clearKey();
     el.apiKeyInput.value = '';
     refreshKeyUI();
   });
@@ -530,6 +769,8 @@ Formát tvé odpovědi musí být VŽDY striktně rozdělen na dvě části odd�
   //    když první přehrání proběhne přímo v reakci na dotyk.
   // ---------------------------------------------------------------
   let audioCtx = null;
+  // Prázdný WAV (44 bajtů) – jen pro odemčení <audio>
+  const SILENT_WAV = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
   function unlockAudio() {
     if (app.audioUnlocked) return;
     // Odemknout jde jen v rámci skutečného gesta (u dotyku je to až touchend/click)
@@ -542,6 +783,17 @@ Formát tvé odpovědi musí být VŽDY striktně rozdělen na dvě části odd�
         synth.speak(u);
       }
     } catch (_) { /* ignorovat */ }
+    try {
+      // Tiché přehrání na <audio> odemkne i záložní hlas
+      ttsAudio.muted = true;
+      ttsAudio.src = SILENT_WAV;
+      const p = ttsAudio.play();
+      const unmute = () => {
+        if (ttsAudio.src === SILENT_WAV) ttsAudio.pause(); // nepřerušit případnou skutečnou řeč
+        ttsAudio.muted = false;
+      };
+      if (p && p.then) p.then(unmute, unmute); else unmute();
+    } catch (_) { ttsAudio.muted = false; }
     try {
       const AC = window.AudioContext || window.webkitAudioContext;
       if (AC) {
@@ -580,18 +832,14 @@ Formát tvé odpovědi musí být VŽDY striktně rozdělen na dvě části odd�
     };
     const best = voices.map((v) => [score(v), v]).filter(([s]) => s >= 0).sort((a, b) => b[0] - a[0])[0];
     germanVoice = best ? best[1] : null;
-    if (!germanVoice && !voicesChecked) {
-      showBanner('V zařízení jsem nenašel německý hlas. Nainstaluj ho v nastavení telefonu (Převod textu na řeč / Mluvený obsah). Zatím zkusím výchozí hlas.', 'warn', 10000);
-    }
     voicesChecked = true;
     updateVoiceInfo();
   }
 
   function updateVoiceInfo() {
-    if (!synth) { el.voiceInfo.textContent = 'Tento prohlížeč neumí předčítat text.'; return; }
     el.voiceInfo.textContent = germanVoice
       ? `Hlas: ${germanVoice.name} (${germanVoice.lang})`
-      : 'Německý hlas zatím nenalezen – použije se výchozí.';
+      : 'Prohlížeč nemá německý hlas – použije se Google Translate (online; posílá se jen německý text lektora).';
   }
 
   if (synth) {
@@ -612,22 +860,119 @@ Formát tvé odpovědi musí být VŽDY striktně rozdělen na dvě části odd�
 
   let speakWatchdog = null;
 
-  /** Přečte německý text. Rozdělí ho na věty (obchází chybu Chrome s dlouhými promluvami). */
-  function speak(text) {
-    if (!synth) {
-      showBanner('Tvůj prohlížeč neumí předčítat text (chybí speechSynthesis). Odpověď si přečti v chatu.', 'warn');
-      setState('ready');
-      return;
+  // ---------------------------------------------------------------
+  // ZÁLOŽNÍ HLAS: Google Translate TTS přes <audio>
+  // Použije se, když prohlížeč nemá žádný německý hlas (typicky desktopový Linux).
+  // Bezpečnost: posílá se jen německý text lektora (URL-enkódovaný), nikdy API klíč;
+  // CSP povoluje audio jen z translate.google.com a stránka neposílá Referer.
+  // ---------------------------------------------------------------
+  const TTS_FALLBACK_URL = 'https://translate.google.com/translate_tts?ie=UTF-8&tl=de&client=tw-ob&q=';
+  const TTS_MAX_CHARS = 200;
+  const ttsAudio = new Audio();
+  ttsAudio.preload = 'auto';
+  let fallbackNoticeShown = false;
+
+  /** Nemá prohlížeč německý hlas? → použijeme záložní hlas. */
+  function useAudioFallback() {
+    if (synth && !germanVoice) pickGermanVoice(); // hlasy se mohly mezitím načíst
+    return !synth || !germanVoice;
+  }
+
+  /** Rozdělí text po větách na kusy max. 200 znaků (dlouhé věty po slovech). */
+  function splitForTts(text, max = TTS_MAX_CHARS) {
+    const out = [];
+    const sentences = text.match(/[^.!?…]+[.!?…]*/g) || [text];
+    for (let sentence of sentences) {
+      sentence = sentence.trim();
+      if (!sentence) continue;
+      if (sentence.length <= max) { out.push(sentence); continue; }
+      let cur = '';
+      for (const word of sentence.split(/\s+/)) {
+        if (word.length > max) {
+          if (cur) { out.push(cur); cur = ''; }
+          for (let i = 0; i < word.length; i += max) out.push(word.slice(i, i + max));
+        } else if ((cur ? cur.length + 1 : 0) + word.length > max) {
+          out.push(cur);
+          cur = word;
+        } else {
+          cur = cur ? `${cur} ${word}` : word;
+        }
+      }
+      if (cur) out.push(cur);
     }
+    return out;
+  }
+
+  /** Přehraje text přes Google Translate TTS, kus po kuse. */
+  function speakViaAudio(clean, token, rate, finish) {
+    const chunks = splitForTts(clean);
+    let index = 0;
+    if (!fallbackNoticeShown) {
+      fallbackNoticeShown = true;
+      showBanner('V zařízení není německý hlas, používám hlas Google Translate (potřebuje internet).', 'warn', 5000);
+    }
+
+    const fail = (msg) => {
+      if (token !== app.speakToken) return;
+      showBanner(msg, 'error', 7000);
+      finish();
+    };
+
+    const playNext = () => {
+      if (token !== app.speakToken) return;
+      if (index >= chunks.length) { finish(); return; }
+      ttsAudio.onended = playNext;
+      ttsAudio.onerror = () => fail(navigator.onLine === false
+        ? 'Jsi offline – záložní hlas Google Translate potřebuje internet.'
+        : 'Záložní hlas Google Translate se nepodařilo přehrát. Zkus to znovu, nebo si odpověď přečti v chatu.');
+      ttsAudio.muted = false;
+      ttsAudio.src = TTS_FALLBACK_URL + encodeURIComponent(chunks[index++]);
+      // Rychlost se po změně zdroje resetuje na defaultPlaybackRate → nastavit obojí
+      ttsAudio.defaultPlaybackRate = rate;
+      ttsAudio.playbackRate = rate;
+      if ('preservesPitch' in ttsAudio) ttsAudio.preservesPitch = true;
+      const p = ttsAudio.play();
+      if (p && p.catch) {
+        p.catch((err) => {
+          if (token !== app.speakToken || err.name === 'AbortError') return;
+          if (err.name === 'NotAllowedError') {
+            fail('Prohlížeč zablokoval automatické přehrání. Klepni na reproduktor u zprávy.');
+          }
+          // ostatní chyby obslouží ttsAudio.onerror
+        });
+      }
+    };
+    playNext();
+  }
+
+  function stopAudioFallback() {
+    ttsAudio.onended = null;
+    ttsAudio.onerror = null;
+    try { ttsAudio.pause(); } catch (_) { /* ignorovat */ }
+  }
+
+  /** Přečte německý text (systémový hlas, nebo záložní Google Translate). */
+  function speak(text) {
     const clean = cleanForSpeech(text);
     if (!clean) { setState('ready'); return; }
 
     const token = ++app.speakToken;
-    synth.cancel();
+    if (synth) synth.cancel();
+    stopAudioFallback();
     clearInterval(speakWatchdog);
-
-    const chunks = (clean.match(/[^.!?…]+[.!?…]*/g) || [clean]).map((c) => c.trim()).filter(Boolean);
     const rate = parseFloat(el.rate.value) || 0.75;
+
+    if (useAudioFallback()) {
+      setState('speaking');
+      speakViaAudio(clean, token, rate, () => {
+        if (token !== app.speakToken) return;
+        if (app.state === 'speaking') setState('ready');
+      });
+      return;
+    }
+
+    // Rozdělení na věty obchází chybu Chrome s uříznutím dlouhých promluv
+    const chunks = (clean.match(/[^.!?…]+[.!?…]*/g) || [clean]).map((c) => c.trim()).filter(Boolean);
     setState('speaking');
 
     const finish = () => {
@@ -649,7 +994,7 @@ Formát tvé odpovědi musí být VŽDY striktně rozdělen na dvě části odd�
         u.onerror = (e) => {
           if (e.error === 'interrupted' || e.error === 'canceled') return;
           if (e.error === 'not-allowed') {
-            showBanner('Prohlížeč zablokoval automatické přehrání. Klepni na 🔊 u zprávy.', 'warn');
+            showBanner('Prohlížeč zablokoval automatické přehrání. Klepni na reproduktor u zprávy.', 'warn');
           }
           finish();
         };
@@ -674,12 +1019,17 @@ Formát tvé odpovědi musí být VŽDY striktně rozdělen na dvě části odd�
     app.speakToken++;
     clearInterval(speakWatchdog);
     if (synth) synth.cancel();
+    stopAudioFallback();
     if (app.state === 'speaking') setState('ready');
   }
 
   // Posuvník rychlosti (uložený v localStorage)
   function updateRateLabel() {
-    el.rateValue.textContent = `${parseFloat(el.rate.value).toFixed(2)}×`;
+    const v = parseFloat(el.rate.value);
+    el.rateValue.textContent = `${v.toFixed(2)}×`;
+    // Vyplnění dráhy posuvníku (CSSOM – CSP to povoluje, na rozdíl od style="…")
+    const pct = ((v - 0.5) / (1.2 - 0.5)) * 100;
+    el.rate.style.setProperty('--fill', `${pct.toFixed(1)}%`);
   }
   const savedRate = parseFloat(localStorage.getItem(LS_RATE));
   if (savedRate >= 0.5 && savedRate <= 1.2) el.rate.value = String(savedRate);
@@ -700,7 +1050,7 @@ Formát tvé odpovědi musí být VŽDY striktně rozdělen na dvě části odd�
     const wrap = document.createElement('div');
     wrap.className = 'flex justify-end msg-in';
     const bubble = document.createElement('div');
-    bubble.className = 'max-w-[85%] px-4 py-2.5 rounded-2xl rounded-br-md bg-emerald-600 text-white text-base leading-snug';
+    bubble.className = 'max-w-[85%] px-4 py-2.5 rounded-3xl rounded-br-lg bg-gradient-to-br from-emerald-500 to-teal-600 text-white text-base leading-snug shadow-lg shadow-emerald-900/30';
     bubble.lang = 'de';
     bubble.textContent = text;
     wrap.appendChild(bubble);
@@ -730,14 +1080,19 @@ Formát tvé odpovědi musí být VŽDY striktně rozdělen na dvě části odd�
     const wrap = document.createElement('div');
     wrap.className = 'flex justify-start msg-in';
     const bubble = document.createElement('div');
-    bubble.className = 'max-w-[90%] rounded-2xl rounded-bl-md bg-neutral-900 border border-neutral-800 overflow-hidden';
+    bubble.className = 'max-w-[90%] rounded-3xl rounded-bl-lg bg-neutral-900 border border-white/5 overflow-hidden shadow-lg shadow-black/40';
 
     if (cz) {
       const isPraise = PRAISE_RE.test(cz);
       const czDiv = document.createElement('div');
       czDiv.lang = 'cs';
-      czDiv.className = `px-4 py-2 text-sm leading-snug border-b border-neutral-800 ${isPraise ? 'bg-emerald-500/10 text-emerald-300' : 'bg-amber-500/10 text-amber-200'}`;
-      czDiv.textContent = `${isPraise ? '✅' : '✏️'} ${cz}`;
+      czDiv.className = `flex items-start gap-2 px-4 py-2.5 text-sm leading-snug border-b border-white/5 ${isPraise ? 'bg-emerald-500/10 text-emerald-200' : 'bg-amber-500/10 text-amber-100'}`;
+      const czIcon = document.createElement('span');
+      czIcon.className = 'shrink-0 mt-px';
+      czIcon.innerHTML = svg(isPraise ? 'sparkle' : 'pencil', `w-4 h-4 ${isPraise ? 'text-emerald-400' : 'text-amber-300'}`);
+      const czText = document.createElement('span');
+      czText.textContent = cz;
+      czDiv.append(czIcon, czText);
       bubble.appendChild(czDiv);
     }
 
@@ -750,10 +1105,10 @@ Formát tvé odpovědi musí být VŽDY striktně rozdělen na dvě části odd�
 
     const replay = document.createElement('button');
     replay.type = 'button';
-    replay.className = 'no-select shrink-0 w-9 h-9 -mr-1 rounded-full bg-blue-600/20 text-blue-300 active:bg-blue-600/40 flex items-center justify-center';
+    replay.className = 'no-select shrink-0 w-9 h-9 -mr-1 rounded-full bg-blue-500/15 border border-blue-400/20 text-blue-300 active:bg-blue-500/30 flex items-center justify-center';
     replay.setAttribute('aria-label', 'Přehrát znovu');
     replay.title = 'Přehrát znovu';
-    replay.innerHTML = ICONS.speaker;
+    replay.innerHTML = svg('volume', 'w-4 h-4');
     replay.addEventListener('click', () => {
       if (app.state === 'listening' || app.state === 'thinking') return;
       unlockAudio();
@@ -772,7 +1127,7 @@ Formát tvé odpovědi musí být VŽDY striktně rozdělen na dvě části odd�
     hideTyping();
     typingEl = document.createElement('div');
     typingEl.className = 'flex justify-start msg-in';
-    typingEl.innerHTML = '<div class="px-4 py-3.5 rounded-2xl rounded-bl-md bg-neutral-900 border border-neutral-800 flex gap-1.5"><span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span></div>';
+    typingEl.innerHTML = '<div class="px-4 py-3.5 rounded-3xl rounded-bl-lg bg-neutral-900 border border-white/5 flex gap-1.5"><span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span></div>';
     el.messages.appendChild(typingEl);
     scrollToBottom();
   }
@@ -803,32 +1158,87 @@ Formát tvé odpovědi musí být VŽDY striktně rozdělen na dvě části odd�
     return h;
   }
 
+  // Stav modelů v rámci sezení: do kdy model přeskakovat (Infinity = Google ho vypnul)
+  const modelSkipUntil = {};
+  const modelNotices = new Set();
+
+  /** Rychlé odpovědi: u 2.5 Flash vypnout "přemýšlení", u novějších modelů nízká úroveň. */
+  function modelConfig(model) {
+    return /^gemini-2\.5-flash/.test(model)
+      ? { thinking: { thinkingBudget: 0 }, maxTokens: 512 }
+      : { thinking: { thinkingLevel: 'low' }, maxTokens: 2048 };
+  }
+
+  function noteModelSwitch(model, reason) {
+    const id = `${model}:${reason}`;
+    if (modelNotices.has(id)) return;
+    modelNotices.add(id);
+    showBanner(reason === 'gone'
+      ? `Model ${model} už Google nenabízí – automaticky používám novější.`
+      : `Bezplatný limit pro ${model} je vyčerpaný – dočasně používám jiný model.`, 'warn', 6000);
+  }
+
   async function callGemini() {
     const key = getKey();
     if (!key) throw new TutorError('nokey', 'Chybí API klíč. Zadej ho v nastavení (ozubené kolo vpravo nahoře).');
+    // Hlavička HTTP smí obsahovat jen ASCII – jinak by fetch spadl s matoucí "síťovou" chybou
+    if (!/^[\x21-\x7E]+$/.test(key)) {
+      throw new TutorError('badkey', 'API klíč obsahuje neplatné znaky (mezeru, diakritiku…). Zkopíruj ho znovu z Google AI Studio.');
+    }
     if (navigator.onLine === false) {
       throw new TutorError('offline', 'Jsi offline. Zkontroluj připojení k internetu a zkus to znovu.');
     }
 
-    const body = {
+    const base = {
       system_instruction: { parts: [{ text: buildSystemInstruction() }] },
       contents: trimmedHistory(),
-      generationConfig: {
-        temperature: 0.7,
-        maxOutputTokens: 400,
-        thinkingConfig: { thinkingBudget: 0 }, // rychlejší odpověď bez "přemýšlení"
-      },
     };
 
-    // Jeden automatický pokus navíc při přetížení serveru (500/503)
-    for (let attempt = 1; attempt <= 2; attempt++) {
+    for (const model of MODELS) {
+      if ((modelSkipUntil[model] || 0) > Date.now()) continue;
+      const result = await callModel(model, key, base);
+      if (result.text) {
+        app.lastModel = model;
+        el.modelInfo.textContent = `Model: ${model}`;
+        return result.text;
+      }
+      modelSkipUntil[model] = result.skip === 'gone' ? Infinity : Date.now() + QUOTA_SKIP_MS;
+      if (model !== MODELS[MODELS.length - 1]) noteModelSwitch(model, result.skip);
+    }
+
+    const quotaLeft = MODELS.some((m) => modelSkipUntil[m] !== Infinity);
+    if (quotaLeft) {
+      throw new TutorError('quota', 'Došel bezplatný limit dotazů. Zkus to za minutu; denní limit se obnovuje v 9:00 ráno.');
+    }
+    throw new TutorError('api', 'Žádný z modelů Gemini teď není dostupný. Zkus to prosím později.');
+  }
+
+  /**
+   * Jeden model: vrátí { text } nebo { skip: 'gone' | 'quota' } (→ zkusit další model).
+   * Ostatní chyby vyhodí jako TutorError.
+   */
+  async function callModel(model, key, base) {
+    const cfg = modelConfig(model);
+    let thinking = cfg.thinking;
+    let retried5xx = false;
+
+    for (let attempt = 1; attempt <= 3; attempt++) {
+      const generationConfig = { temperature: 0.7, maxOutputTokens: cfg.maxTokens };
+      if (thinking) generationConfig.thinkingConfig = thinking;
+      const body = { ...base, generationConfig };
+
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
       let res;
       try {
-        res = await fetch(API_URL, {
+        res = await fetch(apiUrl(model), {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+          // Stránka jinak Referer neposílá; Gemini ho dostane (jen origin), aby fungovalo
+          // případné omezení klíče na web sirokyo8.github.io
+          referrerPolicy: 'strict-origin-when-cross-origin',
+          credentials: 'omit',
+          cache: 'no-store',
           body: JSON.stringify(body),
           signal: controller.signal,
         });
@@ -850,7 +1260,7 @@ Formát tvé odpovědi musí být VŽDY striktně rozdělen na dvě části odd�
       if (res.ok) {
         const cand = data && data.candidates && data.candidates[0];
         const text = cand && cand.content && Array.isArray(cand.content.parts)
-          ? cand.content.parts.map((p) => p.text || '').join('').trim()
+          ? cand.content.parts.filter((p) => !p.thought).map((p) => p.text || '').join('').trim()
           : '';
         if (!text) {
           if (data && data.promptFeedback && data.promptFeedback.blockReason) {
@@ -858,7 +1268,7 @@ Formát tvé odpovědi musí být VŽDY striktně rozdělen na dvě části odd�
           }
           throw new TutorError('empty', 'Lektor vrátil prázdnou odpověď. Zkus to prosím znovu.');
         }
-        return text;
+        return { text };
       }
 
       // --- chybové stavy ---
@@ -869,10 +1279,21 @@ Formát tvé odpovědi musí být VŽDY striktně rozdělen na dvě části odd�
       if ((res.status === 400 && keyInvalid) || res.status === 401 || res.status === 403) {
         throw new TutorError('badkey', 'API klíč je neplatný nebo nemá oprávnění. Zkontroluj ho v nastavení.');
       }
-      if (res.status === 429 || apiStatus === 'RESOURCE_EXHAUSTED') {
-        throw new TutorError('quota', 'Vyčerpal jsi limit bezplatných dotazů. Počkej chvilku (minutu) a zkus to znovu.');
+      // Model nepodporuje dané nastavení "přemýšlení" → zkusit znovu bez něj
+      if (res.status === 400 && thinking && /thinking/i.test(apiMsg)) {
+        thinking = null;
+        continue;
       }
-      if ((res.status === 500 || res.status === 503) && attempt === 1) {
+      // Model neexistuje / byl vyřazen
+      if (res.status === 404 || apiStatus === 'NOT_FOUND' ||
+          (res.status === 400 && /no longer (available|supported)|is not (found|supported)|deprecated|retired/i.test(apiMsg))) {
+        return { skip: 'gone' };
+      }
+      if (res.status === 429 || apiStatus === 'RESOURCE_EXHAUSTED') {
+        return { skip: 'quota' };
+      }
+      if ((res.status === 500 || res.status === 503) && !retried5xx) {
+        retried5xx = true;
         await new Promise((r) => setTimeout(r, 1500));
         continue;
       }
@@ -964,9 +1385,20 @@ Formát tvé odpovědi musí být VŽDY striktně rozdělen na dvě části odd�
     TOPICS.forEach((t) => {
       const b = document.createElement('button');
       b.type = 'button';
-      b.className = 'flex flex-col items-start gap-1 p-4 rounded-2xl bg-neutral-900 border border-neutral-800 active:bg-neutral-800 active:scale-[.98] transition text-left';
-      b.innerHTML = `<span class="text-2xl">${t.emoji}</span><span class="font-semibold"></span>`;
-      b.lastElementChild.textContent = t.label;
+      b.className = 'topic-card flex flex-col items-start gap-3 p-4 rounded-2xl bg-neutral-900/80 border border-white/5 hover:border-white/15 active:bg-neutral-800 text-left';
+      const tile = document.createElement('span');
+      tile.className = `w-11 h-11 rounded-xl bg-gradient-to-br ${t.tile} text-white flex items-center justify-center shadow-lg shadow-black/40`;
+      tile.innerHTML = svg(t.icon, 'w-6 h-6');
+      const texts = document.createElement('span');
+      texts.className = 'flex flex-col';
+      const label = document.createElement('span');
+      label.className = 'font-semibold leading-tight';
+      label.textContent = t.label;
+      const desc = document.createElement('span');
+      desc.className = 'text-xs text-neutral-400 mt-0.5 leading-snug';
+      desc.textContent = t.desc;
+      texts.append(label, desc);
+      b.append(tile, texts);
       b.addEventListener('click', () => startTopic(t));
       el.topicGrid.appendChild(b);
     });
@@ -977,7 +1409,7 @@ Formát tvé odpovědi musí být VŽDY striktně rozdělen na dvě části odd�
     if (!getKey()) { openSettings(); return; }
     resetConversation(false);
     app.topic = topic;
-    el.topicLabel.textContent = `${topic.emoji} ${topic.label}`;
+    el.topicLabel.textContent = `Téma: ${topic.label}`;
     const starter =
       `Začni prosím konverzaci na téma „${topic.label}". ` +
       'V části 1 česky jednou krátkou větou řekni, jakou situaci hrajeme. ' +
@@ -996,7 +1428,7 @@ Formát tvé odpovědi musí být VŽDY striktně rozdělen na dvě části odd�
     el.replayLastBtn.disabled = true;
     el.messages.innerHTML = '';
     el.transcript.textContent = '';
-    el.topicLabel.textContent = 'Lektor němčiny A1';
+    el.topicLabel.textContent = 'Lektor němčiny pro začátečníky';
     el.topicPicker.classList.toggle('hidden', !showPicker);
     setState('ready');
     el.chat.scrollTop = 0;
@@ -1070,7 +1502,7 @@ Formát tvé odpovědi musí být VŽDY striktně rozdělen na dvě části odd�
           break;
         case 'network':
           listen.fatal = true;
-          showBanner('Rozpoznávání řeči potřebuje internet a spojení selhalo. Zkus to znovu, případně použij psaní (⌨️).', 'error');
+          showBanner('Rozpoznávání řeči potřebuje internet a spojení selhalo. Zkus to znovu, případně použij psaní (klávesnice vlevo dole).', 'error');
           break;
         case 'language-not-supported':
           listen.fatal = true;
@@ -1101,7 +1533,7 @@ Formát tvé odpovědi musí být VŽDY striktně rozdělen na dvě části odd�
 
   function startListening() {
     if (!SR) {
-      showBanner('Tvůj prohlížeč nepodporuje rozpoznávání řeči. Použij Chrome (Android) nebo Safari (iOS), nebo piš přes ⌨️.', 'error', 10000);
+      showBanner('Tvůj prohlížeč nepodporuje rozpoznávání řeči. Použij Chrome (Android) nebo Safari (iOS), nebo piš přes klávesnici (vlevo dole).', 'error', 10000);
       showTextInput(true);
       return;
     }
@@ -1261,17 +1693,16 @@ Formát tvé odpovědi musí být VŽDY striktně rozdělen na dvě části odd�
   // 16) START APLIKACE
   // ---------------------------------------------------------------
   function init() {
+    hydrateIcons();
     renderTopics();
     setState('ready');
     refreshKeyUI();
 
     if (!SR) {
-      showBanner('Tvůj prohlížeč nepodporuje rozpoznávání řeči. Použij Chrome (Android) nebo Safari (iOS). Zatím můžeš psát přes ⌨️.', 'error', 0);
+      showBanner('Tvůj prohlížeč nepodporuje rozpoznávání řeči. Použij Chrome (Android) nebo Safari (iOS). Zatím můžeš psát (tlačítko klávesnice vlevo dole).', 'error', 0);
       showTextInput(true);
     } else if (!window.isSecureContext) {
       showBanner('Mikrofon funguje jen přes https://. Otevři aplikaci z GitHub Pages.', 'warn', 0);
-    } else if (!synth) {
-      showBanner('Tvůj prohlížeč neumí předčítat text. Odpovědi uvidíš jen v chatu.', 'warn', 0);
     } else if (navigator.onLine === false) {
       showBanner('Jsi offline. Lektor potřebuje internet.', 'error', 0);
     }
