@@ -7,8 +7,9 @@ Držíš tlačítko, mluvíš německy, pustíš – lektor tě česky opraví a
 
 ## Jak to funguje
 - **Rozpoznávání řeči:** Web Speech API prohlížeče (`de-DE`)
-- **Lektor:** Google Gemini (`gemini-2.5-flash`). Když ho Google vypne (404) nebo dojde bezplatný limit (429),
-  aplikace sama přejde na `gemini-flash-latest`, případně `gemini-flash-lite-latest`.
+- **Lektor:** Google Gemini. Aplikace si od Googlu zjistí, které modely tvůj klíč nabízí, a použije
+  nejnovější Flash. Když je model přetížený (503), vyřazený (404) nebo vyčerpal limit (429), zkusí
+  další. Model jde zvolit i ručně v nastavení.
 - **Hlas:** `speechSynthesis` prohlížeče (německý hlas); když v zařízení žádný německý hlas není
   (typicky desktopový Linux), přehraje se záložně hlas Google Translate přes `<audio>`.
 
@@ -21,6 +22,11 @@ Celá aplikace je jeden soubor `index.html`, bez buildu.
   - *Prohlížeč* – rychlé, s živým přepisem, rozumí jen němčině.
   - *Gemini (nahrávka)* – nahrávka (WAV 16 kHz) jde přímo do Gemini: upozorní na chybnou
     výslovnost a rozumí i češtině („jak se řekne…?“). O chvilku pomalejší.
+- **Hovor** – přepínač „Vysílačka / Hovor“: v hovoru nemusíš nic držet. Aplikace pozná, kdy mluvíš
+  a kdy jsi domluvil (délka pauzy jde nastavit), zaváhání typu „ehm“ nebere jako konec a lektor
+  ti napoví chybějící slovo. Po delším tichu sama nabídne nápovědu. Klepnutí na velké tlačítko
+  odešle hned / přeskočí lektora / zavěsí.
+- **Světlý a tmavý režim** (tlačítko v hlavičce nebo v nastavení, i podle systému).
 - **Nezhasínat displej** během konverzace (Wake Lock; po 5 minutách nečinnosti se uvolní).
 
 ## Co potřebuješ
