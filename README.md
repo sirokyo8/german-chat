@@ -27,6 +27,9 @@ Celá aplikace je jeden soubor `index.html`, bez buildu.
   ti napoví chybějící slovo. Po delším tichu sama nabídne nápovědu. Klepnutí na velké tlačítko
   odešle hned / přeskočí lektora / zavěsí.
 - **Světlý a tmavý režim** (tlačítko v hlavičce nebo v nastavení, i podle systému).
+- **Oprava zprávy** – „Upravit“ u poslední zprávy vrátí poslední výměnu a dá text do pole k opravě.
+  U rozpoznávání v prohlížeči se přepis nejdřív ukáže k kontrole (vypnutelné v nastavení).
+- **Diktovací klávesnice** (Gboard, Wispr Flow…) fungují v textovém poli (tlačítko klávesnice vlevo dole).
 - **Nezhasínat displej** během konverzace (Wake Lock; po 5 minutách nečinnosti se uvolní).
 
 ## Co potřebuješ
