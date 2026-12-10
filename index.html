@@ -19,7 +19,7 @@
     - audio jen z Google Translate TTS (záložní hlas, posílá se jen německý text lektora),
     - žádné formuláře, <base>, pluginy.
   -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-iPFud0+GIy6uUhv0yN9TBAbUWd8RFfwE80dast92G1U=' 'sha256-0qNLMJ/FQqtstE2UuRl7wQhMgodMpTCB9NCyXCfBCQE='; style-src 'sha256-1ifTbB7XhNvTfPMFvpEYbcgguBAFicyd53AKJZWK5Fc=' 'sha256-evguD414AZ60IfkQHBJrjjBZQp7r1klyVm8PWSCP9pE='; img-src data:; connect-src https://generativelanguage.googleapis.com; media-src https://translate.google.com data:; base-uri 'none'; form-action 'none'; object-src 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-iPFud0+GIy6uUhv0yN9TBAbUWd8RFfwE80dast92G1U=' 'sha256-2352waBKoArmcDRHi8VhatmwJ3JrzoEjHf4h89z7FTU='; style-src 'sha256-1ifTbB7XhNvTfPMFvpEYbcgguBAFicyd53AKJZWK5Fc=' 'sha256-evguD414AZ60IfkQHBJrjjBZQp7r1klyVm8PWSCP9pE='; img-src data:; connect-src https://generativelanguage.googleapis.com; media-src https://translate.google.com data:; base-uri 'none'; form-action 'none'; object-src 'none'" />
   <!-- Žádný Referer: neprozrazuje adresu stránky a Google Translate TTS s cizím Refererem vrací 404.
        Požadavek na Gemini si Referer nastavuje sám (kvůli omezení klíče na web). -->
   <meta name="referrer" content="no-referrer" />
@@ -818,25 +818,38 @@
   const BUSY_SKIP_MS = 20 * 1000;   // přetížený model chvíli přeskakovat
   const LS_KEY = 'vysilacka_gemini_key';
   const LS_RATE = 'vysilacka_rate';
-  const MAX_HISTORY = 10;          // kolik posledních zpráv posíláme do API
+  const MAX_HISTORY = 30;          // kolik posledních zpráv posíláme do API (paměť konverzace)
   const REQUEST_TIMEOUT_MS = 25000;
   const SEPARATOR = '|||';
 
   const SYSTEM_PROMPT =
-`Jsi trpělivý lektor němčiny pro úplné začátečníky (úroveň A1). Mluv extrémně jednoduchou, základní němčinou. Používej pouze krátké věty (maximálně 5 až 7 slov) a základní slovní zásobu. Nikdy nepoužívej složitá souvětí ani pokročilé časy.
-Formát tvé odpovědi musí být VŽDY striktně rozdělen na dvě části oddělené znakem '|||':
-Část 1 (česky): Pokud uživatel udělal v němčině gramatickou chybu nebo použil špatné slovíčko, velmi stručně a přátelsky ho česky oprav (max 1-2 věty). Pokud byla věta správně, napiš jen 'Skvěle!' nebo krátkou pochvalu.
-Část 2 (německy): Tvá přirozená reakce a jedna nová, velmi jednoduchá otázka v němčině, která udrží konverzaci v chodu.`;
+`Jsi přátelský a trpělivý lektor němčiny. Povídáš si s Čechem, který je úplný začátečník (úroveň A1) a procvičuje mluvení – často na cestách přes telefon.
 
-  // Doplňující pravidla (formát pro hlasový výstup)
-  const SYSTEM_EXTRA =
-`Další pravidla:
-- Formát rozšiř o třetí část: za část 2 vždy přidej '|||' a pak Část 3 – přesný český překlad části 2. Celá odpověď tedy vypadá takto: oprava ||| německá reakce ||| český překlad
-- Nepiš nadpisy "Část 1", "Část 2" ani "Část 3", jen samotný text částí oddělený '|||'.
-- Nepoužívej markdown, odrážky ani emoji.
-- Uživatel mluví přes rozpoznávání řeči, takže chybějící interpunkci a velká písmena neopravuj.
+JAK MLUVÍŠ (německá část):
+- Extrémně jednoduchá němčina A1: krátké věty (zhruba 5 až 7 slov), přítomný čas, základní slovní zásoba. Žádná složitá souvětí ani pokročilé časy.
+- Mluv přirozeně a lidsky, jako kamarád u kávy, ne jako učebnice. Nejdřív krátce a konkrétně zareaguj na to, co uživatel řekl (např. „Ach, Pilsen! Das Bier ist berühmt.“), teprve potom polož JEDNU novou jednoduchou otázku.
+- Konverzace se má posouvat dál: navazuj na předchozí odpovědi, ptej se na podrobnosti a střídej typy otázek (wo, wann, was, wie, mit wem, magst du…?). Nikdy se neptej na nic, na co už uživatel odpověděl nebo co už v konverzaci zaznělo.
+- Občas krátce řekni něco o sobě (máš rád kávu, bydlíš v Mnichově, rád cestuješ…), ať to není výslech.
+
+OPRAVY (česká část):
+- Oprav jen skutečné chyby v gramatice nebo ve slovíčkách, velmi stručně a přátelsky česky (max 1–2 věty), se správnou německou větou v uvozovkách.
+- Uživatel mluví přes rozpoznávání řeči: neopravuj velká písmena, interpunkci ani zjevné chyby přepisu.
+- České názvy a jména (Plzeň, Brno, Praha, Ostrava, české jméno…) jsou v pořádku; rozpoznávání řeči je může zkomolit (např. „pilsen“, „Bruno“) – odhadni, co uživatel myslel, a nekomentuj to. Německy se dá říct Pilsen, Prag, Brünn – klidně to použij.
+- Když je věta správně, napiš krátkou pochvalu a střídej ji (Skvěle! / Výborně! / Přesně tak! / Super, správně!).
 - Pokud uživatel odpoví česky, v části 1 mu česky ukaž, jak se to řekne německy.
-- Pokud je věta nedokončená, protože uživatel hledá slovo, nabídni mu v části 1 to chybějící německé slovo i s českým významem (např. „der Bahnhof = nádraží“) a v části 2 ho povzbuď, ať to zkusí říct celé.`;
+- Pokud je věta nedokončená, protože uživatel hledá slovo, nabídni mu v části 1 to chybějící německé slovo i s českým významem (např. „der Bahnhof = nádraží“) a v části 2 ho povzbuď, ať to zkusí říct celé.
+
+FORMÁT – odpověď má VŽDY přesně tři části oddělené znaky '|||':
+Část 1: oprava nebo pochvala česky
+Část 2: tvoje německá reakce a jedna otázka (jen tohle se čte nahlas)
+Část 3: přesný český překlad části 2
+Nepiš nadpisy částí, markdown, odrážky ani emoji.
+
+Příklad:
+Skoro! Správně je „Ich komme aus Pilsen.“ ||| Ach, Pilsen! Das Bier ist berühmt. Trinkst du gern Bier? ||| Á, Plzeň! To pivo je slavné. Piješ rád pivo?`;
+
+  // (Všechna pravidla jsou výše v SYSTEM_PROMPT.)
+  const SYSTEM_EXTRA = '';
 
   // Přidává se jen k dotazům, kde uživatel poslal zvukovou nahrávku (režim "Gemini")
   const AUDIO_RULES =
@@ -1332,7 +1345,8 @@ Nepiš nic jiného – žádný úvod, číslování, markdown ani emoji.`;
     }
 
     // Rozdělení na věty obchází chybu Chrome s uříznutím dlouhých promluv
-    const chunks = (clean.match(/[^.!?…]+[.!?…]*/g) || [clean]).map((c) => c.trim()).filter(Boolean);
+    // Běžná odpověď jako jedna promluva (přirozená intonace); jen dlouhý text po větách
+    const chunks = clean.length <= 220 ? [clean] : (clean.match(/[^.!?…]+[.!?…]*/g) || [clean]).map((c) => c.trim()).filter(Boolean);
     setState('speaking');
 
     const finish = () => {
@@ -1662,7 +1676,7 @@ Nepiš nic jiného – žádný úvod, číslování, markdown ani emoji.`;
   }
 
   function buildSystemInstruction(opts = {}) {
-    let text = `${SYSTEM_PROMPT}\n\n${SYSTEM_EXTRA}`;
+    let text = SYSTEM_EXTRA ? `${SYSTEM_PROMPT}\n\n${SYSTEM_EXTRA}` : SYSTEM_PROMPT;
     if (app.topic) {
       text += `\n\nTéma konverzace: ${app.topic.label}. Situace: ${app.topic.scenario} Drž se tohoto tématu.`;
     }
@@ -1763,7 +1777,7 @@ Nepiš nic jiného – žádný úvod, číslování, markdown ani emoji.`;
     const ver = m ? parseFloat(m[1]) : 99; // aliasy (-latest) bereme jako nové modely
     return ver < 3
       ? { thinking: [{ thinkingBudget: 0 }, null], maxTokens: 512 }
-      : { thinking: [{ thinkingLevel: 'low' }, { thinkingBudget: 0 }, null], maxTokens: 2048 };
+      : { thinking: [{ thinkingLevel: 'minimal' }, { thinkingLevel: 'low' }, { thinkingBudget: 0 }, null], maxTokens: 2048 };
   }
 
   /**
@@ -1786,6 +1800,7 @@ Nepiš nic jiného – žádný úvod, číslování, markdown ani emoji.`;
       contents: opts.contents || trimmedHistory(),
     };
 
+    const t0 = Date.now();
     const order = await getModelOrder(key);
     let sawBusy = false, sawQuota = false;
     for (const model of order) {
@@ -1797,7 +1812,7 @@ Nepiš nic jiného – žádný úvod, číslování, markdown ani emoji.`;
       const result = await callModel(model, key, base);
       if (result.text) {
         app.lastModel = model;
-        el.modelInfo.textContent = `Naposledy odpověděl: ${model}`;
+        el.modelInfo.textContent = `Naposledy odpověděl: ${model} (za ${((Date.now() - t0) / 1000).toFixed(1).replace('.', ',')} s)`;
         return result.text;
       }
       modelSkipReason[model] = result.skip;
@@ -1833,7 +1848,7 @@ Nepiš nic jiného – žádný úvod, číslování, markdown ani emoji.`;
     let retried5xx = false;
 
     for (let attempt = 1; attempt <= 5; attempt++) {
-      const generationConfig = { temperature: 0.7, maxOutputTokens: cfg.maxTokens };
+      const generationConfig = { temperature: 0.9, maxOutputTokens: cfg.maxTokens };
       if (thinking) generationConfig.thinkingConfig = thinking;
       const body = { ...base, generationConfig };
 
@@ -1976,6 +1991,12 @@ Nepiš nic jiného – žádný úvod, číslování, markdown ani emoji.`;
     app.history.push(userEntry);
     setState('thinking');
     showTyping();
+    const waitStart = Date.now();
+    const waitTimer = setInterval(() => {
+      if (app.state !== 'thinking') return;
+      const sec = Math.floor((Date.now() - waitStart) / 1000);
+      if (sec >= 3) el.transcript.textContent = `Lektor přemýšlí… ${sec} s`;
+    }, 500);
     const convId = app.convId;
 
     try {
@@ -2016,6 +2037,9 @@ Nepiš nic jiného – žádný úvod, číslování, markdown ani emoji.`;
         markFailed(bubble, text, audio);
       }
       console.error(err);
+    } finally {
+      clearInterval(waitTimer);
+      if (el.transcript.textContent.indexOf('Lektor přemýšlí') === 0) el.transcript.textContent = '';
     }
   }
 
